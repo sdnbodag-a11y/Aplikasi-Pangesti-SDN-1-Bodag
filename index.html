@@ -253,6 +253,39 @@
         </div>
     </div>
 
+    <!-- Modal PIN Mode Guru -->
+    <div id="guru-pin-modal" onclick="if(event.target===this) closeGuruPinModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-emerald-200 fade-in space-y-4">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">KEAMANAN MODE GURU</span>
+                    <h3 class="text-base font-extrabold text-slate-900 mt-1">Masukkan PIN Mode Guru</h3>
+                    <p class="text-xs text-slate-500">Diperlukan untuk membuka Mode Guru &amp; menu pengelola sekolah.</p>
+                </div>
+                <button type="button" onclick="closeGuruPinModal()" class="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="guru-pin-form" onsubmit="handleGuruPinSubmit(event)" class="space-y-3">
+                <div>
+                    <label for="guru-pin-input" class="block text-[11px] font-bold text-slate-600 mb-1">Kode PIN Guru</label>
+                    <input type="password" id="guru-pin-input" inputmode="numeric" autocomplete="off" required placeholder="Masukkan PIN..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-center text-base font-extrabold tracking-[0.35em] text-slate-900 outline-none focus:ring-2 focus:ring-emerald-500">
+                    <p id="guru-pin-error" class="hidden text-[11px] font-bold text-rose-600 mt-1.5">PIN salah. Silakan coba lagi.</p>
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeGuruPinModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>Masuk Mode Guru</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Modal Pencatatan Punishment & Pemberitahuan WA Orang Tua -->
     <div id="punishment-modal" onclick="if(event.target===this) closePunishmentModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-rose-200 fade-in my-auto space-y-4">
@@ -1207,6 +1240,9 @@
         const LEGACY_HERO_KEYS = ['pangesti_bodag_hero_photo_v1', 'pangesti_bodag_hero_pos_v1'];
 
         const ORTU_ALLOWED_TABS = ['tahfidz', 'kaih'];
+        const GURU_PIN = 'Bodag1yes'; // Ganti PIN Mode Guru di sini (4-6 digit)
+        let guruPinUnlocked = false;
+        let pendingGuruPinCallback = null;
         const ORTU_READ_ONLY = false; // Ubah ke true jika ingin portal orang tua hanya membaca
 
         const JUZ_30_SURAHS = [
@@ -1963,7 +1999,81 @@
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        function switchRole(role) {
+        function openGuruPinModal(onSuccess = null) {
+            if (!GURU_PIN) {
+                guruPinUnlocked = true;
+                if (typeof onSuccess === 'function') onSuccess();
+                return;
+            }
+            pendingGuruPinCallback = typeof onSuccess === 'function' ? onSuccess : null;
+            const modal = document.getElementById('guru-pin-modal');
+            const input = document.getElementById('guru-pin-input');
+            const errEl = document.getElementById('guru-pin-error');
+            if (!modal || !input) return;
+            if (errEl) errEl.classList.add('hidden');
+            input.value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => input.focus(), 50);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeGuruPinModal() {
+            const modal = document.getElementById('guru-pin-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingGuruPinCallback = null;
+        }
+
+        function handleGuruPinSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('guru-pin-input');
+            const errEl = document.getElementById('guru-pin-error');
+            const entered = (input?.value || '').trim();
+            if (entered === GURU_PIN) {
+                guruPinUnlocked = true;
+                const cb = pendingGuruPinCallback;
+                closeGuruPinModal();
+                if (typeof cb === 'function') {
+                    cb();
+                } else {
+                    switchRole('guru', true);
+                }
+                showToast('PIN Mode Guru berhasil diverifikasi.', 'success');
+            } else {
+                if (errEl) errEl.classList.remove('hidden');
+                if (input) {
+                    input.select();
+                    input.focus();
+                }
+            }
+        }
+
+        function requireGuruPin(actionFn) {
+            if (currentRole === 'guru' && guruPinUnlocked) {
+                actionFn();
+                return;
+            }
+            if (!GURU_PIN) {
+                guruPinUnlocked = true;
+                actionFn();
+                return;
+            }
+            openGuruPinModal(() => {
+                switchRole('guru', true);
+                actionFn();
+            });
+        }
+
+        function switchRole(role, skipPin = false) {
+            if (role === 'guru' && GURU_PIN && !guruPinUnlocked && !skipPin) {
+                openGuruPinModal(() => switchRole('guru', true));
+                return;
+            }
+            if (role === 'ortu') {
+                guruPinUnlocked = false;
+            }
             currentRole = role;
             const btnGuru = document.getElementById('btn-mode-guru');
             const btnOrtu = document.getElementById('btn-mode-ortu');
@@ -3234,8 +3344,12 @@
             renderKarakterTable();
             renderRekapTable();
             renderPunishmentHistoryPanel();
-            applyRoleTabVisibility();
-            applyOrtuReadOnlyState();
+            if (GURU_PIN) {
+                switchRole('ortu', true);
+            } else {
+                applyRoleTabVisibility();
+                applyOrtuReadOnlyState();
+            }
             updateMenuBadges();
             loadLatestFromCloudDrive(false).then((loaded) => {
                 if (!loaded) {
