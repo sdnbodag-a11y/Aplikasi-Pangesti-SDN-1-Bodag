@@ -253,39 +253,6 @@
         </div>
     </div>
 
-    <!-- Modal PIN Mode Guru -->
-    <div id="guru-pin-modal" onclick="if(event.target===this) closeGuruPinModal()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-emerald-200 fade-in space-y-4">
-            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                <div>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">KEAMANAN MODE GURU</span>
-                    <h3 class="text-base font-extrabold text-slate-900 mt-1">Masukkan PIN Mode Guru</h3>
-                    <p class="text-xs text-slate-500">Diperlukan untuk membuka Mode Guru &amp; menu pengelola sekolah.</p>
-                </div>
-                <button type="button" onclick="closeGuruPinModal()" class="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <form id="guru-pin-form" onsubmit="handleGuruPinSubmit(event)" class="space-y-3">
-                <div>
-                    <label for="guru-pin-input" class="block text-[11px] font-bold text-slate-600 mb-1">Kode PIN Guru</label>
-                    <input type="password" id="guru-pin-input" inputmode="numeric" autocomplete="off" required placeholder="Masukkan PIN..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-center text-base font-extrabold tracking-[0.35em] text-slate-900 outline-none focus:ring-2 focus:ring-emerald-500">
-                    <p id="guru-pin-error" class="hidden text-[11px] font-bold text-rose-600 mt-1.5">PIN salah. Silakan coba lagi.</p>
-                </div>
-                <div class="flex gap-2 pt-1">
-                    <button type="button" onclick="closeGuruPinModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
-                        Batal
-                    </button>
-                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
-                        <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-300"></i>
-                        <span>Masuk Mode Guru</span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Modal Pencatatan Punishment & Pemberitahuan WA Orang Tua -->
     <div id="punishment-modal" onclick="if(event.target===this) closePunishmentModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-rose-200 fade-in my-auto space-y-4">
@@ -382,11 +349,18 @@
             </div>
 
             <div class="space-y-2 pt-2 border-t border-slate-100">
-                <label for="cloud-webhook-url" class="block text-xs font-bold text-slate-700">URL Webhook / Apps Script Opsional</label>
-                <div class="flex gap-2">
-                    <input type="url" id="cloud-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                <div class="flex items-center justify-between">
+                    <label for="cloud-webhook-url" class="block text-xs font-bold text-slate-700">URL Web App Google Apps Script (Sinkronisasi Drive)</label>
+                    <span id="cloud-sync-status" class="text-[11px] font-bold text-slate-500">Belum terhubung</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <input type="url" id="cloud-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
                     <button type="button" onclick="saveCloudWebhookUrl()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs transition">
                         Simpan URL
+                    </button>
+                    <button type="button" onclick="loadLatestFromCloudDrive(false)" class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs transition flex items-center gap-1">
+                        <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i>
+                        <span>Muat dari Drive</span>
                     </button>
                 </div>
             </div>
@@ -972,7 +946,6 @@
                                     <th class="py-2.5 px-2 font-extrabold text-center">Capaian</th>
                                     <th class="py-2.5 px-3 font-extrabold">Catatan &amp; Bukti Foto</th>
                                     <th class="py-2.5 px-2 font-extrabold text-center">Status</th>
-                                    <th class="py-2.5 px-2 font-extrabold text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="kaih-class-monitor-body" class="divide-y divide-slate-100"></tbody>
@@ -1221,9 +1194,6 @@
             </svg>`
         );
 
-        // Opsional: isi default URL Web App Apps Script jika ingin langsung terisi di semua perangkat
-        const DEFAULT_CLOUD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzWytAhukMX3AugacEKzzF8wcWrgp9DvDzq_Kb7-CHPYp-FzxbGJHtPcC_cIXASkEY0/exec';
-
         const STORAGE_KEYS = {
             STUDENTS: 'pangesti_bodag_students_v1',
             TAHFIDZ_PROGRESS: 'pangesti_bodag_tahfidz_progress_v1',
@@ -1233,17 +1203,9 @@
             PUNISHMENT_LOGS: 'pangesti_bodag_punishment_logs_v1',
             CLOUD_URL: 'pangesti_bodag_cloud_url_v1'
         };
-
-        function getActiveCloudWebhookUrl() {
-            const saved = (localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '').trim();
-            return saved || DEFAULT_CLOUD_WEBHOOK_URL.trim();
-        }
         const LEGACY_HERO_KEYS = ['pangesti_bodag_hero_photo_v1', 'pangesti_bodag_hero_pos_v1'];
 
         const ORTU_ALLOWED_TABS = ['tahfidz', 'kaih'];
-        const GURU_PIN = '20511267'; // Ganti PIN Mode Guru di sini (4-6 digit)
-        let guruPinUnlocked = false;
-        let pendingGuruPinCallback = null;
         const ORTU_READ_ONLY = false; // Ubah ke true jika ingin portal orang tua hanya membaca
 
         const JUZ_30_SURAHS = [
@@ -1529,32 +1491,20 @@
             lucide.createIcons();
         }
 
-        function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false, logId = '', extraMeta = null) {
+        function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false) {
             if (!Array.isArray(photoProofs) || photoProofs.length === 0) return '';
             const safeStudent = encodeURIComponent(studentName || '-');
             const safeKelas = encodeURIComponent(kelas || '-');
             const safeTanggal = encodeURIComponent(tanggalLabel || '-');
             const safeScope = encodeURIComponent(scope === 'kaih' ? '7 KAIH di Rumah' : 'Jurnal Mengaji & Pembiasaan');
-            const isReadOnlyOrtu = currentRole === 'ortu' && ORTU_READ_ONLY;
-            const canDeleteTahfidzPhoto = scope === 'tahfidz' && !compact && logId && !isReadOnlyOrtu;
-            const canDeleteKaihPhoto = scope === 'kaih' && extraMeta && extraMeta.studentId && extraMeta.dateStr && !isReadOnlyOrtu;
 
             const thumbs = photoProofs.map(p => {
                 const labelText = p.habitKey || activityLabel || 'Bukti Foto';
                 const capText = p.caption || fallbackNote || `Bukti foto ${labelText}`;
-                let delPhotoBtn = '';
-                if (canDeleteTahfidzPhoto) {
-                    delPhotoBtn = `<button type="button" onclick="event.stopPropagation(); deleteTahfidzPhoto('${logId}', '${p.id}')" title="Hapus Bukti Foto Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
-                } else if (canDeleteKaihPhoto) {
-                    delPhotoBtn = `<button type="button" onclick="event.stopPropagation(); deleteKaihPhoto('${extraMeta.studentId}', '${extraMeta.dateStr}', '${p.id}')" title="Hapus Foto 7 KAIH Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
-                }
                 return `
-                    <div class="relative inline-flex items-start">
-                        <button type="button" onclick="openPhotoLightboxFromEncoded('${safeScope}', '${safeStudent}', '${safeKelas}', '${safeTanggal}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left">
-                            <img src="${p.dataUrl}" alt="${escapeHtml(labelText)}" class="w-full h-full object-cover group-hover:scale-105 transition">
-                        </button>
-                        ${delPhotoBtn ? `<div class="ml-1">${delPhotoBtn}</div>` : ''}
-                    </div>
+                    <button type="button" onclick="openPhotoLightboxFromEncoded('${safeScope}', '${safeStudent}', '${safeKelas}', '${safeTanggal}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left">
+                        <img src="${p.dataUrl}" alt="${escapeHtml(labelText)}" class="w-full h-full object-cover group-hover:scale-105 transition">
+                    </button>
                 `;
             }).join('');
 
@@ -1564,39 +1514,6 @@
                     <div class="flex items-center gap-1.5 flex-wrap">${thumbs}</div>
                 </div>
             `;
-        }
-
-        function deleteTahfidzLog(logId) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
-                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
-                return;
-            }
-            const exists = tahfidzLogs.some(l => l.id === logId);
-            if (!exists) return;
-            tahfidzLogs = tahfidzLogs.filter(l => l.id !== logId);
-            saveAllToStorage();
-            triggerAutoCloudBackup(true);
-            updateMenuBadges();
-            renderTahfidzStudentView();
-            renderDashboard();
-            showToast('Setoran mengaji & bukti fotonya dihapus & disinkronkan.', 'warning');
-        }
-
-        function deleteTahfidzPhoto(logId, photoId) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
-                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
-                return;
-            }
-            const idx = tahfidzLogs.findIndex(l => l.id === logId);
-            if (idx === -1) return;
-            const currentPhotos = Array.isArray(tahfidzLogs[idx].photoProofs) ? tahfidzLogs[idx].photoProofs : [];
-            tahfidzLogs[idx].photoProofs = currentPhotos.filter(p => p.id !== photoId);
-            saveAllToStorage();
-            triggerAutoCloudBackup(true);
-            updateMenuBadges();
-            renderTahfidzStudentView();
-            renderDashboard();
-            showToast('Bukti foto setoran dihapus & disinkronkan.', 'warning');
         }
 
         function openPhotoLightboxFromEncoded(encScope, encStudent, encKelas, encTanggal, encLabel, encCaption, encDataUrl) {
@@ -1744,12 +1661,147 @@
         }
 
         let autoBackupTimer = null;
+        let isCloudSyncing = false;
+        let lastLocalMutationTs = 0;
+
+        function openConfirmDialog(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            if (!modal) {
+                if (confirm(message)) onConfirm();
+                return;
+            }
+            document.getElementById('confirm-title').textContent = title || 'Konfirmasi Tindakan';
+            document.getElementById('confirm-message').textContent = message || 'Apakah Anda yakin ingin melanjutkan?';
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            cancelBtn.onclick = cleanup;
+            okBtn.onclick = () => {
+                cleanup();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function updateCloudSyncStatus(text, isOk = true) {
+            const el = document.getElementById('cloud-sync-status');
+            if (!el) return;
+            el.textContent = text;
+            el.className = isOk
+                ? 'text-[11px] font-bold text-emerald-700'
+                : 'text-[11px] font-bold text-amber-700';
+        }
+
+        function applyCloudPayload(data) {
+            if (!data || typeof data !== 'object') return false;
+            let changed = false;
+
+            if (Array.isArray(data.students)) {
+                students = data.students;
+                changed = true;
+            }
+            if (data.tahfidzProgress && typeof data.tahfidzProgress === 'object') {
+                tahfidzProgress = data.tahfidzProgress;
+                changed = true;
+            }
+            if (Array.isArray(data.tahfidzLogs)) {
+                tahfidzLogs = data.tahfidzLogs;
+                changed = true;
+            }
+            if (data.kaihLogs && typeof data.kaihLogs === 'object') {
+                kaihLogs = data.kaihLogs;
+                changed = true;
+            }
+            if (data.karakterLogs && typeof data.karakterLogs === 'object') {
+                karakterLogs = data.karakterLogs;
+                changed = true;
+            }
+            if (Array.isArray(data.punishmentLogs)) {
+                punishmentLogs = data.punishmentLogs;
+                changed = true;
+            }
+
+            if (changed) {
+                saveAllToStorage(true);
+                refreshAllUIPanels();
+            }
+            return changed;
+        }
+
+        function refreshAllUIPanels() {
+            populateOrtuStudentSelect();
+            if (currentRole === 'ortu') {
+                applyOrtuSelectionToForms();
+            } else {
+                populateSetoranStudents();
+                populateKaihStudents();
+            }
+            renderTahfidzStudentView();
+            loadKaihFormForSelected();
+            renderKaihClassMonitorTable();
+            renderDashboard();
+            renderStudentsTable();
+            renderKarakterTable();
+            renderRekapTable();
+            renderPunishmentHistoryPanel();
+            updateMenuBadges();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function loadLatestFromCloudDrive(silent = true) {
+            const webhookUrl = (localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '').trim();
+            if (!webhookUrl) return;
+            if (isCloudSyncing) return;
+
+            // Tunda penarikan data jika baru saja ada perubahan lokal dalam 5 detik terakhir
+            if (silent && Date.now() - lastLocalMutationTs < 5000) return;
+
+            isCloudSyncing = true;
+            if (!silent) updateCloudSyncStatus('Memuat data dari Drive...', true);
+
+            try {
+                const sep = webhookUrl.includes('?') ? '&' : '?';
+                const fetchUrl = `${webhookUrl}${sep}action=load_json&t=${Date.now()}`;
+                const res = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const result = await res.json();
+                const payload = result && result.data ? result.data : result;
+
+                if (payload && Array.isArray(payload.students)) {
+                    applyCloudPayload(payload);
+                    updateCloudSyncStatus('Tersinkron dengan Google Drive', true);
+                    if (!silent) showToast('Data terbaru berhasil dimuat dari Google Drive.', 'success');
+                } else if (!silent) {
+                    updateCloudSyncStatus('Belum ada data di Drive', false);
+                    showToast('File JSON di Google Drive masih kosong.', 'warning');
+                }
+            } catch (err) {
+                console.warn('Gagal memuat data dari Google Drive:', err);
+                updateCloudSyncStatus('Gagal memuat dari Drive', false);
+                if (!silent) showToast('Gagal memuat data dari Google Drive. Periksa URL & izin akses Web App.', 'error');
+            } finally {
+                isCloudSyncing = false;
+            }
+        }
 
         function triggerAutoCloudBackup(immediate = false) {
-            const webhookUrl = getActiveCloudWebhookUrl();
+            const webhookUrl = (localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '').trim();
             if (!webhookUrl) return;
 
             const sendPayload = async () => {
+                isCloudSyncing = true;
+                updateCloudSyncStatus('Menyimpan ke Drive...', true);
                 const payload = {
                     action: 'backup_json',
                     source: 'Aplikasi PANGESTI & 7 KAIH - SD Negeri 1 Bodag',
@@ -1769,8 +1821,12 @@
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
                     });
+                    updateCloudSyncStatus('Tersimpan ke Google Drive', true);
                 } catch (err) {
                     console.error('Gagal mengirim backup otomatis ke Google Drive:', err);
+                    updateCloudSyncStatus('Gagal kirim ke Drive', false);
+                } finally {
+                    isCloudSyncing = false;
                 }
             };
 
@@ -1778,11 +1834,11 @@
             if (immediate) {
                 sendPayload();
             } else {
-                autoBackupTimer = setTimeout(sendPayload, 1500);
+                autoBackupTimer = setTimeout(sendPayload, 800);
             }
         }
 
-        function saveAllToStorage() {
+        function saveAllToStorage(skipCloudPush = false, immediateCloud = false) {
             try {
                 localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
                 localStorage.setItem(STORAGE_KEYS.TAHFIDZ_PROGRESS, JSON.stringify(tahfidzProgress));
@@ -1793,113 +1849,10 @@
             } catch (e) {
                 showToast('Penyimpanan browser penuh. Data tetap dikirim ke Google Drive jika URL aktif.', 'warning');
             }
-            triggerAutoCloudBackup();
-        }
-
-        function applyDatasetObject(data, persistLocal = true, sendCloudBackup = false) {
-            if (!data || typeof data !== 'object') return false;
-            let hasAny = false;
-            if (Array.isArray(data.students)) {
-                students = data.students;
-                hasAny = true;
+            if (!skipCloudPush) {
+                lastLocalMutationTs = Date.now();
+                triggerAutoCloudBackup(immediateCloud);
             }
-            if (data.tahfidzProgress && typeof data.tahfidzProgress === 'object') {
-                tahfidzProgress = data.tahfidzProgress;
-                hasAny = true;
-            }
-            if (Array.isArray(data.tahfidzLogs)) {
-                tahfidzLogs = data.tahfidzLogs;
-                hasAny = true;
-            }
-            if (data.kaihLogs && typeof data.kaihLogs === 'object') {
-                kaihLogs = data.kaihLogs;
-                hasAny = true;
-            }
-            if (data.karakterLogs && typeof data.karakterLogs === 'object') {
-                karakterLogs = data.karakterLogs;
-                hasAny = true;
-            }
-            if (Array.isArray(data.punishmentLogs)) {
-                punishmentLogs = data.punishmentLogs;
-                hasAny = true;
-            }
-            if (!hasAny) return false;
-
-            if (persistLocal) {
-                try {
-                    localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
-                    localStorage.setItem(STORAGE_KEYS.TAHFIDZ_PROGRESS, JSON.stringify(tahfidzProgress));
-                    localStorage.setItem(STORAGE_KEYS.TAHFIDZ_LOGS, JSON.stringify(tahfidzLogs));
-                    localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(kaihLogs));
-                    localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
-                    localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
-                } catch (e) {
-                    showToast('Penyimpanan browser penuh saat menyimpan data terbaru.', 'warning');
-                }
-            }
-            if (sendCloudBackup) {
-                triggerAutoCloudBackup();
-            }
-            return true;
-        }
-
-        function refreshAllViews() {
-            populateSetoranStudents(document.getElementById('setoran-siswa')?.value || null);
-            populateKaihStudents(document.getElementById('kaih-siswa')?.value || null);
-            if (currentRole === 'ortu') {
-                populateOrtuStudentSelect();
-                applyOrtuSelectionToForms();
-            }
-            renderDashboard();
-            renderTahfidzStudentView();
-            loadKaihFormForSelected();
-            renderKarakterTable();
-            renderStudentsTable();
-            renderRekapTable();
-            renderPunishmentHistoryPanel();
-            updateMenuBadges();
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-
-        async function loadLatestFromCloudDrive(silent = true) {
-            const webhookUrl = getActiveCloudWebhookUrl();
-            if (!webhookUrl) return false;
-
-            try {
-                const sep = webhookUrl.includes('?') ? '&' : '?';
-                const fetchUrl = `${webhookUrl}${sep}_t=${Date.now()}`;
-                const res = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
-                if (!res.ok) return false;
-
-                const rawText = await res.text();
-                let data = null;
-                try {
-                    data = JSON.parse(rawText);
-                } catch (e) {
-                    const firstBrace = rawText.indexOf('{');
-                    const lastBrace = rawText.lastIndexOf('}');
-                    if (firstBrace !== -1 && lastBrace > firstBrace) {
-                        data = JSON.parse(rawText.slice(firstBrace, lastBrace + 1));
-                    }
-                }
-                if (!data || data.status === 'empty' || data.status === 'error') {
-                    return false;
-                }
-
-                const applied = applyDatasetObject(data, true, false);
-                if (applied) {
-                    refreshAllViews();
-                    if (!silent) {
-                        showToast('Data terbaru berhasil dimuat dari Google Drive.', 'success');
-                    }
-                    return true;
-                }
-            } catch (err) {
-                if (!silent) {
-                    showToast('Tidak dapat memuat data dari Google Drive saat ini.', 'error');
-                }
-            }
-            return false;
         }
 
         function loadAllFromStorage() {
@@ -1912,10 +1865,10 @@
                 }
                 students = JSON.parse(rawStudents) || [];
                 tahfidzProgress = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_PROGRESS) || '{}') || {};
-                tahfidzLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_LOGS) || '[]') || {};
+                tahfidzLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_LOGS) || '[]') || [];
                 kaihLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KAIH_LOGS) || '{}') || {};
                 karakterLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KARAKTER_LOGS) || '{}') || {};
-                punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || {};
+                punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || [];
             } catch (e) {
                 initSampleData();
                 saveAllToStorage();
@@ -2007,81 +1960,7 @@
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        function openGuruPinModal(onSuccess = null) {
-            if (!GURU_PIN) {
-                guruPinUnlocked = true;
-                if (typeof onSuccess === 'function') onSuccess();
-                return;
-            }
-            pendingGuruPinCallback = typeof onSuccess === 'function' ? onSuccess : null;
-            const modal = document.getElementById('guru-pin-modal');
-            const input = document.getElementById('guru-pin-input');
-            const errEl = document.getElementById('guru-pin-error');
-            if (!modal || !input) return;
-            if (errEl) errEl.classList.add('hidden');
-            input.value = '';
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => input.focus(), 50);
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-        }
-
-        function closeGuruPinModal() {
-            const modal = document.getElementById('guru-pin-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            pendingGuruPinCallback = null;
-        }
-
-        function handleGuruPinSubmit(event) {
-            event.preventDefault();
-            const input = document.getElementById('guru-pin-input');
-            const errEl = document.getElementById('guru-pin-error');
-            const entered = (input?.value || '').trim();
-            if (entered === GURU_PIN) {
-                guruPinUnlocked = true;
-                const cb = pendingGuruPinCallback;
-                closeGuruPinModal();
-                if (typeof cb === 'function') {
-                    cb();
-                } else {
-                    switchRole('guru', true);
-                }
-                showToast('PIN Mode Guru berhasil diverifikasi.', 'success');
-            } else {
-                if (errEl) errEl.classList.remove('hidden');
-                if (input) {
-                    input.select();
-                    input.focus();
-                }
-            }
-        }
-
-        function requireGuruPin(actionFn) {
-            if (currentRole === 'guru' && guruPinUnlocked) {
-                actionFn();
-                return;
-            }
-            if (!GURU_PIN) {
-                guruPinUnlocked = true;
-                actionFn();
-                return;
-            }
-            openGuruPinModal(() => {
-                switchRole('guru', true);
-                actionFn();
-            });
-        }
-
-        function switchRole(role, skipPin = false) {
-            if (role === 'guru' && GURU_PIN && !guruPinUnlocked && !skipPin) {
-                openGuruPinModal(() => switchRole('guru', true));
-                return;
-            }
-            if (role === 'ortu') {
-                guruPinUnlocked = false;
-            }
+        function switchRole(role) {
             currentRole = role;
             const btnGuru = document.getElementById('btn-mode-guru');
             const btnOrtu = document.getElementById('btn-mode-ortu');
@@ -2402,12 +2281,8 @@
             if (logs.length === 0) {
                 logListEl.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada riwayat setoran untuk ${escapeHtml(student.nama)}.</p>`;
             } else {
-                logListEl.innerHTML = logs.map(log => {
-                    const canDelete = !(currentRole === 'ortu' && ORTU_READ_ONLY);
-                    const deleteBtnHtml = canDelete
-                        ? `<button type="button" onclick="deleteTahfidzLog('${log.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Setoran &amp; Bukti Foto"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
-                        : '';
-                    return `
+                const canDeleteTahfidz = (currentRole === 'guru');
+                logListEl.innerHTML = logs.map(log => `
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -2417,7 +2292,12 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="text-[11px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span>
-                                ${deleteBtnHtml}
+                                ${canDeleteTahfidz ? `
+                                    <button type="button" onclick="confirmDeleteTahfidzLog('${log.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold inline-flex items-center gap-1 transition" title="Hapus Riwayat Setoran">
+                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                        <span>Hapus</span>
+                                    </button>
+                                ` : ''}
                             </div>
                         </div>
                         <p class="text-[11px] text-slate-600">
@@ -2425,10 +2305,9 @@
                         </p>
                         ${log.catatan ? `<p class="text-slate-700 italic">"${escapeHtml(log.catatan)}"</p>` : ''}
                         ${log.balasanGuru ? `<p class="text-[11px] text-emerald-800 font-semibold">🏫 Balasan Guru: ${escapeHtml(log.balasanGuru)}</p>` : ''}
-                        ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan, false, log.id)}
+                        ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan)}
                     </div>
-                `;
-                }).join('');
+                `).join('');
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -2442,6 +2321,31 @@
             saveAllToStorage();
             renderTahfidzStudentView();
             renderDashboard();
+        }
+
+        function confirmDeleteTahfidzLog(logId) {
+            if (currentRole !== 'guru') {
+                showToast('Penghapusan riwayat hanya dapat dilakukan melalui Mode Guru.', 'warning');
+                return;
+            }
+            const target = tahfidzLogs.find(l => l.id === logId);
+            if (!target) return;
+            const st = students.find(s => s.id === target.studentId);
+            const labelSiswa = st ? st.nama : 'siswa';
+            openConfirmDialog(
+                'Hapus Riwayat Setoran',
+                `Hapus catatan setoran Q.S. ${target.surahName} milik ${labelSiswa} tanggal ${formatTanggalIndo(target.tanggal)}?`,
+                () => deleteTahfidzLog(logId)
+            );
+        }
+
+        function deleteTahfidzLog(logId) {
+            tahfidzLogs = tahfidzLogs.filter(l => l.id !== logId);
+            saveAllToStorage(false, true);
+            renderTahfidzStudentView();
+            renderDashboard();
+            updateMenuBadges();
+            showToast('Riwayat setoran Tahfidz berhasil dihapus.', 'warning');
         }
 
         function handleTahfidzSubmit(event) {
@@ -2652,18 +2556,13 @@
             const dayData = kaihLogs[dateStr] || {};
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 italic">Tidak ada data pemantauan untuk ditampilkan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 italic">Tidak ada data pemantauan untuk ditampilkan.</td></tr>`;
                 return;
             }
-
-            const canDeleteKaih = !(currentRole === 'ortu' && ORTU_READ_ONLY);
 
             tbody.innerHTML = list.map(s => {
                 const entry = dayData[s.id];
                 const doneCount = entry && Array.isArray(entry.habits) ? entry.habits.filter(Boolean).length : 0;
-                const deleteActionHtml = entry && canDeleteKaih
-                    ? `<button type="button" onclick="confirmDeleteKaihEntry('${s.id}', '${dateStr}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Data 7 KAIH &amp; Sync ke Google Drive"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
-                    : `<span class="text-slate-300 text-[11px]">-</span>`;
                 return `
                     <tr class="hover:bg-slate-50/70">
                         <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)}</td>
@@ -2673,111 +2572,63 @@
                         <td class="py-2.5 px-3">
                             ${entry ? `
                                 <div class="text-[11px] text-slate-700">🏡 ${escapeHtml(entry.catatanOrtu || '-')}</div>
-                                ${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true, '', { studentId: s.id, dateStr })}
+                                ${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true)}
                                 ${entry.catatanGuru ? `<div class="text-[11px] text-emerald-800 font-semibold mt-0.5">🏫 ${escapeHtml(entry.catatanGuru)}</div>` : ''}
                             ` : `<span class="text-slate-400 italic">Belum diisi orang tua</span>`}
                         </td>
                         <td class="py-2.5 px-2 text-center">
-                            ${entry && entry.verifiedGuru
-                                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terverifikasi</span>`
-                                : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Menunggu</span>`}
-                        </td>
-                        <td class="py-2.5 px-2 text-center whitespace-nowrap">
-                            ${deleteActionHtml}
+                            <div class="flex flex-col items-center gap-1">
+                                ${entry && entry.verifiedGuru
+                                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terverifikasi</span>`
+                                    : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Menunggu</span>`}
+                                ${entry && currentRole === 'guru'
+                                    ? `<button type="button" onclick="confirmDeleteKaihEntry('${dateStr}', '${s.id}')" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold inline-flex items-center gap-1 transition" title="Hapus Laporan 7 KAIH">
+                                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                        <span>Hapus</span>
+                                       </button>`
+                                    : ''}
+                            </div>
                         </td>
                     </tr>
                 `;
             }).join('');
-
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        function confirmDeleteKaihEntry(studentId, dateStr) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
-                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+        function confirmDeleteKaihEntry(dateStr, studentId) {
+            if (currentRole !== 'guru') {
+                showToast('Penghapusan laporan 7 KAIH hanya dapat dilakukan melalui Mode Guru.', 'warning');
                 return;
             }
-            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
-            const student = students.find(s => s.id === studentId);
-            const nama = student ? student.nama : 'siswa ini';
-
-            const modal = document.getElementById('confirm-modal');
-            const titleEl = document.getElementById('confirm-title');
-            const msgEl = document.getElementById('confirm-message');
-            const cancelBtn = document.getElementById('confirm-cancel-btn');
-            const okBtn = document.getElementById('confirm-ok-btn');
-
-            if (!modal || !okBtn || !cancelBtn) {
-                deleteKaihEntry(studentId, targetDate);
-                return;
-            }
-
-            titleEl.textContent = 'Hapus Laporan 7 KAIH?';
-            msgEl.textContent = `Data laporan 7 KAIH dan bukti foto milik ${nama} pada tanggal ${formatTanggalIndo(targetDate)} akan dihapus dari aplikasi dan diperbarui ke Google Drive (JSON).`;
-            okBtn.textContent = 'Ya, Hapus Data';
-            okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm';
-
-            const closeConfirm = () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition shadow-sm';
-            };
-
-            cancelBtn.onclick = closeConfirm;
-            okBtn.onclick = () => {
-                closeConfirm();
-                deleteKaihEntry(studentId, targetDate);
-            };
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            const st = students.find(s => s.id === studentId);
+            const namaSiswa = st ? st.nama : 'siswa';
+            openConfirmDialog(
+                'Hapus Laporan 7 KAIH',
+                `Hapus laporan 7 KAIH milik ${namaSiswa} pada tanggal ${formatTanggalIndo(dateStr)}?`,
+                () => deleteKaihEntry(dateStr, studentId)
+            );
         }
 
-        function deleteKaihEntry(studentId, dateStr) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
-                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
-                return;
+        function deleteKaihEntry(dateStr, studentId) {
+            if (kaihLogs[dateStr] && kaihLogs[dateStr][studentId]) {
+                delete kaihLogs[dateStr][studentId];
+                if (Object.keys(kaihLogs[dateStr]).length === 0) {
+                    delete kaihLogs[dateStr];
+                }
             }
-            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
-            if (!kaihLogs[targetDate] || !kaihLogs[targetDate][studentId]) return;
-
-            const student = students.find(s => s.id === studentId);
-            const nama = student ? student.nama : 'siswa';
-
-            delete kaihLogs[targetDate][studentId];
-            if (Object.keys(kaihLogs[targetDate]).length === 0) {
-                delete kaihLogs[targetDate];
+            const selectedDate = document.getElementById('kaih-tanggal')?.value || getTodayISO();
+            const selectedStudent = currentRole === 'ortu'
+                ? selectedOrtuStudentId
+                : document.getElementById('kaih-siswa')?.value;
+            if (selectedDate === dateStr && selectedStudent === studentId) {
+                clearPhotoDrafts('kaih');
             }
-
-            const selectedStudentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa')?.value;
-            if (selectedStudentId === studentId && (document.getElementById('kaih-tanggal')?.value || getTodayISO()) === targetDate) {
-                pendingPhotoDrafts.kaih = [];
-                renderPhotoDraftPreviews('kaih');
-            }
-
-            saveAllToStorage();
-            triggerAutoCloudBackup(true);
+            saveAllToStorage(false, true);
             loadKaihFormForSelected();
+            renderKaihClassMonitorTable();
             renderDashboard();
-            showToast(`Laporan 7 KAIH ${nama} (${formatTanggalIndo(targetDate)}) dihapus & disinkronkan ke Google Drive.`, 'warning');
-        }
-
-        function deleteKaihPhoto(studentId, dateStr, photoId) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
-                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
-                return;
-            }
-            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
-            const rec = kaihLogs[targetDate] && kaihLogs[targetDate][studentId];
-            if (!rec || !Array.isArray(rec.photoProofs)) return;
-
-            rec.photoProofs = rec.photoProofs.filter(p => p.id !== photoId);
-            saveAllToStorage();
-            triggerAutoCloudBackup(true);
-            loadKaihFormForSelected();
-            renderDashboard();
-            showToast('Bukti foto 7 KAIH dihapus & disinkronkan ke Google Drive.', 'warning');
+            updateMenuBadges();
+            showToast('Laporan 7 KAIH berhasil dihapus.', 'warning');
         }
 
         // =====================================================================
@@ -3178,13 +3029,16 @@
         }
 
         function deletePunishmentLog(logId) {
+            if (currentRole !== 'guru') {
+                showToast('Penghapusan catatan punishment hanya dapat dilakukan melalui Mode Guru.', 'warning');
+                return;
+            }
             punishmentLogs = punishmentLogs.filter(l => l.id !== logId);
             saveAllToStorage();
-            triggerAutoCloudBackup(true);
             updateMenuBadges();
             renderPunishmentHistoryPanel();
             renderRekapTable();
-            showToast('Catatan punishment dihapus & disinkronkan.', 'warning');
+            showToast('Catatan punishment dihapus.', 'warning');
         }
 
         // =====================================================================
@@ -3222,68 +3076,12 @@
                         <td class="py-2.5 px-2 font-semibold">Kelas ${escapeHtml(s.kelas)}</td>
                         <td class="py-2.5 px-3 text-xs">${escapeHtml(s.ortu || '-')} • <span class="font-mono text-emerald-800">${escapeHtml(s.wa || '-')}</span></td>
                         <td class="py-2.5 px-2 text-center font-extrabold text-emerald-800">${stats.lancarCount}/37</td>
-                        <td class="py-2.5 px-2 text-center whitespace-nowrap">
-                            <div class="inline-flex items-center gap-1">
-                                <button type="button" onclick="editStudentById('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Edit</button>
-                                <button type="button" onclick="confirmDeleteStudent('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-xs font-bold transition" title="Hapus Siswa">Hapus</button>
-                            </div>
+                        <td class="py-2.5 px-2 text-center">
+                            <button type="button" onclick="editStudentById('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Edit</button>
                         </td>
                     </tr>
                 `;
             }).join('');
-        }
-
-        function confirmDeleteStudent(id) {
-            const st = students.find(s => s.id === id);
-            if (!st) return;
-            const modal = document.getElementById('confirm-modal');
-            const titleEl = document.getElementById('confirm-title');
-            const msgEl = document.getElementById('confirm-message');
-            const cancelBtn = document.getElementById('confirm-cancel-btn');
-            const okBtn = document.getElementById('confirm-ok-btn');
-            if (!modal || !okBtn || !cancelBtn) {
-                deleteStudentById(id);
-                return;
-            }
-            titleEl.textContent = 'Hapus Data Siswa?';
-            msgEl.textContent = `Siswa ${st.nama} (Kelas ${st.kelas}) beserta catatan pembiasaannya akan dihapus dan disinkronkan ke Google Drive (JSON).`;
-            okBtn.textContent = 'Ya, Hapus Siswa';
-            okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm';
-            const closeConfirm = () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition shadow-sm';
-            };
-            cancelBtn.onclick = closeConfirm;
-            okBtn.onclick = () => {
-                closeConfirm();
-                deleteStudentById(id);
-            };
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function deleteStudentById(id) {
-            students = students.filter(s => s.id !== id);
-            delete tahfidzProgress[id];
-            tahfidzLogs = tahfidzLogs.filter(l => l.studentId !== id);
-            Object.keys(kaihLogs).forEach(dt => {
-                if (kaihLogs[dt] && kaihLogs[dt][id]) {
-                    delete kaihLogs[dt][id];
-                    if (Object.keys(kaihLogs[dt]).length === 0) delete kaihLogs[dt];
-                }
-            });
-            Object.keys(karakterLogs).forEach(dt => {
-                if (karakterLogs[dt] && karakterLogs[dt][id]) {
-                    delete karakterLogs[dt][id];
-                    if (Object.keys(karakterLogs[dt]).length === 0) delete karakterLogs[dt];
-                }
-            });
-            punishmentLogs = punishmentLogs.filter(p => p.studentId !== id);
-            saveAllToStorage();
-            triggerAutoCloudBackup(true);
-            refreshAllViews();
-            showToast('Data siswa dihapus & disinkronkan ke Google Drive.', 'warning');
         }
 
         function editStudentById(id) {
@@ -3362,7 +3160,9 @@
             };
             const encoded = 'PANGESTI_SYNC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             document.getElementById('sync-code-output').value = encoded;
-            document.getElementById('cloud-webhook-url').value = getActiveCloudWebhookUrl();
+            const savedUrl = localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '';
+            document.getElementById('cloud-webhook-url').value = savedUrl;
+            updateCloudSyncStatus(savedUrl ? 'URL Drive terpasang' : 'Belum terhubung', Boolean(savedUrl));
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -3412,15 +3212,12 @@
             }
         }
 
-        async function saveCloudWebhookUrl() {
+        function saveCloudWebhookUrl() {
             const url = (document.getElementById('cloud-webhook-url')?.value || '').trim();
             localStorage.setItem(STORAGE_KEYS.CLOUD_URL, url);
             if (url) {
-                const loadedFromCloud = await loadLatestFromCloudDrive(true);
-                if (!loadedFromCloud) {
-                    triggerAutoCloudBackup(true);
-                }
-                showToast('URL Webhook disimpan & disinkronkan dengan Google Drive.', 'success');
+                triggerAutoCloudBackup(true);
+                showToast('URL Webhook disimpan & backup otomatis ke Drive dijalankan.', 'success');
             } else {
                 showToast('URL Webhook dihapus.', 'warning');
             }
@@ -3507,29 +3304,19 @@
             renderKarakterTable();
             renderRekapTable();
             renderPunishmentHistoryPanel();
-            if (GURU_PIN) {
-                switchRole('ortu', true);
-            } else {
-                applyRoleTabVisibility();
-                applyOrtuReadOnlyState();
-            }
+            applyRoleTabVisibility();
+            applyOrtuReadOnlyState();
             updateMenuBadges();
-            loadLatestFromCloudDrive(false).then((loaded) => {
-                if (!loaded) {
-                    setTimeout(() => { loadLatestFromCloudDrive(true); }, 1200);
-                }
-            });
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            // Tarik data terbaru dari Google Drive saat halaman dibuka & berkala setiap 30 detik
+            loadLatestFromCloudDrive(true);
             setInterval(() => {
-                if (!document.hidden && getActiveCloudWebhookUrl()) {
-                    loadLatestFromCloudDrive(true);
-                }
+                if (!document.hidden) loadLatestFromCloudDrive(true);
             }, 30000);
             document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && getActiveCloudWebhookUrl()) {
-                    loadLatestFromCloudDrive(true);
-                }
+                if (!document.hidden) loadLatestFromCloudDrive(true);
             });
-            if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
 </body>
