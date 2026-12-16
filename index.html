@@ -972,6 +972,7 @@
                                     <th class="py-2.5 px-2 font-extrabold text-center">Capaian</th>
                                     <th class="py-2.5 px-3 font-extrabold">Catatan &amp; Bukti Foto</th>
                                     <th class="py-2.5 px-2 font-extrabold text-center">Status</th>
+                                    <th class="py-2.5 px-2 font-extrabold text-center">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="kaih-class-monitor-body" class="divide-y divide-slate-100"></tbody>
@@ -1528,20 +1529,25 @@
             lucide.createIcons();
         }
 
-        function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false, logId = '') {
+        function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false, logId = '', extraMeta = null) {
             if (!Array.isArray(photoProofs) || photoProofs.length === 0) return '';
             const safeStudent = encodeURIComponent(studentName || '-');
             const safeKelas = encodeURIComponent(kelas || '-');
             const safeTanggal = encodeURIComponent(tanggalLabel || '-');
             const safeScope = encodeURIComponent(scope === 'kaih' ? '7 KAIH di Rumah' : 'Jurnal Mengaji & Pembiasaan');
-            const canDeletePhoto = !compact && logId && !(currentRole === 'ortu' && ORTU_READ_ONLY);
+            const isReadOnlyOrtu = currentRole === 'ortu' && ORTU_READ_ONLY;
+            const canDeleteTahfidzPhoto = scope === 'tahfidz' && !compact && logId && !isReadOnlyOrtu;
+            const canDeleteKaihPhoto = scope === 'kaih' && extraMeta && extraMeta.studentId && extraMeta.dateStr && !isReadOnlyOrtu;
 
             const thumbs = photoProofs.map(p => {
                 const labelText = p.habitKey || activityLabel || 'Bukti Foto';
                 const capText = p.caption || fallbackNote || `Bukti foto ${labelText}`;
-                const delPhotoBtn = canDeletePhoto
-                    ? `<button type="button" onclick="event.stopPropagation(); deleteTahfidzPhoto('${logId}', '${p.id}')" title="Hapus Bukti Foto Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`
-                    : '';
+                let delPhotoBtn = '';
+                if (canDeleteTahfidzPhoto) {
+                    delPhotoBtn = `<button type="button" onclick="event.stopPropagation(); deleteTahfidzPhoto('${logId}', '${p.id}')" title="Hapus Bukti Foto Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
+                } else if (canDeleteKaihPhoto) {
+                    delPhotoBtn = `<button type="button" onclick="event.stopPropagation(); deleteKaihPhoto('${extraMeta.studentId}', '${extraMeta.dateStr}', '${p.id}')" title="Hapus Foto 7 KAIH Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
+                }
                 return `
                     <div class="relative inline-flex items-start">
                         <button type="button" onclick="openPhotoLightboxFromEncoded('${safeScope}', '${safeStudent}', '${safeKelas}', '${safeTanggal}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left">
@@ -1569,10 +1575,11 @@
             if (!exists) return;
             tahfidzLogs = tahfidzLogs.filter(l => l.id !== logId);
             saveAllToStorage();
+            triggerAutoCloudBackup(true);
             updateMenuBadges();
             renderTahfidzStudentView();
             renderDashboard();
-            showToast('Setoran mengaji & bukti fotonya dihapus.', 'warning');
+            showToast('Setoran mengaji & bukti fotonya dihapus & disinkronkan.', 'warning');
         }
 
         function deleteTahfidzPhoto(logId, photoId) {
@@ -1585,10 +1592,11 @@
             const currentPhotos = Array.isArray(tahfidzLogs[idx].photoProofs) ? tahfidzLogs[idx].photoProofs : [];
             tahfidzLogs[idx].photoProofs = currentPhotos.filter(p => p.id !== photoId);
             saveAllToStorage();
+            triggerAutoCloudBackup(true);
             updateMenuBadges();
             renderTahfidzStudentView();
             renderDashboard();
-            showToast('Bukti foto setoran dihapus.', 'warning');
+            showToast('Bukti foto setoran dihapus & disinkronkan.', 'warning');
         }
 
         function openPhotoLightboxFromEncoded(encScope, encStudent, encKelas, encTanggal, encLabel, encCaption, encDataUrl) {
@@ -2644,13 +2652,18 @@
             const dayData = kaihLogs[dateStr] || {};
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center text-slate-400 italic">Tidak ada data pemantauan untuk ditampilkan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 italic">Tidak ada data pemantauan untuk ditampilkan.</td></tr>`;
                 return;
             }
+
+            const canDeleteKaih = !(currentRole === 'ortu' && ORTU_READ_ONLY);
 
             tbody.innerHTML = list.map(s => {
                 const entry = dayData[s.id];
                 const doneCount = entry && Array.isArray(entry.habits) ? entry.habits.filter(Boolean).length : 0;
+                const deleteActionHtml = entry && canDeleteKaih
+                    ? `<button type="button" onclick="confirmDeleteKaihEntry('${s.id}', '${dateStr}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Data 7 KAIH &amp; Sync ke Google Drive"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
+                    : `<span class="text-slate-300 text-[11px]">-</span>`;
                 return `
                     <tr class="hover:bg-slate-50/70">
                         <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)}</td>
@@ -2660,7 +2673,7 @@
                         <td class="py-2.5 px-3">
                             ${entry ? `
                                 <div class="text-[11px] text-slate-700">🏡 ${escapeHtml(entry.catatanOrtu || '-')}</div>
-                                ${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true)}
+                                ${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true, '', { studentId: s.id, dateStr })}
                                 ${entry.catatanGuru ? `<div class="text-[11px] text-emerald-800 font-semibold mt-0.5">🏫 ${escapeHtml(entry.catatanGuru)}</div>` : ''}
                             ` : `<span class="text-slate-400 italic">Belum diisi orang tua</span>`}
                         </td>
@@ -2669,9 +2682,102 @@
                                 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terverifikasi</span>`
                                 : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Menunggu</span>`}
                         </td>
+                        <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                            ${deleteActionHtml}
+                        </td>
                     </tr>
                 `;
             }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function confirmDeleteKaihEntry(studentId, dateStr) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
+            const student = students.find(s => s.id === studentId);
+            const nama = student ? student.nama : 'siswa ini';
+
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const okBtn = document.getElementById('confirm-ok-btn');
+
+            if (!modal || !okBtn || !cancelBtn) {
+                deleteKaihEntry(studentId, targetDate);
+                return;
+            }
+
+            titleEl.textContent = 'Hapus Laporan 7 KAIH?';
+            msgEl.textContent = `Data laporan 7 KAIH dan bukti foto milik ${nama} pada tanggal ${formatTanggalIndo(targetDate)} akan dihapus dari aplikasi dan diperbarui ke Google Drive (JSON).`;
+            okBtn.textContent = 'Ya, Hapus Data';
+            okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm';
+
+            const closeConfirm = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition shadow-sm';
+            };
+
+            cancelBtn.onclick = closeConfirm;
+            okBtn.onclick = () => {
+                closeConfirm();
+                deleteKaihEntry(studentId, targetDate);
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function deleteKaihEntry(studentId, dateStr) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
+            if (!kaihLogs[targetDate] || !kaihLogs[targetDate][studentId]) return;
+
+            const student = students.find(s => s.id === studentId);
+            const nama = student ? student.nama : 'siswa';
+
+            delete kaihLogs[targetDate][studentId];
+            if (Object.keys(kaihLogs[targetDate]).length === 0) {
+                delete kaihLogs[targetDate];
+            }
+
+            const selectedStudentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa')?.value;
+            if (selectedStudentId === studentId && (document.getElementById('kaih-tanggal')?.value || getTodayISO()) === targetDate) {
+                pendingPhotoDrafts.kaih = [];
+                renderPhotoDraftPreviews('kaih');
+            }
+
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            loadKaihFormForSelected();
+            renderDashboard();
+            showToast(`Laporan 7 KAIH ${nama} (${formatTanggalIndo(targetDate)}) dihapus & disinkronkan ke Google Drive.`, 'warning');
+        }
+
+        function deleteKaihPhoto(studentId, dateStr, photoId) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
+            const rec = kaihLogs[targetDate] && kaihLogs[targetDate][studentId];
+            if (!rec || !Array.isArray(rec.photoProofs)) return;
+
+            rec.photoProofs = rec.photoProofs.filter(p => p.id !== photoId);
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            loadKaihFormForSelected();
+            renderDashboard();
+            showToast('Bukti foto 7 KAIH dihapus & disinkronkan ke Google Drive.', 'warning');
         }
 
         // =====================================================================
@@ -3074,10 +3180,11 @@
         function deletePunishmentLog(logId) {
             punishmentLogs = punishmentLogs.filter(l => l.id !== logId);
             saveAllToStorage();
+            triggerAutoCloudBackup(true);
             updateMenuBadges();
             renderPunishmentHistoryPanel();
             renderRekapTable();
-            showToast('Catatan punishment dihapus.', 'warning');
+            showToast('Catatan punishment dihapus & disinkronkan.', 'warning');
         }
 
         // =====================================================================
@@ -3115,12 +3222,68 @@
                         <td class="py-2.5 px-2 font-semibold">Kelas ${escapeHtml(s.kelas)}</td>
                         <td class="py-2.5 px-3 text-xs">${escapeHtml(s.ortu || '-')} • <span class="font-mono text-emerald-800">${escapeHtml(s.wa || '-')}</span></td>
                         <td class="py-2.5 px-2 text-center font-extrabold text-emerald-800">${stats.lancarCount}/37</td>
-                        <td class="py-2.5 px-2 text-center">
-                            <button type="button" onclick="editStudentById('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Edit</button>
+                        <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" onclick="editStudentById('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Edit</button>
+                                <button type="button" onclick="confirmDeleteStudent('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-xs font-bold transition" title="Hapus Siswa">Hapus</button>
+                            </div>
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        function confirmDeleteStudent(id) {
+            const st = students.find(s => s.id === id);
+            if (!st) return;
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const okBtn = document.getElementById('confirm-ok-btn');
+            if (!modal || !okBtn || !cancelBtn) {
+                deleteStudentById(id);
+                return;
+            }
+            titleEl.textContent = 'Hapus Data Siswa?';
+            msgEl.textContent = `Siswa ${st.nama} (Kelas ${st.kelas}) beserta catatan pembiasaannya akan dihapus dan disinkronkan ke Google Drive (JSON).`;
+            okBtn.textContent = 'Ya, Hapus Siswa';
+            okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm';
+            const closeConfirm = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition shadow-sm';
+            };
+            cancelBtn.onclick = closeConfirm;
+            okBtn.onclick = () => {
+                closeConfirm();
+                deleteStudentById(id);
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function deleteStudentById(id) {
+            students = students.filter(s => s.id !== id);
+            delete tahfidzProgress[id];
+            tahfidzLogs = tahfidzLogs.filter(l => l.studentId !== id);
+            Object.keys(kaihLogs).forEach(dt => {
+                if (kaihLogs[dt] && kaihLogs[dt][id]) {
+                    delete kaihLogs[dt][id];
+                    if (Object.keys(kaihLogs[dt]).length === 0) delete kaihLogs[dt];
+                }
+            });
+            Object.keys(karakterLogs).forEach(dt => {
+                if (karakterLogs[dt] && karakterLogs[dt][id]) {
+                    delete karakterLogs[dt][id];
+                    if (Object.keys(karakterLogs[dt]).length === 0) delete karakterLogs[dt];
+                }
+            });
+            punishmentLogs = punishmentLogs.filter(p => p.studentId !== id);
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            refreshAllViews();
+            showToast('Data siswa dihapus & disinkronkan ke Google Drive.', 'warning');
         }
 
         function editStudentById(id) {
