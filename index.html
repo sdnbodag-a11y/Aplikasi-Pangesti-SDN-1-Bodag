@@ -1492,20 +1492,27 @@
             lucide.createIcons();
         }
 
-        function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false) {
+        function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false, logId = '') {
             if (!Array.isArray(photoProofs) || photoProofs.length === 0) return '';
             const safeStudent = encodeURIComponent(studentName || '-');
             const safeKelas = encodeURIComponent(kelas || '-');
             const safeTanggal = encodeURIComponent(tanggalLabel || '-');
             const safeScope = encodeURIComponent(scope === 'kaih' ? '7 KAIH di Rumah' : 'Jurnal Mengaji & Pembiasaan');
+            const canDeletePhoto = !compact && logId && !(currentRole === 'ortu' && ORTU_READ_ONLY);
 
             const thumbs = photoProofs.map(p => {
                 const labelText = p.habitKey || activityLabel || 'Bukti Foto';
                 const capText = p.caption || fallbackNote || `Bukti foto ${labelText}`;
+                const delPhotoBtn = canDeletePhoto
+                    ? `<button type="button" onclick="event.stopPropagation(); deleteTahfidzPhoto('${logId}', '${p.id}')" title="Hapus Bukti Foto Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`
+                    : '';
                 return `
-                    <button type="button" onclick="openPhotoLightboxFromEncoded('${safeScope}', '${safeStudent}', '${safeKelas}', '${safeTanggal}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left">
-                        <img src="${p.dataUrl}" alt="${escapeHtml(labelText)}" class="w-full h-full object-cover group-hover:scale-105 transition">
-                    </button>
+                    <div class="relative inline-flex items-start">
+                        <button type="button" onclick="openPhotoLightboxFromEncoded('${safeScope}', '${safeStudent}', '${safeKelas}', '${safeTanggal}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left">
+                            <img src="${p.dataUrl}" alt="${escapeHtml(labelText)}" class="w-full h-full object-cover group-hover:scale-105 transition">
+                        </button>
+                        ${delPhotoBtn ? `<div class="ml-1">${delPhotoBtn}</div>` : ''}
+                    </div>
                 `;
             }).join('');
 
@@ -1515,6 +1522,37 @@
                     <div class="flex items-center gap-1.5 flex-wrap">${thumbs}</div>
                 </div>
             `;
+        }
+
+        function deleteTahfidzLog(logId) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const exists = tahfidzLogs.some(l => l.id === logId);
+            if (!exists) return;
+            tahfidzLogs = tahfidzLogs.filter(l => l.id !== logId);
+            saveAllToStorage();
+            updateMenuBadges();
+            renderTahfidzStudentView();
+            renderDashboard();
+            showToast('Setoran mengaji & bukti fotonya dihapus.', 'warning');
+        }
+
+        function deleteTahfidzPhoto(logId, photoId) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const idx = tahfidzLogs.findIndex(l => l.id === logId);
+            if (idx === -1) return;
+            const currentPhotos = Array.isArray(tahfidzLogs[idx].photoProofs) ? tahfidzLogs[idx].photoProofs : [];
+            tahfidzLogs[idx].photoProofs = currentPhotos.filter(p => p.id !== photoId);
+            saveAllToStorage();
+            updateMenuBadges();
+            renderTahfidzStudentView();
+            renderDashboard();
+            showToast('Bukti foto setoran dihapus.', 'warning');
         }
 
         function openPhotoLightboxFromEncoded(encScope, encStudent, encKelas, encTanggal, encLabel, encCaption, encDataUrl) {
@@ -1789,7 +1827,17 @@
                 const res = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
                 if (!res.ok) return false;
 
-                const data = await res.json();
+                const rawText = await res.text();
+                let data = null;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (e) {
+                    const firstBrace = rawText.indexOf('{');
+                    const lastBrace = rawText.lastIndexOf('}');
+                    if (firstBrace !== -1 && lastBrace > firstBrace) {
+                        data = JSON.parse(rawText.slice(firstBrace, lastBrace + 1));
+                    }
+                }
                 if (!data || data.status === 'empty' || data.status === 'error') {
                     return false;
                 }
@@ -2236,7 +2284,12 @@
             if (logs.length === 0) {
                 logListEl.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada riwayat setoran untuk ${escapeHtml(student.nama)}.</p>`;
             } else {
-                logListEl.innerHTML = logs.map(log => `
+                logListEl.innerHTML = logs.map(log => {
+                    const canDelete = !(currentRole === 'ortu' && ORTU_READ_ONLY);
+                    const deleteBtnHtml = canDelete
+                        ? `<button type="button" onclick="deleteTahfidzLog('${log.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Setoran &amp; Bukti Foto"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
+                        : '';
+                    return `
                     <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -2244,16 +2297,20 @@
                                 <span class="text-slate-600">(${escapeHtml(log.ayat)})</span>
                                 <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${log.statusSurat === 'Lancar' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(log.statusSurat)}</span>
                             </div>
-                            <span class="text-[11px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span>
+                                ${deleteBtnHtml}
+                            </div>
                         </div>
                         <p class="text-[11px] text-slate-600">
                             Predikat: <strong class="text-slate-800">${escapeHtml(log.predikat)}</strong> • Penyimak: <strong class="text-slate-800">${escapeHtml(log.penyimak)}</strong>
                         </p>
                         ${log.catatan ? `<p class="text-slate-700 italic">"${escapeHtml(log.catatan)}"</p>` : ''}
                         ${log.balasanGuru ? `<p class="text-[11px] text-emerald-800 font-semibold">🏫 Balasan Guru: ${escapeHtml(log.balasanGuru)}</p>` : ''}
-                        ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan)}
+                        ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan, false, log.id)}
                     </div>
-                `).join('');
+                `;
+                }).join('');
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -3180,7 +3237,21 @@
             applyRoleTabVisibility();
             applyOrtuReadOnlyState();
             updateMenuBadges();
-            loadLatestFromCloudDrive(true);
+            loadLatestFromCloudDrive(false).then((loaded) => {
+                if (!loaded) {
+                    setTimeout(() => { loadLatestFromCloudDrive(true); }, 1200);
+                }
+            });
+            setInterval(() => {
+                if (!document.hidden && getActiveCloudWebhookUrl()) {
+                    loadLatestFromCloudDrive(true);
+                }
+            }, 30000);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && getActiveCloudWebhookUrl()) {
+                    loadLatestFromCloudDrive(true);
+                }
+            });
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
