@@ -1187,6 +1187,9 @@
             </svg>`
         );
 
+        // Opsional: isi default URL Web App Apps Script jika ingin langsung terisi di semua perangkat
+        const DEFAULT_CLOUD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzWytAhukMX3AugacEKzzF8wcWrgp9DvDzq_Kb7-CHPYp-FzxbGJHtPcC_cIXASkEY0/exec';
+
         const STORAGE_KEYS = {
             STUDENTS: 'pangesti_bodag_students_v1',
             TAHFIDZ_PROGRESS: 'pangesti_bodag_tahfidz_progress_v1',
@@ -1196,6 +1199,11 @@
             PUNISHMENT_LOGS: 'pangesti_bodag_punishment_logs_v1',
             CLOUD_URL: 'pangesti_bodag_cloud_url_v1'
         };
+
+        function getActiveCloudWebhookUrl() {
+            const saved = (localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '').trim();
+            return saved || DEFAULT_CLOUD_WEBHOOK_URL.trim();
+        }
         const LEGACY_HERO_KEYS = ['pangesti_bodag_hero_photo_v1', 'pangesti_bodag_hero_pos_v1'];
 
         const ORTU_ALLOWED_TABS = ['tahfidz', 'kaih'];
@@ -1656,7 +1664,7 @@
         let autoBackupTimer = null;
 
         function triggerAutoCloudBackup(immediate = false) {
-            const webhookUrl = (localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '').trim();
+            const webhookUrl = getActiveCloudWebhookUrl();
             if (!webhookUrl) return;
 
             const sendPayload = async () => {
@@ -1706,6 +1714,102 @@
             triggerAutoCloudBackup();
         }
 
+        function applyDatasetObject(data, persistLocal = true, sendCloudBackup = false) {
+            if (!data || typeof data !== 'object') return false;
+            let hasAny = false;
+            if (Array.isArray(data.students)) {
+                students = data.students;
+                hasAny = true;
+            }
+            if (data.tahfidzProgress && typeof data.tahfidzProgress === 'object') {
+                tahfidzProgress = data.tahfidzProgress;
+                hasAny = true;
+            }
+            if (Array.isArray(data.tahfidzLogs)) {
+                tahfidzLogs = data.tahfidzLogs;
+                hasAny = true;
+            }
+            if (data.kaihLogs && typeof data.kaihLogs === 'object') {
+                kaihLogs = data.kaihLogs;
+                hasAny = true;
+            }
+            if (data.karakterLogs && typeof data.karakterLogs === 'object') {
+                karakterLogs = data.karakterLogs;
+                hasAny = true;
+            }
+            if (Array.isArray(data.punishmentLogs)) {
+                punishmentLogs = data.punishmentLogs;
+                hasAny = true;
+            }
+            if (!hasAny) return false;
+
+            if (persistLocal) {
+                try {
+                    localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
+                    localStorage.setItem(STORAGE_KEYS.TAHFIDZ_PROGRESS, JSON.stringify(tahfidzProgress));
+                    localStorage.setItem(STORAGE_KEYS.TAHFIDZ_LOGS, JSON.stringify(tahfidzLogs));
+                    localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(kaihLogs));
+                    localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
+                    localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
+                } catch (e) {
+                    showToast('Penyimpanan browser penuh saat menyimpan data terbaru.', 'warning');
+                }
+            }
+            if (sendCloudBackup) {
+                triggerAutoCloudBackup();
+            }
+            return true;
+        }
+
+        function refreshAllViews() {
+            populateSetoranStudents(document.getElementById('setoran-siswa')?.value || null);
+            populateKaihStudents(document.getElementById('kaih-siswa')?.value || null);
+            if (currentRole === 'ortu') {
+                populateOrtuStudentSelect();
+                applyOrtuSelectionToForms();
+            }
+            renderDashboard();
+            renderTahfidzStudentView();
+            loadKaihFormForSelected();
+            renderKarakterTable();
+            renderStudentsTable();
+            renderRekapTable();
+            renderPunishmentHistoryPanel();
+            updateMenuBadges();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function loadLatestFromCloudDrive(silent = true) {
+            const webhookUrl = getActiveCloudWebhookUrl();
+            if (!webhookUrl) return false;
+
+            try {
+                const sep = webhookUrl.includes('?') ? '&' : '?';
+                const fetchUrl = `${webhookUrl}${sep}_t=${Date.now()}`;
+                const res = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
+                if (!res.ok) return false;
+
+                const data = await res.json();
+                if (!data || data.status === 'empty' || data.status === 'error') {
+                    return false;
+                }
+
+                const applied = applyDatasetObject(data, true, false);
+                if (applied) {
+                    refreshAllViews();
+                    if (!silent) {
+                        showToast('Data terbaru berhasil dimuat dari Google Drive.', 'success');
+                    }
+                    return true;
+                }
+            } catch (err) {
+                if (!silent) {
+                    showToast('Tidak dapat memuat data dari Google Drive saat ini.', 'error');
+                }
+            }
+            return false;
+        }
+
         function loadAllFromStorage() {
             try {
                 const rawStudents = localStorage.getItem(STORAGE_KEYS.STUDENTS);
@@ -1716,10 +1820,10 @@
                 }
                 students = JSON.parse(rawStudents) || [];
                 tahfidzProgress = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_PROGRESS) || '{}') || {};
-                tahfidzLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_LOGS) || '[]') || [];
+                tahfidzLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_LOGS) || '[]') || {};
                 kaihLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KAIH_LOGS) || '{}') || {};
                 karakterLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KARAKTER_LOGS) || '{}') || {};
-                punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || [];
+                punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || {};
             } catch (e) {
                 initSampleData();
                 saveAllToStorage();
@@ -2928,7 +3032,7 @@
             };
             const encoded = 'PANGESTI_SYNC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             document.getElementById('sync-code-output').value = encoded;
-            document.getElementById('cloud-webhook-url').value = localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '';
+            document.getElementById('cloud-webhook-url').value = getActiveCloudWebhookUrl();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -2978,12 +3082,15 @@
             }
         }
 
-        function saveCloudWebhookUrl() {
+        async function saveCloudWebhookUrl() {
             const url = (document.getElementById('cloud-webhook-url')?.value || '').trim();
             localStorage.setItem(STORAGE_KEYS.CLOUD_URL, url);
             if (url) {
-                triggerAutoCloudBackup(true);
-                showToast('URL Webhook disimpan & backup otomatis ke Drive dijalankan.', 'success');
+                const loadedFromCloud = await loadLatestFromCloudDrive(true);
+                if (!loadedFromCloud) {
+                    triggerAutoCloudBackup(true);
+                }
+                showToast('URL Webhook disimpan & disinkronkan dengan Google Drive.', 'success');
             } else {
                 showToast('URL Webhook dihapus.', 'warning');
             }
@@ -3073,6 +3180,7 @@
             applyRoleTabVisibility();
             applyOrtuReadOnlyState();
             updateMenuBadges();
+            loadLatestFromCloudDrive(true);
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
     </script>
