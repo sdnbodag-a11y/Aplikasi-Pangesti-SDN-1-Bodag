@@ -351,7 +351,7 @@
             <div class="space-y-2 pt-2 border-t border-slate-100">
                 <label for="cloud-webhook-url" class="block text-xs font-bold text-slate-700">URL Webhook / Apps Script Opsional</label>
                 <div class="flex gap-2">
-                    <input type="url" id="cloud-webhook-url" placeholder="https://script.google.com/macros/s/AKfycbzWytAhukMX3AugacEKzzF8wcWrgp9DvDzq_Kb7-CHPYp-FzxbGJHtPcC_cIXASkEY0/exec" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input type="url" id="cloud-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
                     <button type="button" onclick="saveCloudWebhookUrl()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-xs transition">
                         Simpan URL
                     </button>
@@ -1653,6 +1653,45 @@
             punishmentLogs = [];
         }
 
+        let autoBackupTimer = null;
+
+        function triggerAutoCloudBackup(immediate = false) {
+            const webhookUrl = (localStorage.getItem(STORAGE_KEYS.CLOUD_URL) || '').trim();
+            if (!webhookUrl) return;
+
+            const sendPayload = async () => {
+                const payload = {
+                    action: 'backup_json',
+                    source: 'Aplikasi PANGESTI & 7 KAIH - SD Negeri 1 Bodag',
+                    updatedAt: new Date().toISOString(),
+                    students,
+                    tahfidzProgress,
+                    tahfidzLogs,
+                    kaihLogs,
+                    karakterLogs,
+                    punishmentLogs
+                };
+
+                try {
+                    await fetch(webhookUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                } catch (err) {
+                    console.error('Gagal mengirim backup otomatis ke Google Drive:', err);
+                }
+            };
+
+            clearTimeout(autoBackupTimer);
+            if (immediate) {
+                sendPayload();
+            } else {
+                autoBackupTimer = setTimeout(sendPayload, 1500);
+            }
+        }
+
         function saveAllToStorage() {
             try {
                 localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
@@ -1662,8 +1701,9 @@
                 localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
                 localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
             } catch (e) {
-                showToast('Penyimpanan browser penuh. Gunakan Backup JSON untuk menyimpan arsip.', 'error');
+                showToast('Penyimpanan browser penuh. Data tetap dikirim ke Google Drive jika URL aktif.', 'warning');
             }
+            triggerAutoCloudBackup();
         }
 
         function loadAllFromStorage() {
@@ -2941,7 +2981,12 @@
         function saveCloudWebhookUrl() {
             const url = (document.getElementById('cloud-webhook-url')?.value || '').trim();
             localStorage.setItem(STORAGE_KEYS.CLOUD_URL, url);
-            showToast('URL Webhook disimpan.', 'success');
+            if (url) {
+                triggerAutoCloudBackup(true);
+                showToast('URL Webhook disimpan & backup otomatis ke Drive dijalankan.', 'success');
+            } else {
+                showToast('URL Webhook dihapus.', 'warning');
+            }
         }
 
         function exportBackupJson() {
