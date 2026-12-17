@@ -61,6 +61,7 @@
         .print-only {
             display: none;
         }
+        /* Gaya Menu Bar Kapsul Modern PANGESTI */
         .pangesti-menubar {
             background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #fffbeb 100%);
             border: 1px solid #d1fae5;
@@ -106,6 +107,7 @@
             color: #047857;
             border: 1px solid #a7f3d0;
         }
+        /* Dropdown Punishment & Submenu Responsif HP / Tablet */
         .punishment-dropdown {
             position: relative;
         }
@@ -433,7 +435,9 @@
         </div>
     </div>
 
-    <!-- BANNER FOTO DEWAN GURU SD NEGERI 1 BODAG -->
+    <!-- ===================================================================== -->
+    <!-- BANNER FOTO DEWAN GURU SD NEGERI 1 BODAG (LOKAL GITHUB PAGES)          -->
+    <!-- ===================================================================== -->
     <header class="w-full bg-white border-b border-emerald-200/80 shadow-sm no-print">
         <div id="heroBanner" aria-label="Foto Resmi Dewan Guru SD Negeri 1 Bodag" class="relative w-full h-[320px] sm:h-[380px] lg:h-[430px] bg-slate-900 overflow-hidden select-none">
             <img id="heroPhotoImg" src="./assets/foto-dewan-guru.jpeg" alt="Foto Resmi Dewan Guru SD Negeri 1 Bodag" class="w-full h-full object-cover object-[center_20%]">
@@ -571,6 +575,7 @@
                     </button>
 
                     <div class="punishment-menu">
+                        <!-- DENDA 2 RIBU -->
                         <div class="punishment-sub-wrapper">
                             <button type="button" onclick="togglePunishmentSubmenu(event, this)" class="punishment-sub-trigger">
                                 <span>Denda 2 Ribu (Rp 2.000)</span>
@@ -586,6 +591,7 @@
                             </div>
                         </div>
 
+                        <!-- DENDA 3 RIBU -->
                         <div class="punishment-sub-wrapper">
                             <button type="button" onclick="togglePunishmentSubmenu(event, this)" class="punishment-sub-trigger">
                                 <span>Denda 3 Ribu (Rp 3.000)</span>
@@ -600,6 +606,7 @@
                             </div>
                         </div>
 
+                        <!-- DENDA 5 RIBU -->
                         <div class="punishment-sub-wrapper">
                             <button type="button" onclick="togglePunishmentSubmenu(event, this)" class="punishment-sub-trigger">
                                 <span>Denda 5 Ribu (Rp 5.000)</span>
@@ -643,15 +650,16 @@
                 <i data-lucide="home" class="w-4 h-4 text-amber-700 shrink-0"></i>
                 <span>Portal Orang Tua aktif: hanya menampilkan <strong>Jurnal Tahfidz Juz 30</strong> &amp; <strong>7 KAIH di Rumah</strong> untuk putra/putri terpilih.</span>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-2">
                 <label for="ortu-student-select" class="text-[11px] font-bold text-amber-900">Ananda:</label>
                 <select id="ortu-student-select" onchange="handleOrtuStudentChange(this.value)" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500"></select>
-                <span id="ortu-walikelas-info" class="text-[11px] font-bold text-emerald-800"></span>
             </div>
         </div>
     </div>
 
-    <!-- KONTEN UTAMA APLIKASI -->
+    <!-- ===================================================================== -->
+    <!-- KONTEN UTAMA APLIKASI                                                  -->
+    <!-- ===================================================================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
         <!-- TAB 1: DASHBOARD & RINGKASAN -->
@@ -1244,9 +1252,7 @@
                 <div>
                     <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">APRESIASI &amp; MOTIVASI SISWA PANGESTI</span>
                     <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Menu Rewards &amp; Penukaran Bintang</h2>
-                    <p class="text-xs text-slate-500">
-                        Kebaikan = 1 bintang (Rp 1.000/bintang, tukar tiap 5 bintang) • Juara Kelas = 3 bintang (Piala + Sertifikat) • Juara 1 Kecamatan = 10 bintang (Rp 100.000 + Sertifikat) • Juara 2 Kecamatan = 7 bintang (Rp 70.000 + Sertifikat) • Juara 3 Kecamatan = 5 bintang (Rp 50.000 + Sertifikat)
-                    </p>
+                    <p class="text-xs text-slate-500">1 kebaikan = 1 bintang (tukar tiap 5 bintang) • Juara Kelas = 3 bintang (Piala + Sertifikat) • Juara 1 Kecamatan = 10 bintang (Rp 100.000 + Sertifikat) • Juara 2 Kecamatan = 7 bintang (Rp 70.000 + Sertifikat) • Juara 3 Kecamatan = 5 bintang (Rp 50.000 + Sertifikat)</p>
                 </div>
                 <span id="reward-tab-count-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold self-start sm:self-auto">0 Riwayat</span>
             </div>
@@ -1299,18 +1305,23 @@
                                 <input type="number" id="reward-bintang" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold outline-none focus:ring-2 focus:ring-amber-500">
                             </div>
                             <div>
-                                <label for="reward-nominal" class="block text-[11px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+                                <label for="reward-nominal" class="block text-[11px] font-bold text-slate-600 mb-1">Nominal Uang Pembinaan (Rp)</label>
                                 <input type="number" id="reward-nominal" min="0" step="500" value="1000" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold outline-none focus:ring-2 focus:ring-amber-500">
                             </div>
                         </div>
 
+                        <div>
+                            <label for="reward-fasilitas" class="block text-[11px] font-bold text-slate-600 mb-1">Hadiah / Fasilitas Tambahan</label>
+                            <input type="text" id="reward-fasilitas" value="-" placeholder="Contoh: Piala + Sertifikat atau Sertifikat" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+
                         <div id="reward-bonus-box" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
-                            🏅 Termasuk Sertifikat Penghargaan Resmi
+                            🏅 Termasuk Piala / Sertifikat Penghargaan Resmi
                         </div>
 
                         <div>
                             <label for="reward-catatan" class="block text-[11px] font-bold text-slate-600 mb-1">Catatan Kebaikan / Prestasi</label>
-                            <input type="text" id="reward-catatan" placeholder="Contoh: Membantu teman piket, Juara 1 Kelas..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-amber-500">
+                            <input type="text" id="reward-catatan" placeholder="Contoh: Membantu teman piket, Juara 1 Kelas, Juara 1 Kecamatan..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-amber-500">
                         </div>
 
                         <div class="flex flex-wrap gap-2 pt-1">
@@ -1357,7 +1368,7 @@
                                 <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
                                     <th class="py-2 px-3 font-extrabold">Tanggal</th>
                                     <th class="py-2 px-3 font-extrabold">Siswa</th>
-                                    <th class="py-2 px-3 font-extrabold">Kategori</th>
+                                    <th class="py-2 px-3 font-extrabold">Kategori &amp; Hadiah</th>
                                     <th class="py-2 px-2 font-extrabold text-center">Bintang</th>
                                     <th class="py-2 px-3 font-extrabold text-right">Nominal</th>
                                     <th class="py-2 px-2 font-extrabold text-center">WA</th>
@@ -1372,8 +1383,8 @@
         </section>
 
     </main>
-<script>
-        <script>
+
+    <script>
         const LOCKED_HERO_PHOTO_SRC = 'https://lh3.googleusercontent.com/d/1D0Dhmoqw3RyUP61A24XDrJnFvIwiYHQq';
         const LOCKED_HERO_PHOTO_FALLBACK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
             `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="460" viewBox="0 0 1400 460">
@@ -1390,38 +1401,7 @@
             </svg>`
         );
 
-        // Opsional: isi default URL Web App Apps Script jika ingin langsung terisi di semua perangkat
         const DEFAULT_CLOUD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzWytAhukMX3AugacEKzzF8wcWrgp9DvDzq_Kb7-CHPYp-FzxbGJHtPcC_cIXASkEY0/exec';
-
-        // DAFTAR NOMOR WHATSAPP WALI KELAS (KELAS 1–6) — GANTI DENGAN NOMOR ASLI (AWALAN 62)
-        const WALI_KELAS_WA = {
-            '1': { nama: 'Wali Kelas 1', wa: '6281234567001' },
-            '2': { nama: 'Wali Kelas 2', wa: '6281234567002' },
-            '3': { nama: 'Wali Kelas 3', wa: '6281234567003' },
-            '4': { nama: 'Wali Kelas 4', wa: '6281234567004' },
-            '5': { nama: 'Wali Kelas 5', wa: '6281234567005' },
-            '6': { nama: 'Wali Kelas 6', wa: '6281234567006' }
-        };
-
-        function getWaliKelasWa(kelas) {
-            const info = WALI_KELAS_WA[String(kelas || '').trim()];
-            return info ? normalizeWaNumber(info.wa) : '';
-        }
-
-        function updateOrtuWaliKelasBadge(student) {
-            const wkEl = document.getElementById('ortu-walikelas-info');
-            if (!wkEl) return;
-            if (!student) {
-                wkEl.textContent = '';
-                return;
-            }
-            const kStr = String(student.kelas || '').trim();
-            const info = WALI_KELAS_WA[kStr];
-            const waNorm = getWaliKelasWa(kStr);
-            wkEl.textContent = waNorm
-                ? `• Tujuan WA: ${info.nama} (+${waNorm})`
-                : `• Tujuan WA: Wali Kelas ${kStr} (belum diatur)`;
-        }
 
         const STORAGE_KEYS = {
             STUDENTS: 'pangesti_bodag_students_v1',
@@ -1441,7 +1421,7 @@
         const LEGACY_HERO_KEYS = ['pangesti_bodag_hero_photo_v1', 'pangesti_bodag_hero_pos_v1'];
 
         const ORTU_ALLOWED_TABS = ['tahfidz', 'kaih'];
-        const GURU_PIN = '20511267'; // Ganti PIN Mode Guru di sini (4-6 digit)
+        const GURU_PIN = '20511267';
         let guruPinUnlocked = false;
         let pendingGuruPinCallback = null;
         const ORTU_READ_ONLY = false;
@@ -1507,12 +1487,15 @@
         let pendingPunishmentSelection = { nominal: 2000, jenis: 'Membuang sampah sembarangan' };
         let analyticsChart = null;
 
-        let pendingPhotoDrafts = { tahfidz: [], kaih: [] };
+        let pendingPhotoDrafts = {
+            tahfidz: [],
+            kaih: []
+        };
+
         let pendingAudioDraft = null;
         let mediaRecorderInstance = null;
         let recordedAudioChunks = [];
         let activeMicStream = null;
-        let rewardLogs = [];
 
         function getSortedStudentsByClass(list = students) {
             const orderMap = { '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6 };
@@ -1521,6 +1504,7 @@
                 const kB = String(b.kelas || '').trim();
                 const rankA = orderMap[kA] ?? 99;
                 const rankB = orderMap[kB] ?? 99;
+
                 if (rankA !== rankB) return rankA - rankB;
                 if (kA !== kB) return kA.localeCompare(kB, 'id', { numeric: true });
                 return (a.nama || '').localeCompare(b.nama || '', 'id', { sensitivity: 'base' });
@@ -1528,10 +1512,15 @@
         }
 
         function enforceLockedHeroPhoto() {
-            LEGACY_HERO_KEYS.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            LEGACY_HERO_KEYS.forEach(k => {
+                try { localStorage.removeItem(k); } catch (e) {}
+            });
             const img = document.getElementById('heroPhotoImg');
             if (!img) return;
-            img.onerror = function () { this.onerror = null; this.src = LOCKED_HERO_PHOTO_FALLBACK; };
+            img.onerror = function () {
+                this.onerror = null;
+                this.src = LOCKED_HERO_PHOTO_FALLBACK;
+            };
             img.src = LOCKED_HERO_PHOTO_SRC;
             img.className = 'w-full h-full object-cover object-[center_20%]';
             img.draggable = false;
@@ -1543,7 +1532,8 @@
 
             const today = getTodayISO();
             const dayKaih = kaihLogs[today] || {};
-            let totalDone = 0, totalEntries = 0;
+            let totalDone = 0;
+            let totalEntries = 0;
             Object.values(dayKaih).forEach(rec => {
                 if (rec && Array.isArray(rec.habits)) {
                     totalEntries++;
@@ -1551,10 +1541,14 @@
                 }
             });
             const kaihBadge = document.getElementById('nav-badge-kaih');
-            if (kaihBadge) kaihBadge.textContent = totalEntries > 0 ? `${Math.round((totalDone / (totalEntries * 7)) * 100)}% KAIH` : '7/7';
+            if (kaihBadge) {
+                kaihBadge.textContent = totalEntries > 0 ? `${Math.round((totalDone / (totalEntries * 7)) * 100)}% KAIH` : '7/7';
+            }
 
             const tahfidzBadge = document.getElementById('nav-badge-tahfidz');
-            if (tahfidzBadge) tahfidzBadge.textContent = `${tahfidzLogs.length} Setoran`;
+            if (tahfidzBadge) {
+                tahfidzBadge.textContent = `${tahfidzLogs.length} Setoran`;
+            }
 
             const punBadge = document.getElementById('nav-badge-punishment');
             if (punBadge) {
@@ -1563,18 +1557,24 @@
             }
 
             const rewBadge = document.getElementById('nav-badge-rewards');
-            if (rewBadge) rewBadge.textContent = `${rewardLogs.length} Reward`;
+            if (rewBadge) {
+                rewBadge.textContent = `${rewardLogs.length} Reward`;
+            }
             const rewTabBadge = document.getElementById('reward-tab-count-badge');
-            if (rewTabBadge) rewTabBadge.textContent = `${rewardLogs.length} Riwayat`;
+            if (rewTabBadge) {
+                rewTabBadge.textContent = `${rewardLogs.length} Riwayat`;
+            }
         }
 
         const MAX_AUDIO_SIZE_BYTES = 4 * 1024 * 1024;
+
         function triggerAudioFilePicker() {
             const input = document.getElementById('tahfidzAudioInput');
             if (!input) return;
             input.value = '';
             input.click();
         }
+
         function readBlobAsDataUrl(blob) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1583,10 +1583,12 @@
                 reader.readAsDataURL(blob);
             });
         }
+
         async function handleAudioFileSelection(event) {
             const file = event && event.target && event.target.files ? event.target.files[0] : null;
             if (event && event.target) event.target.value = '';
             if (!file) return;
+
             if (!file.type || !file.type.startsWith('audio/')) {
                 showToast('Pilih file suara/audio yang valid (MP3, M4A, WAV, OGG).', 'error');
                 return;
@@ -1595,42 +1597,83 @@
                 showToast('Ukuran file suara melebihi 4 MB. Gunakan rekaman singkat per setoran.', 'error');
                 return;
             }
+
             try {
                 const dataUrl = await readBlobAsDataUrl(file);
                 const sizeKb = Math.max(1, Math.round(file.size / 1024));
-                pendingAudioDraft = { dataUrl, fileName: file.name || 'rekaman-hafalan.mp3', mimeType: file.type, sizeKb, sourceType: 'upload', recordedAt: new Date().toISOString() };
+                pendingAudioDraft = {
+                    dataUrl,
+                    fileName: file.name || 'rekaman-hafalan.mp3',
+                    mimeType: file.type,
+                    sizeKb,
+                    sourceType: 'upload',
+                    recordedAt: new Date().toISOString()
+                };
                 renderAudioDraftPreview();
                 showToast(`File suara "${pendingAudioDraft.fileName}" (${sizeKb} KB) siap disimpan.`, 'success');
             } catch (err) {
                 showToast('Gagal memuat file suara.', 'error');
             }
         }
+
         async function startVoiceRecording() {
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
                 showToast('Peramban ini tidak mendukung perekaman suara langsung. Silakan gunakan Upload Suara.', 'warning');
                 return;
             }
+
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 activeMicStream = stream;
                 recordedAudioChunks = [];
-                const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(m => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)) || '';
-                mediaRecorderInstance = preferredMime ? new MediaRecorder(stream, { mimeType: preferredMime }) : new MediaRecorder(stream);
-                mediaRecorderInstance.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recordedAudioChunks.push(ev.data); };
+
+                const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
+                    .find(m => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)) || '';
+
+                mediaRecorderInstance = preferredMime
+                    ? new MediaRecorder(stream, { mimeType: preferredMime })
+                    : new MediaRecorder(stream);
+
+                mediaRecorderInstance.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) recordedAudioChunks.push(ev.data);
+                };
+
                 mediaRecorderInstance.onstop = async () => {
                     const actualMime = mediaRecorderInstance?.mimeType || preferredMime || 'audio/webm';
                     const blob = new Blob(recordedAudioChunks, { type: actualMime });
-                    if (activeMicStream) { activeMicStream.getTracks().forEach(t => t.stop()); activeMicStream = null; }
-                    const startBtn = document.getElementById('btn-start-record'), stopBtn = document.getElementById('btn-stop-record');
+
+                    if (activeMicStream) {
+                        activeMicStream.getTracks().forEach(t => t.stop());
+                        activeMicStream = null;
+                    }
+
+                    const startBtn = document.getElementById('btn-start-record');
+                    const stopBtn = document.getElementById('btn-stop-record');
                     if (startBtn) startBtn.disabled = false;
                     if (stopBtn) stopBtn.disabled = true;
-                    if (blob.size === 0) { setAudioStatus('Rekaman kosong. Silakan coba rekam ulang.', 'error'); return; }
-                    if (blob.size > MAX_AUDIO_SIZE_BYTES) { setAudioStatus('Rekaman melebihi 4 MB.', 'error'); showToast('Rekaman suara melebihi batas 4 MB.', 'error'); return; }
+
+                    if (blob.size === 0) {
+                        setAudioStatus('Rekaman kosong. Silakan coba rekam ulang.', 'error');
+                        return;
+                    }
+                    if (blob.size > MAX_AUDIO_SIZE_BYTES) {
+                        setAudioStatus('Rekaman melebihi 4 MB. Rekam lebih singkat agar mudah tersimpan.', 'error');
+                        showToast('Rekaman suara melebihi batas 4 MB.', 'error');
+                        return;
+                    }
+
                     try {
                         const dataUrl = await readBlobAsDataUrl(blob);
                         const sizeKb = Math.max(1, Math.round(blob.size / 1024));
                         const ext = actualMime.includes('mp4') ? 'm4a' : actualMime.includes('ogg') ? 'ogg' : 'webm';
-                        pendingAudioDraft = { dataUrl, fileName: `rekaman-hafalan-${Date.now()}.${ext}`, mimeType: actualMime, sizeKb, sourceType: 'recorded', recordedAt: new Date().toISOString() };
+                        pendingAudioDraft = {
+                            dataUrl,
+                            fileName: `rekaman-hafalan-${Date.now()}.${ext}`,
+                            mimeType: actualMime,
+                            sizeKb,
+                            sourceType: 'recorded',
+                            recordedAt: new Date().toISOString()
+                        };
                         renderAudioDraftPreview();
                         setAudioStatus(`Rekaman selesai (${sizeKb} KB) & siap disimpan bersama setoran.`, 'success');
                         showToast('Rekaman suara hafalan siap disimpan!', 'success');
@@ -1638,66 +1681,148 @@
                         setAudioStatus('Gagal memproses hasil rekaman suara.', 'error');
                     }
                 };
+
                 mediaRecorderInstance.start();
-                document.getElementById('btn-start-record').disabled = true;
-                document.getElementById('btn-stop-record').disabled = false;
+                const startBtn = document.getElementById('btn-start-record');
+                const stopBtn = document.getElementById('btn-stop-record');
+                if (startBtn) startBtn.disabled = true;
+                if (stopBtn) stopBtn.disabled = false;
                 setAudioStatus('🔴 Sedang merekam suara hafalan... Klik Stop jika selesai.', 'recording');
             } catch (err) {
-                showToast('Izin mikrofon ditolak atau tidak tersedia.', 'error');
-                setAudioStatus('Akses mikrofon tidak aktif.', 'error');
+                showToast('Izin mikrofon ditolak atau tidak tersedia di perangkat ini.', 'error');
+                setAudioStatus('Akses mikrofon tidak aktif. Anda tetap bisa mengunggah file suara.', 'error');
             }
         }
-        function stopVoiceRecording() { if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') mediaRecorderInstance.stop(); }
+
+        function stopVoiceRecording() {
+            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+                mediaRecorderInstance.stop();
+            }
+        }
+
         function setAudioStatus(text, tone = 'idle') {
             const el = document.getElementById('audio-record-status');
             if (!el) return;
             el.textContent = text;
-            el.className = tone === 'recording' ? 'text-[11px] font-extrabold text-rose-700 animate-pulse' : tone === 'success' ? 'text-[11px] font-bold text-emerald-800' : tone === 'error' ? 'text-[11px] font-bold text-rose-700' : 'text-[11px] font-semibold text-amber-900';
+            el.className = tone === 'recording'
+                ? 'text-[11px] font-extrabold text-rose-700 animate-pulse'
+                : tone === 'success'
+                    ? 'text-[11px] font-bold text-emerald-800'
+                    : tone === 'error'
+                        ? 'text-[11px] font-bold text-rose-700'
+                        : 'text-[11px] font-semibold text-amber-900';
         }
+
         function renderAudioDraftPreview() {
-            const box = document.getElementById('tahfidz-audio-preview-box'), nameEl = document.getElementById('tahfidz-audio-name'), player = document.getElementById('tahfidz-audio-preview');
+            const box = document.getElementById('tahfidz-audio-preview-box');
+            const nameEl = document.getElementById('tahfidz-audio-name');
+            const player = document.getElementById('tahfidz-audio-preview');
             if (!box || !nameEl || !player) return;
-            if (!pendingAudioDraft || !pendingAudioDraft.dataUrl) { box.classList.add('hidden'); player.removeAttribute('src'); return; }
+
+            if (!pendingAudioDraft || !pendingAudioDraft.dataUrl) {
+                box.classList.add('hidden');
+                player.removeAttribute('src');
+                return;
+            }
+
             const labelSource = pendingAudioDraft.sourceType === 'recorded' ? 'Rekaman Mic' : 'File Upload';
             nameEl.textContent = `🎤 ${pendingAudioDraft.fileName} (${labelSource} • ${pendingAudioDraft.sizeKb} KB)`;
             player.src = pendingAudioDraft.dataUrl;
             box.classList.remove('hidden');
         }
+
         function clearAudioDraft() {
-            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') { try { mediaRecorderInstance.stop(); } catch (e) {} }
-            if (activeMicStream) { activeMicStream.getTracks().forEach(t => t.stop()); activeMicStream = null; }
+            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+                try { mediaRecorderInstance.stop(); } catch (e) {}
+            }
+            if (activeMicStream) {
+                activeMicStream.getTracks().forEach(t => t.stop());
+                activeMicStream = null;
+            }
             pendingAudioDraft = null;
-            const s = document.getElementById('btn-start-record'), p = document.getElementById('btn-stop-record');
-            if (s) s.disabled = false; if (p) p.disabled = true;
+            const startBtn = document.getElementById('btn-start-record');
+            const stopBtn = document.getElementById('btn-stop-record');
+            if (startBtn) startBtn.disabled = false;
+            if (stopBtn) stopBtn.disabled = true;
             renderAudioDraftPreview();
             setAudioStatus('Belum ada file atau rekaman suara dipilih.', 'idle');
         }
+
         function renderAudioProofPlayer(audioProof, logId = '', compact = false) {
             if (!audioProof || !audioProof.dataUrl) return '';
             const canDelete = !(currentRole === 'ortu' && ORTU_READ_ONLY) && Boolean(logId);
-            const delBtn = canDelete ? `<button type="button" onclick="deleteTahfidzAudio('${logId}')" title="Hapus Bukti Suara Ini" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold transition shrink-0">Hapus Suara</button>` : '';
-            return `<div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-1.5"><div class="flex items-center justify-between gap-2 text-[10px]"><span class="font-extrabold text-amber-950 truncate">🎤 ${escapeHtml(audioProof.fileName || 'Rekaman Hafalan')} ${audioProof.sizeKb ? `(${audioProof.sizeKb} KB)` : ''}</span>${delBtn}</div><audio controls preload="none" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio></div>`;
+            const delBtn = canDelete
+                ? `<button type="button" onclick="deleteTahfidzAudio('${logId}')" title="Hapus Bukti Suara Ini" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold transition shrink-0">Hapus Suara</button>`
+                : '';
+
+            return `
+                <div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-[10px]">
+                        <span class="font-extrabold text-amber-950 truncate">🎤 ${escapeHtml(audioProof.fileName || 'Rekaman Hafalan')} ${audioProof.sizeKb ? `(${audioProof.sizeKb} KB)` : ''}</span>
+                        ${delBtn}
+                    </div>
+                    <audio controls preload="none" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio>
+                </div>
+            `;
         }
+
         function deleteTahfidzAudio(logId) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) return;
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
             const idx = tahfidzLogs.findIndex(l => l.id === logId);
             if (idx === -1) return;
             delete tahfidzLogs[idx].audioProof;
-            saveAllToStorage(); triggerAutoCloudBackup(true); renderTahfidzStudentView(); renderDashboard();
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            renderTahfidzStudentView();
+            renderDashboard();
             showToast('Bukti suara setoran dihapus & disinkronkan.', 'warning');
         }
 
         function triggerPhotoProofPicker(scope) {
-            const input = document.getElementById(scope === 'kaih' ? 'kaihPhotoInput' : 'tahfidzPhotoInput');
-            if (!input) return; input.value = ''; input.click();
+            const inputId = scope === 'kaih' ? 'kaihPhotoInput' : 'tahfidzPhotoInput';
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            input.value = '';
+            input.click();
         }
-        function handlePhotoDragOver(e, scope) { e.preventDefault(); e.stopPropagation(); const z = document.getElementById(`${scope}-dropzone`); if (z) z.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-100/70'); }
-        function handlePhotoDragLeave(e, scope) { e.preventDefault(); e.stopPropagation(); const z = document.getElementById(`${scope}-dropzone`); if (z) z.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-100/70'); }
-        function handlePhotoDrop(e, scope) { e.preventDefault(); e.stopPropagation(); handlePhotoDragLeave(e, scope); const f = e.dataTransfer?.files ? Array.from(e.dataTransfer.files) : []; if (f.length > 0) processPhotoProofFiles(f, scope); }
-        function handlePhotoProofSelection(event, scope) { const f = event?.target?.files ? Array.from(event.target.files) : []; if (f.length > 0) processPhotoProofFiles(f, scope); if (event?.target) event.target.value = ''; }
+
+        function handlePhotoDragOver(e, scope) {
+            e.preventDefault();
+            e.stopPropagation();
+            const zone = document.getElementById(`${scope}-dropzone`);
+            if (zone) zone.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-100/70');
+        }
+
+        function handlePhotoDragLeave(e, scope) {
+            e.preventDefault();
+            e.stopPropagation();
+            const zone = document.getElementById(`${scope}-dropzone`);
+            if (zone) zone.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-100/70');
+        }
+
+        function handlePhotoDrop(e, scope) {
+            e.preventDefault();
+            e.stopPropagation();
+            handlePhotoDragLeave(e, scope);
+            const files = e.dataTransfer && e.dataTransfer.files ? Array.from(e.dataTransfer.files) : [];
+            if (files.length > 0) processPhotoProofFiles(files, scope);
+        }
+
+        function handlePhotoProofSelection(event, scope) {
+            const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+            if (files.length > 0) processPhotoProofFiles(files, scope);
+            if (event && event.target) event.target.value = '';
+        }
+
         function compressImageFile(file, maxDim = 800, quality = 0.72) {
             return new Promise((resolve, reject) => {
-                if (!file || !file.type || !file.type.startsWith('image/')) { reject(new Error('Bukan file gambar')); return; }
+                if (!file || !file.type || !file.type.startsWith('image/')) {
+                    reject(new Error('Bukan file gambar'));
+                    return;
+                }
                 const reader = new FileReader();
                 reader.onerror = () => reject(new Error('Gagal membaca file'));
                 reader.onload = (ev) => {
@@ -1706,153 +1831,345 @@
                     img.onload = () => {
                         let { width, height } = img;
                         if (width > maxDim || height > maxDim) {
-                            if (width >= height) { height = Math.round((height * maxDim) / width); width = maxDim; }
-                            else { width = Math.round((width * maxDim) / height); height = maxDim; }
+                            if (width >= height) {
+                                height = Math.round((height * maxDim) / width);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width * maxDim) / height);
+                                height = maxDim;
+                            }
                         }
-                        const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
-                        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
                         const dataUrl = canvas.toDataURL('image/jpeg', quality);
-                        resolve({ dataUrl, sizeKb: Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024)) });
+                        const approxBytes = Math.round((dataUrl.length * 3) / 4);
+                        const sizeKb = Math.max(1, Math.round(approxBytes / 1024));
+                        resolve({ dataUrl, sizeKb });
                     };
                     img.src = ev.target.result;
                 };
                 reader.readAsDataURL(file);
             });
         }
+
         async function processPhotoProofFiles(files, scope) {
-            const maxPhotos = 6, currentList = pendingPhotoDrafts[scope] || [];
-            if (currentList.length >= maxPhotos) { showToast(`Maksimal ${maxPhotos} bukti foto per laporan.`, 'error'); return; }
+            const maxPhotos = 6;
+            const currentList = pendingPhotoDrafts[scope] || [];
+            if (currentList.length >= maxPhotos) {
+                showToast(`Maksimal ${maxPhotos} bukti foto per laporan.`, 'error');
+                return;
+            }
+
+            const allowedFiles = files.slice(0, maxPhotos - currentList.length);
             let addedCount = 0;
-            for (const file of files.slice(0, maxPhotos - currentList.length)) {
+
+            for (const file of allowedFiles) {
                 try {
                     const { dataUrl, sizeKb } = await compressImageFile(file, 800, 0.72);
-                    currentList.push({ id: 'photo_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7), dataUrl, caption: '', habitKey: scope === 'kaih' ? KAIH_ITEMS[1].title : 'Mengaji / Murojaah Juz 30', fileName: file.name || 'bukti-foto.jpg', sizeKb, uploadedAt: new Date().toISOString() });
+                    const defaultHabitKey = scope === 'kaih' ? KAIH_ITEMS[1].title : 'Mengaji / Murojaah Juz 30';
+                    currentList.push({
+                        id: 'photo_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                        dataUrl,
+                        caption: '',
+                        habitKey: defaultHabitKey,
+                        fileName: file.name || 'bukti-foto.jpg',
+                        sizeKb,
+                        uploadedAt: new Date().toISOString()
+                    });
                     addedCount++;
-                } catch (err) { showToast(`File "${file.name}" bukan gambar yang valid.`, 'error'); }
+                } catch (err) {
+                    showToast(`File "${file.name}" bukan gambar yang valid.`, 'error');
+                }
             }
-            pendingPhotoDrafts[scope] = currentList; renderPhotoDraftPreviews(scope);
-            if (addedCount > 0) showToast(`${addedCount} bukti foto dikompresi & siap disimpan.`, 'success');
+
+            pendingPhotoDrafts[scope] = currentList;
+            renderPhotoDraftPreviews(scope);
+            if (addedCount > 0) {
+                showToast(`${addedCount} bukti foto dikompresi & siap disimpan.`, 'success');
+            }
         }
-        function updatePhotoDraftMeta(scope, photoId, field, value) { const item = (pendingPhotoDrafts[scope] || []).find(p => p.id === photoId); if (item) item[field] = value; }
-        function removePhotoDraft(scope, photoId) { pendingPhotoDrafts[scope] = (pendingPhotoDrafts[scope] || []).filter(p => p.id !== photoId); renderPhotoDraftPreviews(scope); }
-        function clearPhotoDrafts(scope) { pendingPhotoDrafts[scope] = []; renderPhotoDraftPreviews(scope); }
+
+        function updatePhotoDraftMeta(scope, photoId, field, value) {
+            const list = pendingPhotoDrafts[scope] || [];
+            const item = list.find(p => p.id === photoId);
+            if (item) item[field] = value;
+        }
+
+        function removePhotoDraft(scope, photoId) {
+            pendingPhotoDrafts[scope] = (pendingPhotoDrafts[scope] || []).filter(p => p.id !== photoId);
+            renderPhotoDraftPreviews(scope);
+        }
+
+        function clearPhotoDrafts(scope) {
+            pendingPhotoDrafts[scope] = [];
+            renderPhotoDraftPreviews(scope);
+        }
+
         function renderPhotoDraftPreviews(scope) {
             const container = document.getElementById(`${scope}-photo-preview-list`);
             if (!container) return;
             const list = pendingPhotoDrafts[scope] || [];
-            if (list.length === 0) { container.innerHTML = ''; return; }
+
+            if (list.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
             const habitOptionsHtml = scope === 'kaih'
                 ? KAIH_ITEMS.map(h => `<option value="${h.title}">${h.title}</option>`).join('')
-                : `<option value="Mengaji / Murojaah Juz 30">Mengaji / Murojaah Juz 30</option><option value="Pembiasaan Elok & Disiplin">Pembiasaan Elok &amp; Disiplin</option><option value="Pembiasaan Santun (5S)">Pembiasaan Santun (5S)</option><option value="Berbudi Pekerti / Membantu Ortu">Berbudi Pekerti / Membantu Ortu</option>`;
-            container.innerHTML = list.map(photo => `<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1.5 text-[11px]"><div class="relative h-20 rounded-lg overflow-hidden bg-slate-900"><img src="${photo.dataUrl}" alt="${photo.fileName}" class="w-full h-full object-cover"><button type="button" onclick="removePhotoDraft('${scope}', '${photo.id}')" title="Hapus Foto" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600/90 hover:bg-red-700 text-white flex items-center justify-center shadow"><i data-lucide="x" class="w-3.5 h-3.5"></i></button><span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-semibold">${photo.sizeKb} KB</span></div><select onchange="updatePhotoDraftMeta('${scope}', '${photo.id}', 'habitKey', this.value)" class="w-full px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-bold text-slate-800 outline-none">${habitOptionsHtml.replace(`value="${photo.habitKey}"`, `value="${photo.habitKey}" selected`)}</select><input type="text" value="${escapeHtml(photo.caption || '')}" oninput="updatePhotoDraftMeta('${scope}', '${photo.id}', 'caption', this.value)" placeholder="Keterangan foto (opsional)..." class="w-full px-2 py-1 rounded-lg border border-slate-300 bg-white text-[10px] outline-none"></div>`).join('');
+                : `
+                    <option value="Mengaji / Murojaah Juz 30">Mengaji / Murojaah Juz 30</option>
+                    <option value="Pembiasaan Elok & Disiplin">Pembiasaan Elok &amp; Disiplin</option>
+                    <option value="Pembiasaan Santun (5S)">Pembiasaan Santun (5S)</option>
+                    <option value="Berbudi Pekerti / Membantu Ortu">Berbudi Pekerti / Membantu Ortu</option>
+                `;
+
+            container.innerHTML = list.map(photo => `
+                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1.5 text-[11px]">
+                    <div class="relative h-20 rounded-lg overflow-hidden bg-slate-900">
+                        <img src="${photo.dataUrl}" alt="${photo.fileName}" class="w-full h-full object-cover">
+                        <button type="button" onclick="removePhotoDraft('${scope}', '${photo.id}')" title="Hapus Foto" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600/90 hover:bg-red-700 text-white flex items-center justify-center shadow">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-semibold">${photo.sizeKb} KB</span>
+                    </div>
+                    <select onchange="updatePhotoDraftMeta('${scope}', '${photo.id}', 'habitKey', this.value)" class="w-full px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-bold text-slate-800 outline-none">
+                        ${habitOptionsHtml.replace(`value="${photo.habitKey}"`, `value="${photo.habitKey}" selected`)}
+                    </select>
+                    <input type="text" value="${escapeHtml(photo.caption || '')}" oninput="updatePhotoDraftMeta('${scope}', '${photo.id}', 'caption', this.value)" placeholder="Keterangan foto (opsional)..." class="w-full px-2 py-1 rounded-lg border border-slate-300 bg-white text-[10px] outline-none">
+                </div>
+            `).join('');
+
             lucide.createIcons();
         }
+
         function renderPhotoProofThumbnails(photoProofs, scope, studentName, kelas, tanggalLabel, activityLabel, fallbackNote, compact = false, logId = '', extraMeta = null) {
             if (!Array.isArray(photoProofs) || photoProofs.length === 0) return '';
+            const safeStudent = encodeURIComponent(studentName || '-');
+            const safeKelas = encodeURIComponent(kelas || '-');
+            const safeTanggal = encodeURIComponent(tanggalLabel || '-');
+            const safeScope = encodeURIComponent(scope === 'kaih' ? '7 KAIH di Rumah' : 'Jurnal Mengaji & Pembiasaan');
             const isReadOnlyOrtu = currentRole === 'ortu' && ORTU_READ_ONLY;
+            const canDeleteTahfidzPhoto = scope === 'tahfidz' && !compact && logId && !isReadOnlyOrtu;
+            const canDeleteKaihPhoto = scope === 'kaih' && extraMeta && extraMeta.studentId && extraMeta.dateStr && !isReadOnlyOrtu;
+
             const thumbs = photoProofs.map(p => {
                 const labelText = p.habitKey || activityLabel || 'Bukti Foto';
                 const capText = p.caption || fallbackNote || `Bukti foto ${labelText}`;
-                let delBtn = '';
-                if (scope === 'tahfidz' && !compact && logId && !isReadOnlyOrtu) delBtn = `<button type="button" onclick="event.stopPropagation(); deleteTahfidzPhoto('${logId}', '${p.id}')" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
-                else if (scope === 'kaih' && extraMeta && extraMeta.studentId && extraMeta.dateStr && !isReadOnlyOrtu) delBtn = `<button type="button" onclick="event.stopPropagation(); deleteKaihPhoto('${extraMeta.studentId}', '${extraMeta.dateStr}', '${p.id}')" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
-                return `<div class="relative inline-flex items-start"><button type="button" onclick="openPhotoLightboxFromEncoded('${encodeURIComponent(scope === 'kaih' ? '7 KAIH di Rumah' : 'Jurnal Mengaji & Pembiasaan')}', '${encodeURIComponent(studentName || '-')}', '${encodeURIComponent(kelas || '-')}', '${encodeURIComponent(tanggalLabel || '-')}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left"><img src="${p.dataUrl}" alt="${escapeHtml(labelText)}" class="w-full h-full object-cover group-hover:scale-105 transition"></button>${delBtn ? `<div class="ml-1">${delBtn}</div>` : ''}</div>`;
+                let delPhotoBtn = '';
+                if (canDeleteTahfidzPhoto) {
+                    delPhotoBtn = `<button type="button" onclick="event.stopPropagation(); deleteTahfidzPhoto('${logId}', '${p.id}')" title="Hapus Bukti Foto Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
+                } else if (canDeleteKaihPhoto) {
+                    delPhotoBtn = `<button type="button" onclick="event.stopPropagation(); deleteKaihPhoto('${extraMeta.studentId}', '${extraMeta.dateStr}', '${p.id}')" title="Hapus Foto 7 KAIH Ini" class="w-5 h-5 rounded-full bg-rose-600/95 hover:bg-rose-700 text-white flex items-center justify-center shadow-xs transition"><i data-lucide="x" class="w-3 h-3"></i></button>`;
+                }
+                return `
+                    <div class="relative inline-flex items-start">
+                        <button type="button" onclick="openPhotoLightboxFromEncoded('${safeScope}', '${safeStudent}', '${safeKelas}', '${safeTanggal}', '${encodeURIComponent(labelText)}', '${encodeURIComponent(capText)}', '${encodeURIComponent(p.dataUrl)}')" class="group relative ${compact ? 'w-11 h-11' : 'w-14 h-14'} rounded-lg overflow-hidden border border-emerald-300 bg-slate-900 shadow-xs hover:ring-2 hover:ring-amber-400 transition shrink-0 text-left">
+                            <img src="${p.dataUrl}" alt="${escapeHtml(labelText)}" class="w-full h-full object-cover group-hover:scale-105 transition">
+                        </button>
+                        ${delPhotoBtn ? `<div class="ml-1">${delPhotoBtn}</div>` : ''}
+                    </div>
+                `;
             }).join('');
-            return `<div class="${compact ? 'mt-1 flex items-center gap-1.5 flex-wrap' : 'pt-1.5 flex items-center gap-2 flex-wrap'}"><span class="text-[10px] font-extrabold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full">📷 ${photoProofs.length} Foto</span><div class="flex items-center gap-1.5 flex-wrap">${thumbs}</div></div>`;
+
+            return `
+                <div class="${compact ? 'mt-1 flex items-center gap-1.5 flex-wrap' : 'pt-1.5 flex items-center gap-2 flex-wrap'}">
+                    <span class="text-[10px] font-extrabold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full">📷 ${photoProofs.length} Foto</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">${thumbs}</div>
+                </div>
+            `;
         }
+
         function deleteTahfidzLog(logId) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) return;
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const exists = tahfidzLogs.some(l => l.id === logId);
+            if (!exists) return;
             tahfidzLogs = tahfidzLogs.filter(l => l.id !== logId);
-            saveAllToStorage(); triggerAutoCloudBackup(true); updateMenuBadges(); renderTahfidzStudentView(); renderDashboard();
-            showToast('Setoran mengaji & bukti fotonya dihapus.', 'warning');
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            updateMenuBadges();
+            renderTahfidzStudentView();
+            renderDashboard();
+            showToast('Setoran mengaji & bukti fotonya dihapus & disinkronkan.', 'warning');
         }
+
         function deleteTahfidzPhoto(logId, photoId) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) return;
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
             const idx = tahfidzLogs.findIndex(l => l.id === logId);
             if (idx === -1) return;
-            tahfidzLogs[idx].photoProofs = (tahfidzLogs[idx].photoProofs || []).filter(p => p.id !== photoId);
-            saveAllToStorage(); triggerAutoCloudBackup(true); updateMenuBadges(); renderTahfidzStudentView(); renderDashboard();
-            showToast('Bukti foto setoran dihapus.', 'warning');
+            const currentPhotos = Array.isArray(tahfidzLogs[idx].photoProofs) ? tahfidzLogs[idx].photoProofs : [];
+            tahfidzLogs[idx].photoProofs = currentPhotos.filter(p => p.id !== photoId);
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            updateMenuBadges();
+            renderTahfidzStudentView();
+            renderDashboard();
+            showToast('Bukti foto setoran dihapus & disinkronkan.', 'warning');
         }
+
         function openPhotoLightboxFromEncoded(encScope, encStudent, encKelas, encTanggal, encLabel, encCaption, encDataUrl) {
             document.getElementById('lightbox-badge').textContent = `${decodeURIComponent(encScope).toUpperCase()} • ${decodeURIComponent(encLabel).toUpperCase()}`;
             document.getElementById('lightbox-title').textContent = `${decodeURIComponent(encStudent)} (Kelas ${decodeURIComponent(encKelas)})`;
             document.getElementById('lightbox-meta').textContent = `${decodeURIComponent(encTanggal)} • Kegiatan: ${decodeURIComponent(encLabel)}`;
             document.getElementById('lightbox-caption').textContent = decodeURIComponent(encCaption) || 'Tidak ada keterangan tambahan.';
             document.getElementById('lightbox-image').src = decodeURIComponent(encDataUrl);
+
             const modal = document.getElementById('photo-lightbox-modal');
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
             lucide.createIcons();
         }
+
         function closePhotoLightbox() {
             const modal = document.getElementById('photo-lightbox-modal');
-            modal.classList.add('hidden'); modal.classList.remove('flex');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        function getTodayISO() { const now = new Date(); return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+        function getTodayISO() {
+            const now = new Date();
+            const offsetMs = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offsetMs).toISOString().slice(0, 10);
+        }
+
         function formatTanggalIndo(isoStr) {
             if (!isoStr) return '-';
-            const p = isoStr.split('-'); if (p.length !== 3) return isoStr;
-            const m = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-            return `${parseInt(p[2], 10)} ${m[parseInt(p[1], 10) - 1] || p[1]} ${p[0]}`;
-        }
-        function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-        function createSampleSvgProof(titleText, subText, accentHex = '#059669') {
-            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="${accentHex}"/></linearGradient></defs><rect width="480" height="320" fill="url(#g)"/><circle cx="420" cy="65" r="90" fill="#fbbf24" opacity="0.16"/><rect x="28" y="28" width="424" height="264" rx="18" fill="none" stroke="#fef3c7" stroke-opacity="0.35" stroke-width="2"/><text x="48" y="80" fill="#fde68a" font-family="sans-serif" font-size="14" font-weight="bold">SD NEGERI 1 BODAG • BUKTI PEMBIASAAN</text><text x="48" y="145" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold">${titleText}</text><text x="48" y="182" fill="#d1fae5" font-family="sans-serif" font-size="15">${subText}</text><text x="48" y="255" fill="#fef3c7" font-family="sans-serif" font-size="12">Terhubung Orang Tua &amp; Guru • PANGESTI &amp; 7 KAIH</text></svg>`);
+            const parts = isoStr.split('-');
+            if (parts.length !== 3) return isoStr;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parseInt(parts[2], 10)} ${months[mIdx] || parts[1]} ${parts[0]}`;
         }
 
-        // =====================================================================
-        // MODUL REWARDS & DAFTAR JUARA TERBARU
-        // =====================================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function createSampleSvgProof(titleText, subText, accentHex = '#059669') {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#064e3b"/>
+                        <stop offset="100%" stop-color="${accentHex}"/>
+                    </linearGradient>
+                </defs>
+                <rect width="480" height="320" fill="url(#g)"/>
+                <circle cx="420" cy="65" r="90" fill="#fbbf24" opacity="0.16"/>
+                <rect x="28" y="28" width="424" height="264" rx="18" fill="none" stroke="#fef3c7" stroke-opacity="0.35" stroke-width="2"/>
+                <text x="48" y="80" fill="#fde68a" font-family="sans-serif" font-size="14" font-weight="bold">SD NEGERI 1 BODAG • BUKTI PEMBIASAAN</text>
+                <text x="48" y="145" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="bold">${titleText}</text>
+                <text x="48" y="182" fill="#d1fae5" font-family="sans-serif" font-size="15">${subText}</text>
+                <text x="48" y="255" fill="#fef3c7" font-family="sans-serif" font-size="12">Terhubung Orang Tua &amp; Guru • PANGESTI &amp; 7 KAIH</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        let rewardLogs = [];
+
+        const REWARD_PRESETS = {
+            kebaikan_1: {
+                label: '1 Kebaikan',
+                bintang: 1,
+                nominal: 1000,
+                fasilitas: '-',
+                hasBonusBox: false
+            },
+            tukar_5_bintang: {
+                label: 'Penukaran 5 Bintang Kebaikan',
+                bintang: 5,
+                nominal: 5000,
+                fasilitas: '-',
+                hasBonusBox: false
+            },
+            juara_kelas: {
+                label: 'Juara Kelas',
+                bintang: 3,
+                nominal: 0,
+                fasilitas: 'Piala + Sertifikat',
+                hasBonusBox: true
+            },
+            juara_1_kecamatan: {
+                label: 'Juara 1 Kecamatan',
+                bintang: 10,
+                nominal: 100000,
+                fasilitas: 'Rp 100.000 + Sertifikat',
+                hasBonusBox: true
+            },
+            juara_2_kecamatan: {
+                label: 'Juara 2 Kecamatan',
+                bintang: 7,
+                nominal: 70000,
+                fasilitas: 'Rp 70.000 + Sertifikat',
+                hasBonusBox: true
+            },
+            juara_3_kecamatan: {
+                label: 'Juara 3 Kecamatan',
+                bintang: 5,
+                nominal: 50000,
+                fasilitas: 'Rp 50.000 + Sertifikat',
+                hasBonusBox: true
+            }
+        };
+
         function populateRewardStudents(preferredId = null) {
             const kelasSel = document.getElementById('reward-kelas');
             const siswaSel = document.getElementById('reward-siswa');
             if (!kelasSel || !siswaSel) return;
+
             const list = students.filter(s => s.kelas === kelasSel.value);
             if (list.length === 0) {
                 siswaSel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`;
             } else {
                 const targetId = preferredId && list.some(s => s.id === preferredId) ? preferredId : list[0].id;
-                siswaSel.innerHTML = list.map(s => `<option value="${s.id}" ${s.id === targetId ? 'selected' : ''}>${escapeHtml(s.nama)} (Absen ${escapeHtml(s.nisn)})</option>`).join('');
+                siswaSel.innerHTML = list
+                    .map(s => `<option value="${s.id}" ${s.id === targetId ? 'selected' : ''}>${escapeHtml(s.nama)} (Absen ${escapeHtml(s.nisn)})</option>`)
+                    .join('');
             }
             renderRewardSummaryForStudent();
         }
 
         function syncRewardPreset() {
-            const kat = document.getElementById('reward-kategori')?.value;
+            const kat = document.getElementById('reward-kategori')?.value || 'kebaikan_1';
             const starInput = document.getElementById('reward-bintang');
             const nomInput = document.getElementById('reward-nominal');
+            const fasInput = document.getElementById('reward-fasilitas');
             const bonusBox = document.getElementById('reward-bonus-box');
             if (!starInput || !nomInput || !bonusBox) return;
 
-            bonusBox.classList.add('hidden');
-            if (kat === 'kebaikan_1') {
-                starInput.value = 1; nomInput.value = 1000;
-            } else if (kat === 'tukar_5_bintang') {
-                starInput.value = 5; nomInput.value = 5000;
-            } else if (kat === 'juara_kelas') {
-                starInput.value = 3; nomInput.value = 0;
-                bonusBox.textContent = '🏆 Termasuk Piala + Sertifikat';
+            const preset = REWARD_PRESETS[kat] || REWARD_PRESETS.kebaikan_1;
+            starInput.value = preset.bintang;
+            nomInput.value = preset.nominal;
+            if (fasInput) fasInput.value = preset.fasilitas;
+
+            if (preset.hasBonusBox) {
+                bonusBox.textContent = `🏅 Hadiah: ${preset.fasilitas}`;
                 bonusBox.classList.remove('hidden');
-            } else if (kat === 'juara_1_kecamatan') {
-                starInput.value = 10; nomInput.value = 100000;
-                bonusBox.textContent = '🏅 Termasuk Sertifikat Penghargaan Resmi (Juara 1 Kecamatan)';
-                bonusBox.classList.remove('hidden');
-            } else if (kat === 'juara_2_kecamatan') {
-                starInput.value = 7; nomInput.value = 70000;
-                bonusBox.textContent = '🏅 Termasuk Sertifikat Penghargaan Resmi (Juara 2 Kecamatan)';
-                bonusBox.classList.remove('hidden');
-            } else if (kat === 'juara_3_kecamatan') {
-                starInput.value = 5; nomInput.value = 50000;
-                bonusBox.textContent = '🏅 Termasuk Sertifikat Penghargaan Resmi (Juara 3 Kecamatan)';
-                bonusBox.classList.remove('hidden');
+            } else {
+                bonusBox.classList.add('hidden');
             }
         }
 
         function getStudentAvailableStars(studentId) {
             return rewardLogs
                 .filter(r => r.studentId === studentId && (r.kategori === 'kebaikan_1' || r.kategori === 'tukar_5_bintang'))
-                .reduce((sum, r) => r.kategori === 'kebaikan_1' ? sum + Number(r.bintang || 0) : sum - Number(r.bintang || 0), 0);
+                .reduce((sum, r) => {
+                    if (r.kategori === 'kebaikan_1') return sum + Number(r.bintang || 0);
+                    if (r.kategori === 'tukar_5_bintang') return sum - Number(r.bintang || 0);
+                    return sum;
+                }, 0);
         }
 
         function renderRewardSummaryForStudent() {
@@ -1862,11 +2179,15 @@
             const btnTukar = document.getElementById('btn-tukar-5-bintang');
             const waPreview = document.getElementById('reward-wa-preview');
             if (!studentId || !saldoEl || !infoEl || !btnTukar) return;
+
             const st = students.find(s => s.id === studentId);
             if (waPreview) {
                 const waNorm = normalizeWaNumber(st && st.wa);
-                waPreview.textContent = st ? (waNorm ? `Orang Tua: ${st.ortu || '-'} • WA: +${waNorm}` : `Orang Tua: ${st.ortu || '-'} • Nomor WA belum diisi`) : 'WA Orang Tua: -';
+                waPreview.textContent = st
+                    ? (waNorm ? `Orang Tua: ${st.ortu || '-'} • WA: +${waNorm}` : `Orang Tua: ${st.ortu || '-'} • Nomor WA belum diisi`)
+                    : 'WA Orang Tua: -';
             }
+
             const saldo = Math.max(0, getStudentAvailableStars(studentId));
             saldoEl.textContent = `${saldo} Bintang`;
             btnTukar.disabled = saldo < 5;
@@ -1875,9 +2196,22 @@
                 : `Kurang ${5 - saldo} bintang lagi untuk mencapai batas penukaran 5 bintang.`;
         }
 
+        function formatRewardPrizeText(item) {
+            const nom = Number(item.nominal || 0);
+            const fas = (item.fasilitas || '').trim();
+            const parts = [];
+            if (nom > 0) parts.push(`Rp ${nom.toLocaleString('id-ID')}`);
+            if (fas && fas !== '-' && !parts.some(p => fas.toLowerCase().includes('rp') && p.includes(nom.toLocaleString('id-ID')))) {
+                parts.push(fas);
+            } else if (item.sertifikat && !parts.join(' ').toLowerCase().includes('sertifikat')) {
+                parts.push('Sertifikat');
+            }
+            return parts.length > 0 ? parts.join(' + ') : (fas && fas !== '-' ? fas : 'Rp 0');
+        }
+
         function sendRewardWhatsApp(student, item) {
             const waNorm = normalizeWaNumber(student && student.wa);
-            const bonusText = item.piala && item.sertifikat ? ' (Piala + Sertifikat)' : item.sertifikat ? ' + Sertifikat' : '';
+            const hadiahText = formatRewardPrizeText(item);
             const pesan = [
                 `Assalamu’alaikum Wr. Wb. Yth. Bapak/Ibu Orang Tua/Wali dari *${student.nama}* (Kelas ${student.kelas}).`,
                 '',
@@ -1885,34 +2219,61 @@
                 `• Tanggal: ${formatTanggalIndo(item.tanggal)}`,
                 `• Kategori: ${item.labelKategori}`,
                 `• Bintang: ${item.bintang} Bintang`,
-                Number(item.nominal) > 0 ? `• Nominal Reward: Rp ${Number(item.nominal).toLocaleString('id-ID')}${bonusText}` : `• Hadiah: ${item.piala && item.sertifikat ? 'Piala + Sertifikat' : (item.sertifikat ? 'Sertifikat' : '-')}`,
+                `• Hadiah / Reward: ${hadiahText}`,
                 item.catatan ? `• Catatan: ${item.catatan}` : ''
             ].filter(Boolean).join('\n');
-            const url = waNorm ? `https://wa.me/${waNorm}?text=${encodeURIComponent(pesan)}` : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+
+            const url = waNorm
+                ? `https://wa.me/${waNorm}?text=${encodeURIComponent(pesan)}`
+                : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
             window.open(url, '_blank', 'noopener,noreferrer');
             return Boolean(waNorm);
         }
 
         function handleRewardSubmit(event) {
             event.preventDefault();
-            if (currentRole === 'ortu') { showToast('Menu Rewards khusus Mode Guru.', 'warning'); return; }
+            if (currentRole === 'ortu') {
+                showToast('Menu Rewards khusus Mode Guru.', 'warning');
+                return;
+            }
             const studentId = document.getElementById('reward-siswa')?.value;
             const student = students.find(s => s.id === studentId);
-            if (!student) { showToast('Pilih siswa terlebih dahulu.', 'error'); return; }
+            if (!student) {
+                showToast('Pilih siswa terlebih dahulu.', 'error');
+                return;
+            }
 
             const katSelect = document.getElementById('reward-kategori');
             const kategori = katSelect.value;
-            const labelKategori = katSelect.options[katSelect.selectedIndex].text.split(' (')[0];
+            const preset = REWARD_PRESETS[kategori];
+            const labelKategori = preset ? preset.label : katSelect.options[katSelect.selectedIndex].text.split(' (')[0];
             const bintang = Math.max(1, parseInt(document.getElementById('reward-bintang').value, 10) || 1);
             const nominal = Math.max(0, parseInt(document.getElementById('reward-nominal').value, 10) || 0);
+            const fasilitas = (document.getElementById('reward-fasilitas')?.value || '-').trim() || '-';
             const tanggal = document.getElementById('reward-tanggal').value || getTodayISO();
             const catatan = document.getElementById('reward-catatan').value.trim();
-            const piala = kategori === 'juara_kelas';
-            const sertifikat = ['juara_kelas', 'juara_1_kecamatan', 'juara_2_kecamatan', 'juara_3_kecamatan'].includes(kategori);
+            const sertifikat = fasilitas.toLowerCase().includes('sertifikat') || kategori.includes('kecamatan') || kategori === 'juara_kelas';
             const submitMode = event.submitter ? event.submitter.value : 'save_only';
 
-            const entry = { id: 'rew_' + Date.now(), studentId: student.id, studentName: student.nama, kelas: student.kelas, tanggal, kategori, labelKategori, bintang, nominal, piala, sertifikat, catatan, waSent: false };
-            if (submitMode === 'save_and_wa') entry.waSent = sendRewardWhatsApp(student, entry);
+            const entry = {
+                id: 'rew_' + Date.now(),
+                studentId: student.id,
+                studentName: student.nama,
+                kelas: student.kelas,
+                tanggal,
+                kategori,
+                labelKategori,
+                bintang,
+                nominal,
+                fasilitas,
+                sertifikat,
+                catatan,
+                waSent: false
+            };
+
+            if (submitMode === 'save_and_wa') {
+                entry.waSent = sendRewardWhatsApp(student, entry);
+            }
 
             rewardLogs.push(entry);
             saveAllToStorage();
@@ -1928,8 +2289,23 @@
             const studentId = document.getElementById('reward-siswa')?.value;
             const student = students.find(s => s.id === studentId);
             if (!student || getStudentAvailableStars(studentId) < 5) return;
+
             const tanggal = document.getElementById('reward-tanggal')?.value || getTodayISO();
-            const entry = { id: 'rew_' + Date.now(), studentId: student.id, studentName: student.nama, kelas: student.kelas, tanggal, kategori: 'tukar_5_bintang', labelKategori: 'Penukaran 5 Bintang Kebaikan', bintang: 5, nominal: 5000, piala: false, sertifikat: false, catatan: 'Penukaran akumulasi 5 bintang kebaikan (Rp 1.000/bintang)', waSent: false };
+            const entry = {
+                id: 'rew_' + Date.now(),
+                studentId: student.id,
+                studentName: student.nama,
+                kelas: student.kelas,
+                tanggal,
+                kategori: 'tukar_5_bintang',
+                labelKategori: 'Penukaran 5 Bintang Kebaikan',
+                bintang: 5,
+                nominal: 5000,
+                fasilitas: '-',
+                sertifikat: false,
+                catatan: 'Penukaran akumulasi 5 bintang kebaikan (Rp 1.000/bintang)',
+                waSent: false
+            };
             entry.waSent = sendRewardWhatsApp(student, entry);
             rewardLogs.push(entry);
             saveAllToStorage();
@@ -1942,17 +2318,35 @@
         function deleteRewardEntry(entryId) {
             const target = rewardLogs.find(r => r.id === entryId);
             if (!target) return;
-            if (!confirm(`Hapus riwayat "${target.labelKategori}" milik ${target.studentName} (${formatTanggalIndo(target.tanggal)})?\nSaldo bintang siswa akan dihitung ulang otomatis.`)) return;
+
+            const yakin = confirm(
+                `Hapus riwayat "${target.labelKategori}" milik ${target.studentName} (${formatTanggalIndo(target.tanggal)})?\nSaldo bintang siswa akan dihitung ulang otomatis.`
+            );
+            if (!yakin) return;
+
             rewardLogs = rewardLogs.filter(r => r.id !== entryId);
-            saveAllToStorage(); triggerAutoCloudBackup(true); renderRewardSummaryForStudent(); renderRewardHistory(); updateMenuBadges();
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            renderRewardSummaryForStudent();
+            renderRewardHistory();
+            updateMenuBadges();
             showToast('Riwayat reward dihapus & saldo bintang diperbarui.', 'warning');
         }
 
         function clearAllRewardHistory() {
             if (rewardLogs.length === 0) return;
-            if (!confirm(`Yakin ingin menghapus SEMUA (${rewardLogs.length}) riwayat reward?\nSeluruh saldo bintang kebaikan siswa akan kembali menjadi 0.`)) return;
+
+            const yakin = confirm(
+                `Yakin ingin menghapus SEMUA (${rewardLogs.length}) riwayat reward?\nSeluruh saldo bintang kebaikan siswa akan kembali menjadi 0.`
+            );
+            if (!yakin) return;
+
             rewardLogs = [];
-            saveAllToStorage(); triggerAutoCloudBackup(true); renderRewardSummaryForStudent(); renderRewardHistory(); updateMenuBadges();
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            renderRewardSummaryForStudent();
+            renderRewardHistory();
+            updateMenuBadges();
             showToast('Seluruh riwayat reward telah dihapus.', 'warning');
         }
 
@@ -1962,17 +2356,39 @@
             updateMenuBadges();
             if (btnClearAll) btnClearAll.disabled = rewardLogs.length === 0;
             if (!tbody) return;
+
             const rows = rewardLogs.slice().reverse();
             if (rows.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400 italic">Belum ada data reward tercatat.</td></tr>`;
                 return;
             }
+
             tbody.innerHTML = rows.map(r => {
-                const hadiahLabel = r.piala && r.sertifikat ? '🏆 Piala + Sertifikat' : (Number(r.nominal || 0) > 0 ? `Rp ${Number(r.nominal).toLocaleString('id-ID')}` : '-') + (r.sertifikat && !r.piala ? ' + Sertifikat' : '');
-                return `<tr class="hover:bg-slate-50"><td class="py-2 px-3 whitespace-nowrap">${formatTanggalIndo(r.tanggal)}</td><td class="py-2 px-3 font-bold">${escapeHtml(r.studentName)} <span class="text-slate-400">(Kls ${escapeHtml(String(r.kelas))})</span></td><td class="py-2 px-3 font-semibold">${escapeHtml(r.labelKategori)}${r.catatan ? `<div class="text-[10px] text-slate-500 font-normal italic">${escapeHtml(r.catatan)}</div>` : ''}</td><td class="py-2 px-2 text-center font-extrabold text-amber-700">${Number(r.bintang || 0)} ⭐</td><td class="py-2 px-3 text-right font-extrabold text-emerald-800 whitespace-nowrap">${hadiahLabel}</td><td class="py-2 px-2 text-center text-[11px] font-bold">${r.waSent ? 'Terkirim' : 'Siap WA'}</td><td class="py-2 px-2 text-center"><button type="button" onclick="deleteRewardEntry('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200 transition">Hapus</button></td></tr>`;
+                const fasClean = (r.fasilitas || '').trim();
+                const showFasBadge = fasClean && fasClean !== '-';
+                return `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-3 whitespace-nowrap">${formatTanggalIndo(r.tanggal)}</td>
+                    <td class="py-2 px-3 font-bold">${escapeHtml(r.studentName)} <span class="text-slate-400">(Kls ${escapeHtml(String(r.kelas))})</span></td>
+                    <td class="py-2 px-3 font-semibold">
+                        <div>${escapeHtml(r.labelKategori)}</div>
+                        ${showFasBadge ? `<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${escapeHtml(fasClean)}</span>` : ''}
+                        ${r.catatan ? `<div class="text-[11px] text-slate-500 italic mt-0.5">${escapeHtml(r.catatan)}</div>` : ''}
+                    </td>
+                    <td class="py-2 px-2 text-center font-extrabold text-amber-700">${Number(r.bintang || 0)} ⭐</td>
+                    <td class="py-2 px-3 text-right font-extrabold text-emerald-800">Rp ${Number(r.nominal || 0).toLocaleString('id-ID')}</td>
+                    <td class="py-2 px-2 text-center text-[11px] font-bold">${r.waSent ? 'Terkirim' : 'Siap WA'}</td>
+                    <td class="py-2 px-2 text-center">
+                        <button type="button" onclick="deleteRewardEntry('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200 transition">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>
+            `;
             }).join('');
         }
-function initSampleData() {
+
+        function initSampleData() {
             const today = getTodayISO();
             students = [
                 { id: 's101', nama: 'Aisyah Rahmawati', nisn: '101', kelas: '1', ortu: 'Ibu Sari', wa: '6281234000101' },
@@ -1992,9 +2408,13 @@ function initSampleData() {
                 const lancarTarget = Math.min(37, 6 + idx * 3);
                 const prosesTarget = lancarTarget + 2;
                 JUZ_30_SURAHS.forEach((surah, sIdx) => {
-                    if (sIdx < lancarTarget) tahfidzProgress[st.id][surah.no] = 'Lancar';
-                    else if (sIdx < prosesTarget) tahfidzProgress[st.id][surah.no] = 'Proses';
-                    else tahfidzProgress[st.id][surah.no] = 'Belum';
+                    if (sIdx < lancarTarget) {
+                        tahfidzProgress[st.id][surah.no] = 'Lancar';
+                    } else if (sIdx < prosesTarget) {
+                        tahfidzProgress[st.id][surah.no] = 'Proses';
+                    } else {
+                        tahfidzProgress[st.id][surah.no] = 'Belum';
+                    }
                 });
             });
 
@@ -2083,8 +2503,11 @@ function initSampleData() {
             };
 
             clearTimeout(autoBackupTimer);
-            if (immediate) sendPayload();
-            else autoBackupTimer = setTimeout(sendPayload, 1500);
+            if (immediate) {
+                sendPayload();
+            } else {
+                autoBackupTimer = setTimeout(sendPayload, 1500);
+            }
         }
 
         function saveAllToStorage() {
@@ -2105,13 +2528,34 @@ function initSampleData() {
         function applyDatasetObject(data, persistLocal = true, sendCloudBackup = false) {
             if (!data || typeof data !== 'object') return false;
             let hasAny = false;
-            if (Array.isArray(data.students)) { students = data.students; hasAny = true; }
-            if (data.tahfidzProgress && typeof data.tahfidzProgress === 'object') { tahfidzProgress = data.tahfidzProgress; hasAny = true; }
-            if (Array.isArray(data.tahfidzLogs)) { tahfidzLogs = data.tahfidzLogs; hasAny = true; }
-            if (data.kaihLogs && typeof data.kaihLogs === 'object') { kaihLogs = data.kaihLogs; hasAny = true; }
-            if (data.karakterLogs && typeof data.karakterLogs === 'object') { karakterLogs = data.karakterLogs; hasAny = true; }
-            if (Array.isArray(data.punishmentLogs)) { punishmentLogs = data.punishmentLogs; hasAny = true; }
-            if (Array.isArray(data.rewardLogs)) { rewardLogs = data.rewardLogs; hasAny = true; }
+            if (Array.isArray(data.students)) {
+                students = data.students;
+                hasAny = true;
+            }
+            if (data.tahfidzProgress && typeof data.tahfidzProgress === 'object') {
+                tahfidzProgress = data.tahfidzProgress;
+                hasAny = true;
+            }
+            if (Array.isArray(data.tahfidzLogs)) {
+                tahfidzLogs = data.tahfidzLogs;
+                hasAny = true;
+            }
+            if (data.kaihLogs && typeof data.kaihLogs === 'object') {
+                kaihLogs = data.kaihLogs;
+                hasAny = true;
+            }
+            if (data.karakterLogs && typeof data.karakterLogs === 'object') {
+                karakterLogs = data.karakterLogs;
+                hasAny = true;
+            }
+            if (Array.isArray(data.punishmentLogs)) {
+                punishmentLogs = data.punishmentLogs;
+                hasAny = true;
+            }
+            if (Array.isArray(data.rewardLogs)) {
+                rewardLogs = data.rewardLogs;
+                hasAny = true;
+            }
             if (!hasAny) return false;
 
             if (persistLocal) {
@@ -2127,7 +2571,9 @@ function initSampleData() {
                     showToast('Penyimpanan browser penuh saat menyimpan data terbaru.', 'warning');
                 }
             }
-            if (sendCloudBackup) triggerAutoCloudBackup();
+            if (sendCloudBackup) {
+                triggerAutoCloudBackup();
+            }
             return true;
         }
 
@@ -2172,16 +2618,22 @@ function initSampleData() {
                         data = JSON.parse(rawText.slice(firstBrace, lastBrace + 1));
                     }
                 }
-                if (!data || data.status === 'empty' || data.status === 'error') return false;
+                if (!data || data.status === 'empty' || data.status === 'error') {
+                    return false;
+                }
 
                 const applied = applyDatasetObject(data, true, false);
                 if (applied) {
                     refreshAllViews();
-                    if (!silent) showToast('Data terbaru berhasil dimuat dari Google Drive.', 'success');
+                    if (!silent) {
+                        showToast('Data terbaru berhasil dimuat dari Google Drive.', 'success');
+                    }
                     return true;
                 }
             } catch (err) {
-                if (!silent) showToast('Tidak dapat memuat data dari Google Drive saat ini.', 'error');
+                if (!silent) {
+                    showToast('Tidak dapat memuat data dari Google Drive saat ini.', 'error');
+                }
             }
             return false;
         }
@@ -2209,40 +2661,61 @@ function initSampleData() {
 
         function applyRoleTabVisibility() {
             const isOrtu = currentRole === 'ortu';
+
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const tabName = btn.dataset.tab;
                 if (!tabName) return;
                 const allowed = !isOrtu || ORTU_ALLOWED_TABS.includes(tabName);
                 btn.classList.toggle('hidden', !allowed);
             });
+
             const punishmentDropdown = document.querySelector('.punishment-dropdown');
-            if (punishmentDropdown) punishmentDropdown.classList.toggle('hidden', isOrtu);
-            const activePanel = Array.from(document.querySelectorAll('.tab-panel')).find(panel => !panel.classList.contains('hidden'));
+            if (punishmentDropdown) {
+                punishmentDropdown.classList.toggle('hidden', isOrtu);
+            }
+
+            const activePanel = Array.from(document.querySelectorAll('.tab-panel'))
+                .find(panel => !panel.classList.contains('hidden'));
             const activeTabName = activePanel ? activePanel.id.replace('tab-', '') : 'dashboard';
-            if (isOrtu && !ORTU_ALLOWED_TABS.includes(activeTabName)) switchTab('tahfidz');
+
+            if (isOrtu && !ORTU_ALLOWED_TABS.includes(activeTabName)) {
+                switchTab('tahfidz');
+            }
         }
 
         function applyOrtuReadOnlyState() {
             const lockInputs = currentRole === 'ortu' && ORTU_READ_ONLY;
+
             ['#tahfidz-form input', '#tahfidz-form select', '#tahfidz-form button[type="submit"]'].forEach(sel => {
-                document.querySelectorAll(sel).forEach(el => { el.disabled = lockInputs; });
+                document.querySelectorAll(sel).forEach(el => {
+                    el.disabled = lockInputs;
+                });
             });
+
             ['#kaih-checklist-container input', '#kaih-catatan-ortu', '#tab-kaih button[onclick="saveKaihEntry()"]'].forEach(sel => {
-                document.querySelectorAll(sel).forEach(el => { el.disabled = lockInputs; });
+                document.querySelectorAll(sel).forEach(el => {
+                    el.disabled = lockInputs;
+                });
             });
         }
 
         function switchTab(tabName) {
-            if (currentRole === 'ortu' && !ORTU_ALLOWED_TABS.includes(tabName)) tabName = 'tahfidz';
+            if (currentRole === 'ortu' && !ORTU_ALLOWED_TABS.includes(tabName)) {
+                tabName = 'tahfidz';
+            }
             closeAllPunishmentMenus();
-            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
             const target = document.getElementById(`tab-${tabName}`);
             if (target) target.classList.remove('hidden');
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = btn.dataset.tab === tabName
-                    ? 'tab-btn tab-btn-active px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-2 transition'
-                    : 'tab-btn tab-btn-inactive px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-2 transition';
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'tab-btn tab-btn-active px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-2 transition';
+                } else {
+                    btn.className = 'tab-btn tab-btn-inactive px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-2 transition';
+                }
             });
 
             applyRoleTabVisibility();
@@ -2266,6 +2739,7 @@ function initSampleData() {
             if (tabName === 'punishment') renderPunishmentHistoryPanel();
             if (tabName === 'rewards') {
                 populateRewardStudents();
+                syncRewardPreset();
                 renderRewardHistory();
             }
             applyOrtuReadOnlyState();
@@ -2308,13 +2782,35 @@ function initSampleData() {
                 guruPinUnlocked = true;
                 const cb = pendingGuruPinCallback;
                 closeGuruPinModal();
-                if (typeof cb === 'function') cb();
-                else switchRole('guru', true);
+                if (typeof cb === 'function') {
+                    cb();
+                } else {
+                    switchRole('guru', true);
+                }
                 showToast('PIN Mode Guru berhasil diverifikasi.', 'success');
             } else {
                 if (errEl) errEl.classList.remove('hidden');
-                if (input) { input.select(); input.focus(); }
+                if (input) {
+                    input.select();
+                    input.focus();
+                }
             }
+        }
+
+        function requireGuruPin(actionFn) {
+            if (currentRole === 'guru' && guruPinUnlocked) {
+                actionFn();
+                return;
+            }
+            if (!GURU_PIN) {
+                guruPinUnlocked = true;
+                actionFn();
+                return;
+            }
+            openGuruPinModal(() => {
+                switchRole('guru', true);
+                actionFn();
+            });
         }
 
         function switchRole(role, skipPin = false) {
@@ -2322,7 +2818,9 @@ function initSampleData() {
                 openGuruPinModal(() => switchRole('guru', true));
                 return;
             }
-            if (role === 'ortu') guruPinUnlocked = false;
+            if (role === 'ortu') {
+                guruPinUnlocked = false;
+            }
             currentRole = role;
             const btnGuru = document.getElementById('btn-mode-guru');
             const btnOrtu = document.getElementById('btn-mode-ortu');
@@ -2357,25 +2855,33 @@ function initSampleData() {
         function populateOrtuStudentSelect() {
             const sel = document.getElementById('ortu-student-select');
             if (!sel) return;
+
             const sortedAll = getSortedStudentsByClass(students);
             if (!sortedAll.some(s => s.id === selectedOrtuStudentId) && sortedAll.length > 0) {
                 selectedOrtuStudentId = sortedAll[0].id;
             }
+
             let html = '';
             for (let k = 1; k <= 6; k++) {
                 const kelasList = sortedAll.filter(s => String(s.kelas || '').trim() === String(k));
                 if (kelasList.length > 0) {
                     html += `<optgroup label="Kelas ${k}">`;
-                    html += kelasList.map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`).join('');
+                    html += kelasList
+                        .map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`)
+                        .join('');
                     html += `</optgroup>`;
                 }
             }
+
             const lainnya = sortedAll.filter(s => !['1', '2', '3', '4', '5', '6'].includes(String(s.kelas || '').trim()));
             if (lainnya.length > 0) {
                 html += `<optgroup label="Kelas Lainnya">`;
-                html += lainnya.map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`).join('');
+                html += lainnya
+                    .map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`)
+                    .join('');
                 html += `</optgroup>`;
             }
+
             sel.innerHTML = html;
         }
 
@@ -2388,19 +2894,18 @@ function initSampleData() {
 
         function applyOrtuSelectionToForms() {
             const st = students.find(s => s.id === selectedOrtuStudentId);
-            if (!st) {
-                updateOrtuWaliKelasBadge(null);
-                return;
-            }
-            updateOrtuWaliKelasBadge(st);
+            if (!st) return;
 
             const setoranKelas = document.getElementById('setoran-kelas');
             const setoranSiswa = document.getElementById('setoran-siswa');
             const setoranPenyimak = document.getElementById('setoran-penyimak');
             if (setoranKelas) setoranKelas.value = st.kelas;
             if (setoranSiswa) {
-                if (currentRole === 'ortu') setoranSiswa.innerHTML = `<option value="${st.id}" selected>${escapeHtml(st.nama)} (Absen ${escapeHtml(st.nisn)})</option>`;
-                else populateSetoranStudents(st.id);
+                if (currentRole === 'ortu') {
+                    setoranSiswa.innerHTML = `<option value="${st.id}" selected>${escapeHtml(st.nama)} (Absen ${escapeHtml(st.nisn)})</option>`;
+                } else {
+                    populateSetoranStudents(st.id);
+                }
             }
             if (setoranPenyimak) setoranPenyimak.value = 'Orang Tua di Rumah';
 
@@ -2408,48 +2913,79 @@ function initSampleData() {
             const kaihSiswa = document.getElementById('kaih-siswa');
             if (kaihKelas) kaihKelas.value = st.kelas;
             if (kaihSiswa) {
-                if (currentRole === 'ortu') kaihSiswa.innerHTML = `<option value="${st.id}" selected>${escapeHtml(st.nama)}</option>`;
-                else populateKaihStudents(st.id);
+                if (currentRole === 'ortu') {
+                    kaihSiswa.innerHTML = `<option value="${st.id}" selected>${escapeHtml(st.nama)}</option>`;
+                } else {
+                    populateKaihStudents(st.id);
+                }
             }
         }
 
         function getStudentJuzStats(studentId) {
             const prog = tahfidzProgress[studentId] || {};
-            let lancarCount = 0, prosesCount = 0;
+            let lancarCount = 0;
+            let prosesCount = 0;
             JUZ_30_SURAHS.forEach(s => {
                 const st = prog[s.no] || 'Belum';
                 if (st === 'Lancar') lancarCount++;
                 else if (st === 'Proses') prosesCount++;
             });
-            return { lancarCount, prosesCount, pct: Math.round((lancarCount / JUZ_30_SURAHS.length) * 100) };
+            const pct = Math.round((lancarCount / JUZ_30_SURAHS.length) * 100);
+            return { lancarCount, prosesCount, pct };
         }
 
         function getStudentKarakterAvg(studentId, dateStr) {
-            const entry = (karakterLogs[dateStr] || {})[studentId];
+            const dayObj = karakterLogs[dateStr] || {};
+            const entry = dayObj[studentId];
             if (!entry) return 3.5;
-            return Number(((Number(entry.elok || 3) + Number(entry.santun || 3) + Number(entry.budi || 3)) / 3).toFixed(1));
+            const vals = [Number(entry.elok || 3), Number(entry.santun || 3), Number(entry.budi || 3)];
+            return Number(((vals[0] + vals[1] + vals[2]) / 3).toFixed(1));
         }
 
         function renderDashboard() {
             const kelasFilter = document.getElementById('dash-kelas-filter').value;
             const dateStr = document.getElementById('dash-tanggal-filter').value || getTodayISO();
-            const filteredStudents = kelasFilter === 'ALL' ? students : students.filter(s => s.kelas === kelasFilter);
+
+            const filteredStudents = kelasFilter === 'ALL'
+                ? students
+                : students.filter(s => s.kelas === kelasFilter);
+
             const totalStudents = filteredStudents.length || 1;
             const sumSurah = filteredStudents.reduce((acc, s) => acc + getStudentJuzStats(s.id).lancarCount, 0);
+            const avgSurah = (sumSurah / totalStudents).toFixed(1);
+
             const dayKaih = kaihLogs[dateStr] || {};
-            let reportedCount = 0, totalHabitsAchieved = 0;
+            let reportedCount = 0;
+            let totalHabitsAchieved = 0;
             filteredStudents.forEach(s => {
                 const rec = dayKaih[s.id];
-                if (rec && Array.isArray(rec.habits)) { reportedCount++; totalHabitsAchieved += rec.habits.filter(Boolean).length; }
+                if (rec && Array.isArray(rec.habits)) {
+                    reportedCount++;
+                    totalHabitsAchieved += rec.habits.filter(Boolean).length;
+                }
             });
-            const kaihPct = Math.round((totalHabitsAchieved / (totalStudents * 7)) * 100);
-            const avgKar = (filteredStudents.reduce((acc, s) => acc + getStudentKarakterAvg(s.id, dateStr), 0) / totalStudents).toFixed(1);
+            const maxHabits = totalStudents * 7;
+            const kaihPct = maxHabits > 0 ? Math.round((totalHabitsAchieved / maxHabits) * 100) : 0;
+
+            const sumKar = filteredStudents.reduce((acc, s) => acc + getStudentKarakterAvg(s.id, dateStr), 0);
+            const avgKar = (sumKar / totalStudents).toFixed(1);
+
             const allowedIds = new Set(filteredStudents.map(s => s.id));
             let photoTotal = 0;
-            tahfidzLogs.forEach(l => { if (allowedIds.has(l.studentId) && Array.isArray(l.photoProofs)) photoTotal += l.photoProofs.length; });
-            Object.values(kaihLogs).forEach(dayObj => Object.entries(dayObj).forEach(([sid, rec]) => { if (allowedIds.has(sid) && Array.isArray(rec.photoProofs)) photoTotal += rec.photoProofs.length; }));
+            tahfidzLogs.forEach(l => {
+                if (allowedIds.has(l.studentId) && Array.isArray(l.photoProofs)) {
+                    photoTotal += l.photoProofs.length;
+                }
+            });
+            Object.values(kaihLogs).forEach(dayObj => {
+                Object.entries(dayObj).forEach(([sid, rec]) => {
+                    if (allowedIds.has(sid) && Array.isArray(rec.photoProofs)) {
+                        photoTotal += rec.photoProofs.length;
+                    }
+                });
+            });
 
-            document.getElementById('kpi-juz30-avg').textContent = `${(sumSurah / totalStudents).toFixed(1)} Surat`;
+            document.getElementById('kpi-juz30-avg').textContent = `${avgSurah} Surat`;
             document.getElementById('kpi-juz30-sub').textContent = `Rata-rata lancar (${filteredStudents.length} siswa)`;
             document.getElementById('kpi-kaih-pct').textContent = `${kaihPct}%`;
             document.getElementById('kpi-kaih-sub').textContent = `${reportedCount} dari ${filteredStudents.length} siswa melapor`;
@@ -2464,54 +3000,116 @@ function initSampleData() {
         function renderAnalyticsChart() {
             const ctx = document.getElementById('analyticsChart');
             if (!ctx || typeof Chart === 'undefined') return;
+
             const labels = ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5', 'Kelas 6'];
-            const juzMeans = [], kaihPcts = [], today = getTodayISO();
+            const juzMeans = [];
+            const kaihPcts = [];
+            const today = getTodayISO();
+
             for (let k = 1; k <= 6; k++) {
-                const kStudents = students.filter(s => s.kelas === String(k));
-                if (kStudents.length === 0) { juzMeans.push(0); kaihPcts.push(0); continue; }
-                juzMeans.push(Number((kStudents.reduce((acc, s) => acc + getStudentJuzStats(s.id).lancarCount, 0) / kStudents.length).toFixed(1)));
+                const kStr = String(k);
+                const kStudents = students.filter(s => s.kelas === kStr);
+                if (kStudents.length === 0) {
+                    juzMeans.push(0);
+                    kaihPcts.push(0);
+                    continue;
+                }
+                const avgS = kStudents.reduce((acc, s) => acc + getStudentJuzStats(s.id).lancarCount, 0) / kStudents.length;
+                juzMeans.push(Number(avgS.toFixed(1)));
+
                 let doneH = 0;
-                kStudents.forEach(s => { const rec = kaihLogs[today] && kaihLogs[today][s.id]; if (rec && Array.isArray(rec.habits)) doneH += rec.habits.filter(Boolean).length; });
+                kStudents.forEach(s => {
+                    const rec = (kaihLogs[today] && kaihLogs[today][s.id]) || null;
+                    if (rec && Array.isArray(rec.habits)) doneH += rec.habits.filter(Boolean).length;
+                });
                 kaihPcts.push(Math.round((doneH / (kStudents.length * 7)) * 100));
             }
+
             if (analyticsChart) analyticsChart.destroy();
             analyticsChart = new Chart(ctx, {
                 type: 'bar',
                 data: {
                     labels,
                     datasets: [
-                        { label: 'Rata-Rata Surat Juz 30 Lancar', data: juzMeans, backgroundColor: 'rgba(4, 120, 87, 0.82)', borderRadius: 8 },
-                        { label: 'Capaian 7 KAIH Hari Ini (%)', data: kaihPcts, backgroundColor: 'rgba(245, 158, 11, 0.82)', borderRadius: 8 }
+                        {
+                            label: 'Rata-Rata Surat Juz 30 Lancar',
+                            data: juzMeans,
+                            backgroundColor: 'rgba(4, 120, 87, 0.82)',
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Capaian 7 KAIH Hari Ini (%)',
+                            data: kaihPcts,
+                            backgroundColor: 'rgba(245, 158, 11, 0.82)',
+                            borderRadius: 8
+                        }
                     ]
                 },
-                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
             });
         }
 
         function renderDashboardFeed(allowedIds) {
             const feedEl = document.getElementById('dash-recent-feed');
             if (!feedEl) return;
-            const items = tahfidzLogs.filter(l => allowedIds.has(l.studentId)).slice().reverse().slice(0, 6);
-            if (items.length === 0) { feedEl.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">Belum ada setoran pada filter ini.</p>`; return; }
+
+            const items = tahfidzLogs
+                .filter(l => allowedIds.has(l.studentId))
+                .slice()
+                .reverse()
+                .slice(0, 6);
+
+            if (items.length === 0) {
+                feedEl.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">Belum ada setoran pada filter ini.</p>`;
+                return;
+            }
+
             feedEl.innerHTML = items.map(log => {
                 const st = students.find(s => s.id === log.studentId);
-                const nama = st ? st.nama : 'Siswa', kelas = st ? st.kelas : '-';
-                return `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs"><div class="flex items-center justify-between gap-2"><span class="font-extrabold text-slate-900">${escapeHtml(nama)} <span class="text-emerald-700 font-bold">(Kls ${kelas})</span></span><span class="text-[10px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span></div><p class="text-slate-700 font-semibold">Q.S. ${escapeHtml(log.surahName)} • ${escapeHtml(log.ayat)} • <span class="text-emerald-700">${escapeHtml(log.statusSurat)}</span></p>${log.catatan ? `<p class="text-[11px] text-slate-500 italic">"${escapeHtml(log.catatan)}"</p>` : ''}${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', nama, kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName}`, log.catatan, true)}${renderAudioProofPlayer(log.audioProof, '', true)}</div>`;
+                const nama = st ? st.nama : 'Siswa';
+                const kelas = st ? st.kelas : '-';
+                return `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-slate-900">${escapeHtml(nama)} <span class="text-emerald-700 font-bold">(Kls ${kelas})</span></span>
+                            <span class="text-[10px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span>
+                        </div>
+                        <p class="text-slate-700 font-semibold">Q.S. ${escapeHtml(log.surahName)} • ${escapeHtml(log.ayat)} • <span class="text-emerald-700">${escapeHtml(log.statusSurat)}</span></p>
+                        ${log.catatan ? `<p class="text-[11px] text-slate-500 italic">"${escapeHtml(log.catatan)}"</p>` : ''}
+                        ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', nama, kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName}`, log.catatan, true)}
+                        ${renderAudioProofPlayer(log.audioProof, '', true)}
+                    </div>
+                `;
             }).join('');
         }
 
         function populateSurahSelect() {
             const sel = document.getElementById('setoran-surah');
             if (!sel) return;
-            sel.innerHTML = JUZ_30_SURAHS.map(s => `<option value="${s.no}">${s.no}. Q.S. ${s.name} (${s.arabic}) • ${s.ayat} Ayat</option>`).join('');
+            sel.innerHTML = JUZ_30_SURAHS.map(s =>
+                `<option value="${s.no}">${s.no}. Q.S. ${s.name} (${s.arabic}) • ${s.ayat} Ayat</option>`
+            ).join('');
         }
 
         function populateSetoranStudents(preferredId = null) {
-            if (currentRole === 'ortu') { applyOrtuSelectionToForms(); renderTahfidzStudentView(); return; }
+            if (currentRole === 'ortu') {
+                applyOrtuSelectionToForms();
+                renderTahfidzStudentView();
+                return;
+            }
             const kelas = document.getElementById('setoran-kelas').value;
             const sel = document.getElementById('setoran-siswa');
             const list = students.filter(s => s.kelas === kelas);
-            if (list.length === 0) { sel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`; return; }
+            if (list.length === 0) {
+                sel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`;
+                return;
+            }
             const targetId = preferredId && list.some(s => s.id === preferredId) ? preferredId : list[0].id;
             sel.innerHTML = list.map(s => `<option value="${s.id}" ${s.id === targetId ? 'selected' : ''}>${escapeHtml(s.nama)} (Absen ${escapeHtml(s.nisn)})</option>`).join('');
             renderTahfidzStudentView();
@@ -2522,7 +3120,13 @@ function initSampleData() {
             const student = students.find(s => s.id === studentId);
             const mapEl = document.getElementById('tahfidz-surah-map');
             const logListEl = document.getElementById('tahfidz-log-list');
-            if (!student) { document.getElementById('tahfidz-student-title').textContent = 'Pilih Siswa'; mapEl.innerHTML = ''; logListEl.innerHTML = ''; return; }
+
+            if (!student) {
+                document.getElementById('tahfidz-student-title').textContent = 'Pilih Siswa';
+                mapEl.innerHTML = '';
+                logListEl.innerHTML = '';
+                return;
+            }
 
             const stats = getStudentJuzStats(student.id);
             document.getElementById('tahfidz-student-title').textContent = `Capaian Juz 30 — ${student.nama} (Kelas ${student.kelas})`;
@@ -2531,21 +3135,58 @@ function initSampleData() {
             document.getElementById('tahfidz-progress-bar').style.width = `${stats.pct}%`;
 
             const prog = tahfidzProgress[student.id] || {};
-            const isLocked = currentRole === 'ortu' && ORTU_READ_ONLY;
             mapEl.innerHTML = JUZ_30_SURAHS.map(surah => {
                 const st = prog[surah.no] || 'Belum';
-                const cls = st === 'Lancar' ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : st === 'Proses' ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-600';
-                return `<button type="button" ${isLocked ? 'disabled' : `onclick="cycleSurahStatus('${student.id}', ${surah.no})"`} class="p-2 rounded-xl border ${cls} text-left hover:brightness-95 transition flex flex-col justify-between ${isLocked ? 'opacity-75 cursor-not-allowed' : ''}"><div class="flex items-center justify-between gap-1 text-[10px] font-bold"><span>#${surah.no}</span><span class="font-arabic text-sm leading-none">${surah.arabic}</span></div><p class="text-[11px] font-extrabold truncate mt-1">${surah.name}</p><span class="text-[9px] font-bold uppercase mt-0.5 opacity-80">${st}</span></button>`;
+                let cls = 'bg-slate-50 border-slate-200 text-slate-600';
+                if (st === 'Lancar') cls = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+                else if (st === 'Proses') cls = 'bg-amber-50 border-amber-300 text-amber-900';
+
+                const isLocked = currentRole === 'ortu' && ORTU_READ_ONLY;
+                return `
+                    <button type="button" ${isLocked ? 'disabled' : `onclick="cycleSurahStatus('${student.id}', ${surah.no})"`} class="p-2 rounded-xl border ${cls} text-left hover:brightness-95 transition flex flex-col justify-between ${isLocked ? 'opacity-75 cursor-not-allowed' : ''}">
+                        <div class="flex items-center justify-between gap-1 text-[10px] font-bold">
+                            <span>#${surah.no}</span>
+                            <span class="font-arabic text-sm leading-none">${surah.arabic}</span>
+                        </div>
+                        <p class="text-[11px] font-extrabold truncate mt-1">${surah.name}</p>
+                        <span class="text-[9px] font-bold uppercase mt-0.5 opacity-80">${st}</span>
+                    </button>
+                `;
             }).join('');
 
             const logs = tahfidzLogs.filter(l => l.studentId === student.id).slice().reverse();
             document.getElementById('tahfidz-log-count').textContent = `${logs.length} entri`;
+
             if (logs.length === 0) {
                 logListEl.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Belum ada riwayat setoran untuk ${escapeHtml(student.nama)}.</p>`;
             } else {
                 logListEl.innerHTML = logs.map(log => {
-                    const deleteBtnHtml = !isLocked ? `<button type="button" onclick="deleteTahfidzLog('${log.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>` : '';
-                    return `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2"><div><span class="font-extrabold text-slate-900">Q.S. ${escapeHtml(log.surahName)}</span> <span class="text-slate-600">(${escapeHtml(log.ayat)})</span> <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${log.statusSurat === 'Lancar' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(log.statusSurat)}</span></div><div class="flex items-center gap-2"><span class="text-[11px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span>${deleteBtnHtml}</div></div><p class="text-[11px] text-slate-600">Predikat: <strong class="text-slate-800">${escapeHtml(log.predikat)}</strong> • Penyimak: <strong class="text-slate-800">${escapeHtml(log.penyimak)}</strong></p>${log.catatan ? `<p class="text-slate-700 italic">"${escapeHtml(log.catatan)}"</p>` : ''}${log.balasanGuru ? `<p class="text-[11px] text-emerald-800 font-semibold">🏫 Balasan Guru: ${escapeHtml(log.balasanGuru)}</p>` : ''}${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan, false, log.id)}${renderAudioProofPlayer(log.audioProof, log.id, false)}</div>`;
+                    const canDelete = !(currentRole === 'ortu' && ORTU_READ_ONLY);
+                    const deleteBtnHtml = canDelete
+                        ? `<button type="button" onclick="deleteTahfidzLog('${log.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Setoran &amp; Bukti Foto"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
+                        : '';
+                    return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="font-extrabold text-slate-900">Q.S. ${escapeHtml(log.surahName)}</span>
+                                <span class="text-slate-600">(${escapeHtml(log.ayat)})</span>
+                                <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${log.statusSurat === 'Lancar' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(log.statusSurat)}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-bold text-slate-500">${formatTanggalIndo(log.tanggal)}</span>
+                                ${deleteBtnHtml}
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-600">
+                            Predikat: <strong class="text-slate-800">${escapeHtml(log.predikat)}</strong> • Penyimak: <strong class="text-slate-800">${escapeHtml(log.penyimak)}</strong>
+                        </p>
+                        ${log.catatan ? `<p class="text-slate-700 italic">"${escapeHtml(log.catatan)}"</p>` : ''}
+                        ${log.balasanGuru ? `<p class="text-[11px] text-emerald-800 font-semibold">🏫 Balasan Guru: ${escapeHtml(log.balasanGuru)}</p>` : ''}
+                        ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan, false, log.id)}
+                        ${renderAudioProofPlayer(log.audioProof, log.id, false)}
+                    </div>
+                `;
                 }).join('');
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -2554,17 +3195,27 @@ function initSampleData() {
         function cycleSurahStatus(studentId, surahNo) {
             if (currentRole === 'ortu' && ORTU_READ_ONLY) return;
             if (!tahfidzProgress[studentId]) tahfidzProgress[studentId] = {};
-            const cur = tahfidzProgress[studentId][surahNo] || 'Belum';
-            tahfidzProgress[studentId][surahNo] = cur === 'Belum' ? 'Proses' : cur === 'Proses' ? 'Lancar' : 'Belum';
-            saveAllToStorage(); renderTahfidzStudentView(); renderDashboard();
+            const current = tahfidzProgress[studentId][surahNo] || 'Belum';
+            const next = current === 'Belum' ? 'Proses' : current === 'Proses' ? 'Lancar' : 'Belum';
+            tahfidzProgress[studentId][surahNo] = next;
+            saveAllToStorage();
+            renderTahfidzStudentView();
+            renderDashboard();
         }
 
         function handleTahfidzSubmit(event) {
             event.preventDefault();
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) { showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning'); return; }
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
             const studentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('setoran-siswa').value;
             const student = students.find(s => s.id === studentId);
-            if (!student) { showToast('Pilih siswa terlebih dahulu.', 'error'); return; }
+            if (!student) {
+                showToast('Pilih siswa terlebih dahulu.', 'error');
+                return;
+            }
+
             const tanggal = document.getElementById('setoran-tanggal').value || getTodayISO();
             const surahNo = parseInt(document.getElementById('setoran-surah').value, 10);
             const surahObj = JUZ_30_SURAHS.find(s => s.no === surahNo);
@@ -2573,11 +3224,37 @@ function initSampleData() {
             const predikat = document.getElementById('setoran-predikat').value;
             const penyimak = document.getElementById('setoran-penyimak').value;
             const catatan = document.getElementById('setoran-catatan').value.trim();
+
             if (!tahfidzProgress[studentId]) tahfidzProgress[studentId] = {};
-            if (statusSurat === 'Lancar' || statusSurat === 'Proses') tahfidzProgress[studentId][surahNo] = statusSurat;
-            tahfidzLogs.push({ id: 'log_' + Date.now(), studentId, tanggal, surahNo, surahName: surahObj ? surahObj.name : `Surah ${surahNo}`, ayat, statusSurat, predikat, penyimak, catatan, photoProofs: [...pendingPhotoDrafts.tahfidz], audioProof: pendingAudioDraft ? { ...pendingAudioDraft } : null, verifiedByGuru: currentRole === 'guru', balasanGuru: '' });
-            clearPhotoDrafts('tahfidz'); clearAudioDraft(); document.getElementById('setoran-catatan').value = '';
-            saveAllToStorage(); renderTahfidzStudentView(); renderDashboard();
+            if (statusSurat === 'Lancar' || statusSurat === 'Proses') {
+                tahfidzProgress[studentId][surahNo] = statusSurat;
+            }
+
+            const attachedPhotos = [...pendingPhotoDrafts.tahfidz];
+            const attachedAudio = pendingAudioDraft ? { ...pendingAudioDraft } : null;
+            tahfidzLogs.push({
+                id: 'log_' + Date.now(),
+                studentId,
+                tanggal,
+                surahNo,
+                surahName: surahObj ? surahObj.name : `Surah ${surahNo}`,
+                ayat,
+                statusSurat,
+                predikat,
+                penyimak,
+                catatan,
+                photoProofs: attachedPhotos,
+                audioProof: attachedAudio,
+                verifiedByGuru: currentRole === 'guru',
+                balasanGuru: ''
+            });
+
+            clearPhotoDrafts('tahfidz');
+            clearAudioDraft();
+            document.getElementById('setoran-catatan').value = '';
+            saveAllToStorage();
+            renderTahfidzStudentView();
+            renderDashboard();
             showToast(`Setoran Q.S. ${surahObj ? surahObj.name : surahNo} untuk ${student.nama} tersimpan!`, 'success');
         }
 
@@ -2588,19 +3265,28 @@ function initSampleData() {
             const stats = getStudentJuzStats(student.id);
             const surahNo = parseInt(document.getElementById('setoran-surah').value, 10);
             const surahObj = JUZ_30_SURAHS.find(s => s.no === surahNo);
-            const senderLabel = currentRole === 'ortu' ? 'Laporan Orang Tua' : 'Laporan Guru';
-            const msg = `Assalamu'alaikum. ${senderLabel} Tahfidz Juz 30 *${student.nama}* (Kelas ${student.kelas}) - SD Negeri 1 Bodag:\n• Capaian Juz 30: *${stats.lancarCount}/37 Surat (${stats.pct}%)*\n• Setoran terakhir: Q.S. ${surahObj ? surahObj.name : surahNo} (${document.getElementById('setoran-ayat').value})`;
-            const targetWa = currentRole === 'ortu' ? (getWaliKelasWa(student.kelas) || normalizeWaNumber(student.wa)) : normalizeWaNumber(student.wa);
-            if (currentRole === 'ortu' && !getWaliKelasWa(student.kelas)) showToast(`Nomor WA Wali Kelas ${student.kelas} belum diatur.`, 'warning');
-            window.open(targetWa ? `https://wa.me/${targetWa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            const msg = `Assalamu'alaikum. Laporan Tahfidz Juz 30 *${student.nama}* (Kelas ${student.kelas}) - SD Negeri 1 Bodag:\n• Capaian Juz 30: *${stats.lancarCount}/37 Surat (${stats.pct}%)*\n• Setoran terakhir: Q.S. ${surahObj ? surahObj.name : surahNo} (${document.getElementById('setoran-ayat').value})`;
+            const waNorm = normalizeWaNumber(student.wa);
+            const waUrl = waNorm
+                ? `https://wa.me/${waNorm}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
         function populateKaihStudents(preferredId = null) {
-            if (currentRole === 'ortu') { applyOrtuSelectionToForms(); loadKaihFormForSelected(); renderKaihClassMonitorTable(); return; }
+            if (currentRole === 'ortu') {
+                applyOrtuSelectionToForms();
+                loadKaihFormForSelected();
+                renderKaihClassMonitorTable();
+                return;
+            }
             const kelas = document.getElementById('kaih-kelas').value;
             const sel = document.getElementById('kaih-siswa');
             const list = students.filter(s => s.kelas === kelas);
-            if (list.length === 0) { sel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`; return; }
+            if (list.length === 0) {
+                sel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`;
+                return;
+            }
             const targetId = preferredId && list.some(s => s.id === preferredId) ? preferredId : list[0].id;
             sel.innerHTML = list.map(s => `<option value="${s.id}" ${s.id === targetId ? 'selected' : ''}>${escapeHtml(s.nama)}</option>`).join('');
             loadKaihFormForSelected();
@@ -2609,36 +3295,86 @@ function initSampleData() {
         function loadKaihFormForSelected() {
             const studentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa').value;
             const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
-            const dayData = (kaihLogs[dateStr] && kaihLogs[dateStr][studentId]) || { habits: [false, false, false, false, false, false, false], catatanOrtu: '', catatanGuru: '', verifiedGuru: false, photoProofs: [] };
-            pendingPhotoDrafts.kaih = Array.isArray(dayData.photoProofs) ? dayData.photoProofs.map(p => ({ ...p })) : [];
+            const dayData = (kaihLogs[dateStr] && kaihLogs[dateStr][studentId]) || {
+                habits: [false, false, false, false, false, false, false],
+                catatanOrtu: '',
+                catatanGuru: '',
+                verifiedGuru: false,
+                photoProofs: []
+            };
+
+            pendingPhotoDrafts.kaih = Array.isArray(dayData.photoProofs)
+                ? dayData.photoProofs.map(p => ({ ...p }))
+                : [];
             renderPhotoDraftPreviews('kaih');
-            document.getElementById('kaih-checklist-container').innerHTML = KAIH_ITEMS.map((item, idx) => {
+
+            const container = document.getElementById('kaih-checklist-container');
+            container.innerHTML = KAIH_ITEMS.map((item, idx) => {
                 const checked = Boolean(dayData.habits && dayData.habits[idx]);
-                return `<label class="flex items-start gap-3 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50/60 border-slate-200'} cursor-pointer transition"><input type="checkbox" data-kaih-idx="${idx}" onchange="updateKaihScoreBadge()" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-700 border-slate-300 focus:ring-emerald-500"><div class="flex-1"><p class="text-xs font-extrabold text-slate-900">${item.title}</p><p class="text-[11px] text-slate-500">${item.desc}</p></div></label>`;
+                return `
+                    <label class="flex items-start gap-3 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50/60 border-slate-200'} cursor-pointer transition">
+                        <input type="checkbox" data-kaih-idx="${idx}" onchange="updateKaihScoreBadge()" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-700 border-slate-300 focus:ring-emerald-500">
+                        <div class="flex-1">
+                            <p class="text-xs font-extrabold text-slate-900">${item.title}</p>
+                            <p class="text-[11px] text-slate-500">${item.desc}</p>
+                        </div>
+                    </label>
+                `;
             }).join('');
+
             document.getElementById('kaih-catatan-ortu').value = dayData.catatanOrtu || '';
-            const guruInput = document.getElementById('kaih-catatan-guru'), verifyBox = document.getElementById('kaih-verified-guru');
-            guruInput.value = dayData.catatanGuru || ''; verifyBox.checked = Boolean(dayData.verifiedGuru);
-            guruInput.readOnly = currentRole === 'ortu'; guruInput.classList.toggle('bg-slate-100', currentRole === 'ortu'); verifyBox.disabled = currentRole === 'ortu';
-            applyOrtuReadOnlyState(); updateKaihScoreBadge(); renderKaihClassMonitorTable();
+            document.getElementById('kaih-catatan-guru').value = dayData.catatanGuru || '';
+            document.getElementById('kaih-verified-guru').checked = Boolean(dayData.verifiedGuru);
+
+            const guruInput = document.getElementById('kaih-catatan-guru');
+            const verifyBox = document.getElementById('kaih-verified-guru');
+            if (currentRole === 'ortu') {
+                guruInput.readOnly = true;
+                guruInput.classList.add('bg-slate-100');
+                verifyBox.disabled = true;
+            } else {
+                guruInput.readOnly = false;
+                guruInput.classList.remove('bg-slate-100');
+                verifyBox.disabled = false;
+            }
+
+            applyOrtuReadOnlyState();
+            updateKaihScoreBadge();
+            renderKaihClassMonitorTable();
         }
 
         function updateKaihScoreBadge() {
-            const done = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]')).filter(b => b.checked).length;
+            const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
+            const done = boxes.filter(b => b.checked).length;
             document.getElementById('kaih-score-badge').textContent = `${done} / 7 Kebiasaan`;
         }
 
         function saveKaihEntry() {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) { showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning'); return; }
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
             const studentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa').value;
             const student = students.find(s => s.id === studentId);
-            if (!student) { showToast('Pilih siswa terlebih dahulu.', 'error'); return; }
+            if (!student) {
+                showToast('Pilih siswa terlebih dahulu.', 'error');
+                return;
+            }
+
             const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
             const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
             const habits = KAIH_ITEMS.map((_, idx) => Boolean(boxes[idx] && boxes[idx].checked));
+            const catatanOrtu = document.getElementById('kaih-catatan-ortu').value.trim();
+            const catatanGuru = document.getElementById('kaih-catatan-guru').value.trim();
+            const verifiedGuru = currentRole === 'guru' ? document.getElementById('kaih-verified-guru').checked : false;
+            const photoProofs = [...pendingPhotoDrafts.kaih];
+
             if (!kaihLogs[dateStr]) kaihLogs[dateStr] = {};
-            kaihLogs[dateStr][studentId] = { habits, catatanOrtu: document.getElementById('kaih-catatan-ortu').value.trim(), catatanGuru: document.getElementById('kaih-catatan-guru').value.trim(), verifiedGuru: currentRole === 'guru' ? document.getElementById('kaih-verified-guru').checked : false, photoProofs: [...pendingPhotoDrafts.kaih] };
-            saveAllToStorage(); renderKaihClassMonitorTable(); renderDashboard();
+            kaihLogs[dateStr][studentId] = { habits, catatanOrtu, catatanGuru, verifiedGuru, photoProofs };
+
+            saveAllToStorage();
+            renderKaihClassMonitorTable();
+            renderDashboard();
             showToast(`Laporan 7 KAIH ${student.nama} (${formatTanggalIndo(dateStr)}) tersimpan!`, 'success');
         }
 
@@ -2647,74 +3383,212 @@ function initSampleData() {
             const student = students.find(s => s.id === studentId);
             if (!student) return;
             const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
-            const done = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]')).filter(b => b.checked).length;
+            const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
+            const done = boxes.filter(b => b.checked).length;
             const note = document.getElementById('kaih-catatan-ortu').value.trim();
             const msg = `Assalamu'alaikum. Laporan *7 KAIH* di rumah *${student.nama}* (Kelas ${student.kelas}) - ${formatTanggalIndo(dateStr)}:\n• Tercapai: *${done}/7 Kebiasaan*\n• Catatan: ${note || '-'}`;
-            const targetWa = currentRole === 'ortu' ? (getWaliKelasWa(student.kelas) || normalizeWaNumber(student.wa)) : normalizeWaNumber(student.wa);
-            if (currentRole === 'ortu' && !getWaliKelasWa(student.kelas)) showToast(`Nomor WA Wali Kelas ${student.kelas} belum diatur.`, 'warning');
-            window.open(targetWa ? `https://wa.me/${targetWa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            const waNorm = normalizeWaNumber(student.wa);
+            const waUrl = waNorm
+                ? `https://wa.me/${waNorm}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
         function renderKaihClassMonitorTable() {
             const kelas = document.getElementById('kaih-kelas').value;
             const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
             const tbody = document.getElementById('kaih-class-monitor-body');
+
             const isOrtu = currentRole === 'ortu';
             const ortuStudent = students.find(s => s.id === selectedOrtuStudentId);
-            document.getElementById('kaih-table-subtitle').textContent = isOrtu && ortuStudent ? `Ananda ${ortuStudent.nama} (Kelas ${ortuStudent.kelas}) • ${formatTanggalIndo(dateStr)}` : `Kelas ${kelas} • ${formatTanggalIndo(dateStr)}`;
-            const list = isOrtu ? students.filter(s => s.id === selectedOrtuStudentId) : students.filter(s => s.kelas === kelas);
+            document.getElementById('kaih-table-subtitle').textContent = isOrtu && ortuStudent
+                ? `Ananda ${ortuStudent.nama} (Kelas ${ortuStudent.kelas}) • ${formatTanggalIndo(dateStr)}`
+                : `Kelas ${kelas} • ${formatTanggalIndo(dateStr)}`;
+
+            const list = isOrtu
+                ? students.filter(s => s.id === selectedOrtuStudentId)
+                : students.filter(s => s.kelas === kelas);
             const dayData = kaihLogs[dateStr] || {};
-            if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 italic">Tidak ada data pemantauan.</td></tr>`; return; }
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400 italic">Tidak ada data pemantauan untuk ditampilkan.</td></tr>`;
+                return;
+            }
+
             const canDeleteKaih = !(currentRole === 'ortu' && ORTU_READ_ONLY);
+
             tbody.innerHTML = list.map(s => {
                 const entry = dayData[s.id];
                 const doneCount = entry && Array.isArray(entry.habits) ? entry.habits.filter(Boolean).length : 0;
-                const deleteActionHtml = entry && canDeleteKaih ? `<button type="button" onclick="confirmDeleteKaihEntry('${s.id}', '${dateStr}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>` : `<span class="text-slate-300 text-[11px]">-</span>`;
-                return `<tr class="hover:bg-slate-50/70"><td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)}</td><td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${doneCount >= 6 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${doneCount}/7</span></td><td class="py-2.5 px-3">${entry ? `<div class="text-[11px] text-slate-700">🏡 ${escapeHtml(entry.catatanOrtu || '-')}</div>${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true, '', { studentId: s.id, dateStr })}${entry.catatanGuru ? `<div class="text-[11px] text-emerald-800 font-semibold mt-0.5">🏫 ${escapeHtml(entry.catatanGuru)}</div>` : ''}` : `<span class="text-slate-400 italic">Belum diisi orang tua</span>`}</td><td class="py-2.5 px-2 text-center">${entry && entry.verifiedGuru ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terverifikasi</span>` : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Menunggu</span>`}</td><td class="py-2.5 px-2 text-center whitespace-nowrap">${deleteActionHtml}</td></tr>`;
+                const deleteActionHtml = entry && canDeleteKaih
+                    ? `<button type="button" onclick="confirmDeleteKaihEntry('${s.id}', '${dateStr}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Data 7 KAIH &amp; Sync ke Google Drive"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
+                    : `<span class="text-slate-300 text-[11px]">-</span>`;
+                return `
+                    <tr class="hover:bg-slate-50/70">
+                        <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)}</td>
+                        <td class="py-2.5 px-2 text-center">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${doneCount >= 6 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${doneCount}/7</span>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            ${entry ? `
+                                <div class="text-[11px] text-slate-700">🏡 ${escapeHtml(entry.catatanOrtu || '-')}</div>
+                                ${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true, '', { studentId: s.id, dateStr })}
+                                ${entry.catatanGuru ? `<div class="text-[11px] text-emerald-800 font-semibold mt-0.5">🏫 ${escapeHtml(entry.catatanGuru)}</div>` : ''}
+                            ` : `<span class="text-slate-400 italic">Belum diisi orang tua</span>`}
+                        </td>
+                        <td class="py-2.5 px-2 text-center">
+                            ${entry && entry.verifiedGuru
+                                ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terverifikasi</span>`
+                                : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold">Menunggu</span>`}
+                        </td>
+                        <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                            ${deleteActionHtml}
+                        </td>
+                    </tr>
+                `;
             }).join('');
+
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function confirmDeleteKaihEntry(studentId, dateStr) {
-            if (currentRole === 'ortu' && ORTU_READ_ONLY) return;
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
             const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
             const student = students.find(s => s.id === studentId);
-            if (!confirm(`Hapus laporan 7 KAIH milik ${student ? student.nama : 'siswa'} (${formatTanggalIndo(targetDate)})?`)) return;
-            deleteKaihEntry(studentId, targetDate);
+            const nama = student ? student.nama : 'siswa ini';
+
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const okBtn = document.getElementById('confirm-ok-btn');
+
+            if (!modal || !okBtn || !cancelBtn) {
+                deleteKaihEntry(studentId, targetDate);
+                return;
+            }
+
+            titleEl.textContent = 'Hapus Laporan 7 KAIH?';
+            msgEl.textContent = `Data laporan 7 KAIH dan bukti foto milik ${nama} pada tanggal ${formatTanggalIndo(targetDate)} akan dihapus dari aplikasi dan diperbarui ke Google Drive (JSON).`;
+            okBtn.textContent = 'Ya, Hapus Data';
+            okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm';
+
+            const closeConfirm = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition shadow-sm';
+            };
+
+            cancelBtn.onclick = closeConfirm;
+            okBtn.onclick = () => {
+                closeConfirm();
+                deleteKaihEntry(studentId, targetDate);
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function deleteKaihEntry(studentId, dateStr) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
             const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
             if (!kaihLogs[targetDate] || !kaihLogs[targetDate][studentId]) return;
+
+            const student = students.find(s => s.id === studentId);
+            const nama = student ? student.nama : 'siswa';
+
             delete kaihLogs[targetDate][studentId];
-            if (Object.keys(kaihLogs[targetDate]).length === 0) delete kaihLogs[targetDate];
-            saveAllToStorage(); triggerAutoCloudBackup(true); loadKaihFormForSelected(); renderDashboard();
-            showToast(`Laporan 7 KAIH (${formatTanggalIndo(targetDate)}) dihapus.`, 'warning');
+            if (Object.keys(kaihLogs[targetDate]).length === 0) {
+                delete kaihLogs[targetDate];
+            }
+
+            const selectedStudentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa')?.value;
+            if (selectedStudentId === studentId && (document.getElementById('kaih-tanggal')?.value || getTodayISO()) === targetDate) {
+                pendingPhotoDrafts.kaih = [];
+                renderPhotoDraftPreviews('kaih');
+            }
+
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            loadKaihFormForSelected();
+            renderDashboard();
+            showToast(`Laporan 7 KAIH ${nama} (${formatTanggalIndo(targetDate)}) dihapus & disinkronkan ke Google Drive.`, 'warning');
         }
 
         function deleteKaihPhoto(studentId, dateStr, photoId) {
-            const rec = kaihLogs[dateStr] && kaihLogs[dateStr][studentId];
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const targetDate = dateStr || (document.getElementById('kaih-tanggal')?.value || getTodayISO());
+            const rec = kaihLogs[targetDate] && kaihLogs[targetDate][studentId];
             if (!rec || !Array.isArray(rec.photoProofs)) return;
+
             rec.photoProofs = rec.photoProofs.filter(p => p.id !== photoId);
-            saveAllToStorage(); triggerAutoCloudBackup(true); loadKaihFormForSelected(); renderDashboard();
-            showToast('Bukti foto 7 KAIH dihapus.', 'warning');
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            loadKaihFormForSelected();
+            renderDashboard();
+            showToast('Bukti foto 7 KAIH dihapus & disinkronkan ke Google Drive.', 'warning');
         }
 
         function renderKarakterTable() {
             const kelas = document.getElementById('karakter-kelas').value;
             const dateStr = document.getElementById('karakter-tanggal').value || getTodayISO();
+            const tbody = document.getElementById('karakter-table-body');
+            const list = students.filter(s => s.kelas === kelas);
             const dayObj = karakterLogs[dateStr] || {};
-            document.getElementById('karakter-table-body').innerHTML = students.filter(s => s.kelas === kelas).map(s => {
+
+            tbody.innerHTML = list.map(s => {
                 const rec = dayObj[s.id] || { elok: 4, santun: 4, budi: 4, catatan: '' };
-                return `<tr><td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)}</td><td class="py-2.5 px-2 text-center"><select id="kar-elok-${s.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">${[4,3,2,1].map(v => `<option value="${v}" ${rec.elok === v ? 'selected' : ''}>${v}</option>`).join('')}</select></td><td class="py-2.5 px-2 text-center"><select id="kar-santun-${s.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">${[4,3,2,1].map(v => `<option value="${v}" ${rec.santun === v ? 'selected' : ''}>${v}</option>`).join('')}</select></td><td class="py-2.5 px-2 text-center"><select id="kar-budi-${s.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">${[4,3,2,1].map(v => `<option value="${v}" ${rec.budi === v ? 'selected' : ''}>${v}</option>`).join('')}</select></td><td class="py-2.5 px-3"><input type="text" id="kar-cat-${s.id}" value="${escapeHtml(rec.catatan || '')}" placeholder="Catatan pembiasaan..." class="w-full px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs"></td><td class="py-2.5 px-2 text-center"><button type="button" onclick="saveKarakterRow('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Simpan</button></td></tr>`;
+                return `
+                    <tr>
+                        <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)}</td>
+                        <td class="py-2.5 px-2 text-center">
+                            <select id="kar-elok-${s.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                                ${[4, 3, 2, 1].map(v => `<option value="${v}" ${rec.elok === v ? 'selected' : ''}>${v}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-2 text-center">
+                            <select id="kar-santun-${s.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                                ${[4, 3, 2, 1].map(v => `<option value="${v}" ${rec.santun === v ? 'selected' : ''}>${v}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-2 text-center">
+                            <select id="kar-budi-${s.id}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                                ${[4, 3, 2, 1].map(v => `<option value="${v}" ${rec.budi === v ? 'selected' : ''}>${v}</option>`).join('')}
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <input type="text" id="kar-cat-${s.id}" value="${escapeHtml(rec.catatan || '')}" placeholder="Catatan pembiasaan..." class="w-full px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs">
+                        </td>
+                        <td class="py-2.5 px-2 text-center">
+                            <button type="button" onclick="saveKarakterRow('${s.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Simpan</button>
+                        </td>
+                    </tr>
+                `;
             }).join('');
         }
 
         function saveKarakterRow(studentId) {
             const dateStr = document.getElementById('karakter-tanggal').value || getTodayISO();
             if (!karakterLogs[dateStr]) karakterLogs[dateStr] = {};
-            karakterLogs[dateStr][studentId] = { elok: parseInt(document.getElementById(`kar-elok-${studentId}`).value, 10), santun: parseInt(document.getElementById(`kar-santun-${studentId}`).value, 10), budi: parseInt(document.getElementById(`kar-budi-${studentId}`).value, 10), catatan: document.getElementById(`kar-cat-${studentId}`).value.trim() };
-            saveAllToStorage(); renderDashboard(); showToast('Nilai karakter siswa tersimpan.', 'success');
+            karakterLogs[dateStr][studentId] = {
+                elok: parseInt(document.getElementById(`kar-elok-${studentId}`).value, 10),
+                santun: parseInt(document.getElementById(`kar-santun-${studentId}`).value, 10),
+                budi: parseInt(document.getElementById(`kar-budi-${studentId}`).value, 10),
+                catatan: document.getElementById(`kar-cat-${studentId}`).value.trim()
+            };
+            saveAllToStorage();
+            renderDashboard();
+            showToast('Nilai karakter siswa tersimpan.', 'success');
         }
 
         function togglePunishmentMenu(event) {
@@ -2722,145 +3596,359 @@ function initSampleData() {
             if (event) event.stopPropagation();
             const dropdown = document.querySelector('.punishment-dropdown');
             if (!dropdown) return;
+
             const willOpen = !dropdown.classList.contains('is-open');
             closeAllPunishmentMenus();
-            if (willOpen) { dropdown.classList.add('is-open'); positionPunishmentMenuForViewport(); }
+
+            if (willOpen) {
+                dropdown.classList.add('is-open');
+                positionPunishmentMenuForViewport();
+            }
         }
+
         function togglePunishmentSubmenu(event, triggerBtn) {
             if (event) event.stopPropagation();
             const wrapper = triggerBtn ? triggerBtn.closest('.punishment-sub-wrapper') : null;
             if (!wrapper) return;
+
             const willOpen = !wrapper.classList.contains('is-open');
-            document.querySelectorAll('.punishment-sub-wrapper').forEach(el => { if (el !== wrapper) el.classList.remove('is-open'); });
+            document.querySelectorAll('.punishment-sub-wrapper').forEach(el => {
+                if (el !== wrapper) el.classList.remove('is-open');
+            });
             wrapper.classList.toggle('is-open', willOpen);
-            if (willOpen) positionPunishmentSubmenuForViewport(wrapper.querySelector('.punishment-submenu'));
+
+            if (willOpen) {
+                positionPunishmentSubmenuForViewport(wrapper.querySelector('.punishment-submenu'));
+            }
         }
+
         function positionPunishmentMenuForViewport() {
-            const dropdown = document.querySelector('.punishment-dropdown'), menu = dropdown?.querySelector('.punishment-menu');
+            const dropdown = document.querySelector('.punishment-dropdown');
+            const menu = dropdown ? dropdown.querySelector('.punishment-menu') : null;
             if (!dropdown || !menu) return;
-            if (window.innerWidth < 768) { const r = dropdown.getBoundingClientRect(); menu.style.position = 'fixed'; menu.style.top = Math.min(r.bottom + 6, window.innerHeight - 140) + 'px'; menu.style.left = '12px'; menu.style.right = '12px'; }
-            else { menu.style.position = ''; menu.style.top = ''; menu.style.left = ''; menu.style.right = ''; }
+
+            if (window.innerWidth < 768) {
+                const rect = dropdown.getBoundingClientRect();
+                menu.style.position = 'fixed';
+                menu.style.top = Math.min(rect.bottom + 6, window.innerHeight - 140) + 'px';
+                menu.style.left = '12px';
+                menu.style.right = '12px';
+            } else {
+                menu.style.position = '';
+                menu.style.top = '';
+                menu.style.left = '';
+                menu.style.right = '';
+            }
         }
+
         function positionPunishmentSubmenuForViewport(submenu) {
             if (!submenu || window.innerWidth < 768) return;
-            submenu.style.left = ''; submenu.style.right = '';
-            if (submenu.getBoundingClientRect().right > window.innerWidth - 12) { submenu.style.left = 'auto'; submenu.style.right = 'calc(100% + 6px)'; }
+            submenu.style.left = '';
+            submenu.style.right = '';
+            const rect = submenu.getBoundingClientRect();
+            if (rect.right > window.innerWidth - 12) {
+                submenu.style.left = 'auto';
+                submenu.style.right = 'calc(100% + 6px)';
+            }
         }
+
         function closeAllPunishmentMenus() {
-            document.querySelectorAll('.punishment-dropdown, .punishment-sub-wrapper').forEach(el => el.classList.remove('is-open'));
+            document.querySelectorAll('.punishment-dropdown').forEach(el => el.classList.remove('is-open'));
+            document.querySelectorAll('.punishment-sub-wrapper').forEach(el => el.classList.remove('is-open'));
         }
-        document.addEventListener('click', (e) => { if (!e.target.closest('.punishment-dropdown')) closeAllPunishmentMenus(); });
-        window.addEventListener('resize', () => { if (document.querySelector('.punishment-dropdown.is-open')) positionPunishmentMenuForViewport(); });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.punishment-dropdown')) {
+                closeAllPunishmentMenus();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            const openMenu = document.querySelector('.punishment-dropdown.is-open');
+            if (openMenu) positionPunishmentMenuForViewport();
+        });
 
         function normalizeWaNumber(rawWa) {
             if (!rawWa) return '';
             let cleaned = String(rawWa).replace(/\D/g, '');
-            if (cleaned.startsWith('0')) cleaned = '62' + cleaned.slice(1);
+            if (cleaned.startsWith('0')) {
+                cleaned = '62' + cleaned.slice(1);
+            }
             return cleaned;
         }
 
         function pilihPunishment(nominal, jenisPelanggaran) {
             if (currentRole === 'ortu') return;
             closeAllPunishmentMenus();
+
             let finalJenis = jenisPelanggaran;
             if (jenisPelanggaran === 'Kategori lainnya' || jenisPelanggaran === 'Pelanggaran lainnya') {
-                const customInput = prompt('Masukkan jenis pelanggaran lainnya (Denda Rp ' + Number(nominal).toLocaleString('id-ID') + '):');
+                const customInput = prompt(
+                    'Masukkan jenis pelanggaran lainnya (Denda Rp ' + Number(nominal).toLocaleString('id-ID') + '):'
+                );
                 if (!customInput || !customInput.trim()) return;
                 finalJenis = customInput.trim();
             }
-            pendingPunishmentSelection = { nominal: Number(nominal), jenis: finalJenis };
+
+            pendingPunishmentSelection = {
+                nominal: Number(nominal),
+                jenis: finalJenis
+            };
+
             const modal = document.getElementById('punishment-modal');
             if (!modal) return;
-            document.getElementById('punishment-modal-badge').textContent = 'DENDA RP ' + Number(nominal).toLocaleString('id-ID');
+
+            document.getElementById('punishment-modal-badge').textContent =
+                'DENDA RP ' + Number(nominal).toLocaleString('id-ID');
             document.getElementById('punishment-modal-jenis').value = finalJenis;
             document.getElementById('punishment-modal-tanggal').value = getTodayISO();
             document.getElementById('punishment-modal-catatan').value = '';
+
             populatePunishmentStudentSelect();
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
+
         function closePunishmentModal() {
             const modal = document.getElementById('punishment-modal');
-            if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
+
         function populatePunishmentStudentSelect() {
-            const kelasSel = document.getElementById('punishment-modal-kelas'), siswaSel = document.getElementById('punishment-modal-siswa');
+            const kelasSel = document.getElementById('punishment-modal-kelas');
+            const siswaSel = document.getElementById('punishment-modal-siswa');
             if (!kelasSel || !siswaSel) return;
+
             const list = students.filter(s => s.kelas === kelasSel.value);
-            siswaSel.innerHTML = list.length === 0 ? `<option value="">Tidak ada siswa di kelas ini</option>` : list.map(s => `<option value="${s.id}">${escapeHtml(s.nama)} (Absen ${escapeHtml(s.nisn)})</option>`).join('');
+            if (list.length === 0) {
+                siswaSel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`;
+            } else {
+                siswaSel.innerHTML = list
+                    .map(s => `<option value="${s.id}">${escapeHtml(s.nama)} (Absen ${escapeHtml(s.nisn)})</option>`)
+                    .join('');
+            }
             updatePunishmentWaPreview();
         }
+
         function updatePunishmentWaPreview() {
-            const st = students.find(s => s.id === document.getElementById('punishment-modal-siswa')?.value);
-            const el = document.getElementById('punishment-wa-preview');
-            if (!el) return;
-            if (!st) { el.textContent = 'WA Orang Tua: -'; return; }
+            const siswaId = document.getElementById('punishment-modal-siswa')?.value;
+            const previewEl = document.getElementById('punishment-wa-preview');
+            if (!previewEl) return;
+
+            const st = students.find(s => s.id === siswaId);
+            if (!st) {
+                previewEl.textContent = 'WA Orang Tua: -';
+                return;
+            }
             const waNorm = normalizeWaNumber(st.wa);
-            el.textContent = waNorm ? `Orang Tua: ${st.ortu || '-'} • WA: +${waNorm}` : `Orang Tua: ${st.ortu || '-'} • Nomor WA belum diisi pada Data Siswa`;
+            previewEl.textContent = waNorm
+                ? `Orang Tua: ${st.ortu || '-'} • WA: +${waNorm}`
+                : `Orang Tua: ${st.ortu || '-'} • Nomor WA belum diisi pada Data Siswa`;
         }
+
         function kirimNotifikasiPunishmentWA(student, tanggal, jenis, nominal, catatan) {
             const waNorm = normalizeWaNumber(student && student.wa);
-            if (!waNorm) { showToast('Nomor WA orang tua belum diisi pada Data Siswa.', 'error'); return false; }
-            const pesan = [`Assalamu’alaikum Wr. Wb. Yth. Bapak/Ibu Orang Tua/Wali dari *${student.nama}* (Kelas ${student.kelas}).`, '', 'Pemberitahuan kedisiplinan / punishment SD Negeri 1 Bodag:', `• Tanggal: ${formatTanggalIndo(tanggal)}`, `• Pelanggaran: ${jenis}`, `• Nominal Denda: Rp ${Number(nominal).toLocaleString('id-ID')}`, catatan ? `• Catatan: ${catatan}` : '', '', 'Mohon bimbingan dan pendampingannya di rumah. Terima kasih.'].filter(Boolean).join('\n');
-            window.open(`https://wa.me/${waNorm}?text=${encodeURIComponent(pesan)}`, '_blank', 'noopener,noreferrer');
+
+            if (!waNorm) {
+                showToast('Nomor WA orang tua belum diisi pada Data Siswa.', 'error');
+                return false;
+            }
+
+            const pesan = [
+                `Assalamu’alaikum Wr. Wb. Yth. Bapak/Ibu Orang Tua/Wali dari *${student.nama}* (Kelas ${student.kelas}).`,
+                '',
+                'Pemberitahuan kedisiplinan / punishment SD Negeri 1 Bodag:',
+                `• Tanggal: ${formatTanggalIndo(tanggal)}`,
+                `• Pelanggaran: ${jenis}`,
+                `• Nominal Denda: Rp ${Number(nominal).toLocaleString('id-ID')}`,
+                catatan ? `• Catatan: ${catatan}` : '',
+                '',
+                'Mohon bimbingan dan pendampingannya di rumah. Terima kasih.'
+            ].filter(Boolean).join('\n');
+
+            const url = `https://wa.me/${waNorm}?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
             return true;
         }
+
         function handlePunishmentSubmit(event) {
             event.preventDefault();
-            const student = students.find(s => s.id === document.getElementById('punishment-modal-siswa').value);
-            if (!student) { showToast('Pilih siswa terlebih dahulu.', 'error'); return; }
+            const siswaId = document.getElementById('punishment-modal-siswa').value;
+            const student = students.find(s => s.id === siswaId);
+            if (!student) {
+                showToast('Pilih siswa terlebih dahulu.', 'error');
+                return;
+            }
+
             const tanggal = document.getElementById('punishment-modal-tanggal').value || getTodayISO();
             const jenis = document.getElementById('punishment-modal-jenis').value.trim() || pendingPunishmentSelection.jenis;
             const catatan = document.getElementById('punishment-modal-catatan').value.trim();
             const nominal = Number(pendingPunishmentSelection.nominal || 2000);
-            const entry = { id: 'pun_' + Date.now(), studentId: student.id, studentName: student.nama, kelas: student.kelas, tanggal, nominal, jenis, catatan, waSent: false };
-            if (event.submitter && event.submitter.value === 'save_and_wa') entry.waSent = kirimNotifikasiPunishmentWA(student, tanggal, jenis, nominal, catatan);
+            const submitter = event.submitter ? event.submitter.value : 'save_only';
+
+            const entry = {
+                id: 'pun_' + Date.now(),
+                studentId: student.id,
+                studentName: student.nama,
+                kelas: student.kelas,
+                tanggal,
+                nominal,
+                jenis,
+                catatan,
+                waSent: false
+            };
+
+            if (submitter === 'save_and_wa') {
+                entry.waSent = kirimNotifikasiPunishmentWA(student, tanggal, jenis, nominal, catatan);
+            }
+
             punishmentLogs.push(entry);
-            saveAllToStorage(); updateMenuBadges(); renderPunishmentHistoryPanel(); renderRekapTable(); closePunishmentModal();
-            showToast(`Punishment ${jenis} (Rp ${nominal.toLocaleString('id-ID')}) untuk ${student.nama} tercatat.`, 'success');
+            saveAllToStorage();
+            updateMenuBadges();
+            renderPunishmentHistoryPanel();
+            renderRekapTable();
+            closePunishmentModal();
+            showToast(
+                `Punishment ${jenis} (Rp ${nominal.toLocaleString('id-ID')}) untuk ${student.nama} tercatat.`,
+                'success'
+            );
         }
+
         function renderPunishmentHistoryPanel() {
             const tbody = document.getElementById('punishment-history-tbody');
             if (!tbody) return;
+
             const kelasFilter = document.getElementById('punishment-filter-kelas')?.value || 'ALL';
             const searchQuery = (document.getElementById('punishment-filter-search')?.value || '').trim().toLowerCase();
-            const enriched = punishmentLogs.map(log => {
-                const st = students.find(s => s.id === log.studentId) || null;
-                return { ...log, studentObj: st, nama: st ? st.nama : (log.studentName || 'Siswa'), kelas: st ? st.kelas : (log.kelas || '-') };
-            }).filter(item => (kelasFilter === 'ALL' || String(item.kelas) === String(kelasFilter)) && (!searchQuery || `${item.nama} ${item.jenis} ${item.catatan || ''}`.toLowerCase().includes(searchQuery))).slice().reverse();
+
+            const enriched = punishmentLogs
+                .map(log => {
+                    const st = students.find(s => s.id === log.studentId) || null;
+                    const nama = st ? st.nama : (log.studentName || 'Siswa');
+                    const kelas = st ? st.kelas : (log.kelas || '-');
+                    return { ...log, studentObj: st, nama, kelas };
+                })
+                .filter(item => {
+                    const matchKelas = kelasFilter === 'ALL' || String(item.kelas) === String(kelasFilter);
+                    const hay = `${item.nama} ${item.jenis} ${item.catatan || ''}`.toLowerCase();
+                    const matchSearch = !searchQuery || hay.includes(searchQuery);
+                    return matchKelas && matchSearch;
+                })
+                .slice()
+                .reverse();
 
             const totalNominal = enriched.reduce((sum, item) => sum + Number(item.nominal || 0), 0);
             const waSentCount = enriched.filter(item => Boolean(item.waSent)).length;
-            if (document.getElementById('punishment-total-nominal')) document.getElementById('punishment-total-nominal').textContent = 'Rp ' + totalNominal.toLocaleString('id-ID');
-            if (document.getElementById('punishment-total-subtitle')) document.getElementById('punishment-total-subtitle').textContent = kelasFilter === 'ALL' ? 'Semua kelas (1–6)' : `Kelas ${kelasFilter}`;
-            if (document.getElementById('punishment-total-count')) document.getElementById('punishment-total-count').textContent = `${enriched.length} Catatan`;
-            if (document.getElementById('punishment-wa-sent-count')) document.getElementById('punishment-wa-sent-count').textContent = `${waSentCount} / ${enriched.length}`;
 
-            if (enriched.length === 0) { tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 italic">Belum ada riwayat punishment untuk filter yang dipilih.</td></tr>`; return; }
-            tbody.innerHTML = enriched.map(item => `<tr class="hover:bg-rose-50/30 transition"><td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-600">${formatTanggalIndo(item.tanggal)}</td><td class="py-2.5 px-3"><div class="font-extrabold text-slate-900">${escapeHtml(item.nama)}</div><div class="text-[11px] text-slate-500">Kelas ${escapeHtml(String(item.kelas))}</div></td><td class="py-2.5 px-3"><div class="font-bold text-slate-800">${escapeHtml(item.jenis)}</div>${item.catatan ? `<div class="text-[11px] text-slate-500 italic">"${escapeHtml(item.catatan)}"</div>` : ''}</td><td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold text-rose-700">Rp ${Number(item.nominal || 0).toLocaleString('id-ID')}</td><td class="py-2.5 px-3 text-center whitespace-nowrap">${item.waSent ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terkirim</span>` : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Belum Dikirim</span>`}</td><td class="py-2.5 px-3 text-center whitespace-nowrap"><div class="inline-flex items-center gap-1.5"><button type="button" onclick="resendPunishmentWA('${item.id}')" class="px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition"><i data-lucide="send" class="w-3 h-3"></i><span>Kirim WA</span></button><button type="button" onclick="deletePunishmentLog('${item.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></td></tr>`).join('');
+            const totalEl = document.getElementById('punishment-total-nominal');
+            const subEl = document.getElementById('punishment-total-subtitle');
+            const countEl = document.getElementById('punishment-total-count');
+            const waCountEl = document.getElementById('punishment-wa-sent-count');
+
+            if (totalEl) totalEl.textContent = 'Rp ' + totalNominal.toLocaleString('id-ID');
+            if (subEl) subEl.textContent = kelasFilter === 'ALL' ? 'Semua kelas (1–6)' : `Kelas ${kelasFilter}`;
+            if (countEl) countEl.textContent = `${enriched.length} Catatan`;
+            if (waCountEl) waCountEl.textContent = `${waSentCount} / ${enriched.length}`;
+
+            if (enriched.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 italic">
+                            Belum ada riwayat punishment untuk filter yang dipilih.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = enriched.map(item => {
+                const waBadge = item.waSent
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Terkirim</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Belum Dikirim</span>`;
+
+                return `
+                    <tr class="hover:bg-rose-50/30 transition">
+                        <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-600">${formatTanggalIndo(item.tanggal)}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="font-extrabold text-slate-900">${escapeHtml(item.nama)}</div>
+                            <div class="text-[11px] text-slate-500">Kelas ${escapeHtml(String(item.kelas))}</div>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <div class="font-bold text-slate-800">${escapeHtml(item.jenis)}</div>
+                            ${item.catatan ? `<div class="text-[11px] text-slate-500 italic">"${escapeHtml(item.catatan)}"</div>` : ''}
+                        </td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap font-extrabold text-rose-700">
+                            Rp ${Number(item.nominal || 0).toLocaleString('id-ID')}
+                        </td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">${waBadge}</td>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" onclick="resendPunishmentWA('${item.id}')" class="px-2.5 py-1 rounded-lg bg-green-600 hover:bg-green-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition" title="Kirim Ulang WA ke Orang Tua">
+                                    <i data-lucide="send" class="w-3 h-3"></i>
+                                    <span>Kirim WA</span>
+                                </button>
+                                <button type="button" onclick="deletePunishmentLog('${item.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold transition" title="Hapus Catatan">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
+
         function resendPunishmentWA(logId) {
             const idx = punishmentLogs.findIndex(l => l.id === logId);
             if (idx === -1) return;
             const item = punishmentLogs[idx];
-            const student = students.find(s => s.id === item.studentId) || { id: item.studentId, nama: item.studentName || 'Siswa', kelas: item.kelas || '-', ortu: 'Orang Tua/Wali', wa: '' };
-            if (kirimNotifikasiPunishmentWA(student, item.tanggal, item.jenis, item.nominal, item.catatan)) {
-                punishmentLogs[idx].waSent = true; saveAllToStorage(); renderPunishmentHistoryPanel();
+            const student = students.find(s => s.id === item.studentId) || {
+                id: item.studentId,
+                nama: item.studentName || 'Siswa',
+                kelas: item.kelas || '-',
+                ortu: 'Orang Tua/Wali',
+                wa: ''
+            };
+
+            const opened = kirimNotifikasiPunishmentWA(
+                student,
+                item.tanggal,
+                item.jenis,
+                item.nominal,
+                item.catatan
+            );
+
+            if (opened) {
+                punishmentLogs[idx].waSent = true;
+                saveAllToStorage();
+                renderPunishmentHistoryPanel();
                 showToast(`Notifikasi WA untuk orang tua ${student.nama} dibuka.`, 'success');
             }
         }
+
         function deletePunishmentLog(logId) {
             punishmentLogs = punishmentLogs.filter(l => l.id !== logId);
-            saveAllToStorage(); triggerAutoCloudBackup(true); updateMenuBadges(); renderPunishmentHistoryPanel(); renderRekapTable();
-            showToast('Catatan punishment dihapus.', 'warning');
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            updateMenuBadges();
+            renderPunishmentHistoryPanel();
+            renderRekapTable();
+            showToast('Catatan punishment dihapus & disinkronkan.', 'warning');
         }
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            const colorClass = type === 'error' ? 'bg-red-700 text-white border-red-500' : type === 'warning' ? 'bg-amber-600 text-white border-amber-400' : 'bg-emerald-800 text-white border-emerald-500';
+            const colorClass = type === 'error'
+                ? 'bg-red-700 text-white border-red-500'
+                : type === 'warning'
+                    ? 'bg-amber-600 text-white border-amber-400'
+                    : 'bg-emerald-800 text-white border-emerald-500';
             toast.className = `px-4 py-3 rounded-xl border shadow-lg text-xs font-bold fade-in ${colorClass}`;
             toast.textContent = message;
             container.appendChild(toast);
@@ -2870,31 +3958,87 @@ function initSampleData() {
         function renderStudentsTable() {
             const filterKelas = document.getElementById('siswa-filter-kelas')?.value || 'ALL';
             const tbody = document.getElementById('students-table-body');
+            const countLabel = document.getElementById('student-count-label');
             if (!tbody) return;
-            const filtered = getSortedStudentsByClass(filterKelas === 'ALL' ? students : students.filter(s => s.kelas === filterKelas));
-            if (document.getElementById('student-count-label')) document.getElementById('student-count-label').textContent = `${filtered.length} siswa terdaftar`;
+
+            const filtered = getSortedStudentsByClass(
+                filterKelas === 'ALL' ? students : students.filter(s => s.kelas === filterKelas)
+            );
+            if (countLabel) countLabel.textContent = `${filtered.length} siswa terdaftar`;
+
             tbody.innerHTML = filtered.map(s => {
                 const stats = getStudentJuzStats(s.id);
-                return `<tr class="hover:bg-slate-50"><td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)} <span class="text-[11px] text-slate-400">(${escapeHtml(s.nisn)})</span></td><td class="py-2.5 px-2 font-semibold">Kelas ${escapeHtml(s.kelas)}</td><td class="py-2.5 px-3 text-xs">${escapeHtml(s.ortu || '-')} • <span class="font-mono text-emerald-800">${escapeHtml(s.wa || '-')}</span></td><td class="py-2.5 px-2 text-center font-extrabold text-emerald-800">${stats.lancarCount}/37</td><td class="py-2.5 px-2 text-center whitespace-nowrap"><div class="inline-flex items-center gap-1"><button type="button" onclick="editStudentById('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Edit</button><button type="button" onclick="confirmDeleteStudent('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-xs font-bold transition">Hapus</button></div></td></tr>`;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(s.nama)} <span class="text-[11px] text-slate-400">(${escapeHtml(s.nisn)})</span></td>
+                        <td class="py-2.5 px-2 font-semibold">Kelas ${escapeHtml(s.kelas)}</td>
+                        <td class="py-2.5 px-3 text-xs">${escapeHtml(s.ortu || '-')} • <span class="font-mono text-emerald-800">${escapeHtml(s.wa || '-')}</span></td>
+                        <td class="py-2.5 px-2 text-center font-extrabold text-emerald-800">${stats.lancarCount}/37</td>
+                        <td class="py-2.5 px-2 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button type="button" onclick="editStudentById('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Edit</button>
+                                <button type="button" onclick="confirmDeleteStudent('${s.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-xs font-bold transition" title="Hapus Siswa">Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
             }).join('');
         }
+
         function confirmDeleteStudent(id) {
             const st = students.find(s => s.id === id);
             if (!st) return;
-            if (!confirm(`Hapus siswa ${st.nama} (Kelas ${st.kelas}) beserta semua catatannya?`)) return;
-            deleteStudentById(id);
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const okBtn = document.getElementById('confirm-ok-btn');
+            if (!modal || !okBtn || !cancelBtn) {
+                deleteStudentById(id);
+                return;
+            }
+            titleEl.textContent = 'Hapus Data Siswa?';
+            msgEl.textContent = `Siswa ${st.nama} (Kelas ${st.kelas}) beserta catatan pembiasaannya akan dihapus dan disinkronkan ke Google Drive (JSON).`;
+            okBtn.textContent = 'Ya, Hapus Siswa';
+            okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm';
+            const closeConfirm = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                okBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition shadow-sm';
+            };
+            cancelBtn.onclick = closeConfirm;
+            okBtn.onclick = () => {
+                closeConfirm();
+                deleteStudentById(id);
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
+
         function deleteStudentById(id) {
             students = students.filter(s => s.id !== id);
             delete tahfidzProgress[id];
             tahfidzLogs = tahfidzLogs.filter(l => l.studentId !== id);
-            Object.keys(kaihLogs).forEach(dt => { if (kaihLogs[dt]?.[id]) { delete kaihLogs[dt][id]; if (Object.keys(kaihLogs[dt]).length === 0) delete kaihLogs[dt]; } });
-            Object.keys(karakterLogs).forEach(dt => { if (karakterLogs[dt]?.[id]) { delete karakterLogs[dt][id]; if (Object.keys(karakterLogs[dt]).length === 0) delete karakterLogs[dt]; } });
+            Object.keys(kaihLogs).forEach(dt => {
+                if (kaihLogs[dt] && kaihLogs[dt][id]) {
+                    delete kaihLogs[dt][id];
+                    if (Object.keys(kaihLogs[dt]).length === 0) delete kaihLogs[dt];
+                }
+            });
+            Object.keys(karakterLogs).forEach(dt => {
+                if (karakterLogs[dt] && karakterLogs[dt][id]) {
+                    delete karakterLogs[dt][id];
+                    if (Object.keys(karakterLogs[dt]).length === 0) delete karakterLogs[dt];
+                }
+            });
             punishmentLogs = punishmentLogs.filter(p => p.studentId !== id);
             rewardLogs = rewardLogs.filter(r => r.studentId !== id);
-            saveAllToStorage(); triggerAutoCloudBackup(true); refreshAllViews();
-            showToast('Data siswa dihapus.', 'warning');
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            refreshAllViews();
+            showToast('Data siswa dihapus & disinkronkan ke Google Drive.', 'warning');
         }
+
         function editStudentById(id) {
             const s = students.find(st => st.id === id);
             if (!s) return;
@@ -2905,106 +4049,239 @@ function initSampleData() {
             document.getElementById('student-ortu').value = s.ortu || '';
             document.getElementById('student-wa').value = s.wa || '';
         }
-        function resetStudentForm() { document.getElementById('student-edit-id').value = ''; document.getElementById('student-form').reset(); }
+
+        function resetStudentForm() {
+            document.getElementById('student-edit-id').value = '';
+            document.getElementById('student-form').reset();
+        }
+
         function handleStudentSubmit(event) {
             event.preventDefault();
             const editId = document.getElementById('student-edit-id').value;
-            const nama = document.getElementById('student-nama').value.trim(), nisn = document.getElementById('student-nisn').value.trim(), kelas = document.getElementById('student-kelas').value, ortu = document.getElementById('student-ortu').value.trim(), wa = normalizeWaNumber(document.getElementById('student-wa').value.trim());
-            if (editId) { const idx = students.findIndex(s => s.id === editId); if (idx !== -1) students[idx] = { ...students[idx], nama, nisn, kelas, ortu, wa }; }
-            else { const newId = 's_' + Date.now(); students.push({ id: newId, nama, nisn, kelas, ortu, wa }); tahfidzProgress[newId] = {}; }
-            saveAllToStorage(); resetStudentForm(); renderStudentsTable(); updateMenuBadges();
+            const nama = document.getElementById('student-nama').value.trim();
+            const nisn = document.getElementById('student-nisn').value.trim();
+            const kelas = document.getElementById('student-kelas').value;
+            const ortu = document.getElementById('student-ortu').value.trim();
+            const wa = normalizeWaNumber(document.getElementById('student-wa').value.trim());
+
+            if (editId) {
+                const idx = students.findIndex(s => s.id === editId);
+                if (idx !== -1) students[idx] = { ...students[idx], nama, nisn, kelas, ortu, wa };
+            } else {
+                const newId = 's_' + Date.now();
+                students.push({ id: newId, nama, nisn, kelas, ortu, wa });
+                tahfidzProgress[newId] = {};
+            }
+
+            saveAllToStorage();
+            resetStudentForm();
+            renderStudentsTable();
+            updateMenuBadges();
             showToast('Data siswa tersimpan.', 'success');
         }
+
         function renderRekapTable() {
             const tbody = document.getElementById('rekap-table-body');
             if (!tbody) return;
             const kelasFilter = document.getElementById('rekap-kelas')?.value || 'ALL';
-            const filtered = getSortedStudentsByClass(kelasFilter === 'ALL' ? students : students.filter(s => s.kelas === kelasFilter));
+            const filtered = getSortedStudentsByClass(
+                kelasFilter === 'ALL' ? students : students.filter(s => s.kelas === kelasFilter)
+            );
+
             tbody.innerHTML = filtered.map(s => {
                 const stats = getStudentJuzStats(s.id);
-                const totalDenda = punishmentLogs.filter(p => p.studentId === s.id).reduce((sum, p) => sum + Number(p.nominal || 0), 0);
-                return `<tr><td class="py-2 px-3 font-bold">${escapeHtml(s.nama)}</td><td class="py-2 px-2 text-center">Kelas ${escapeHtml(s.kelas)}</td><td class="py-2 px-2 text-center font-bold text-emerald-800">${stats.lancarCount}/37 (${stats.pct}%)</td><td class="py-2 px-3 text-right font-bold text-rose-700">Rp ${totalDenda.toLocaleString('id-ID')}</td></tr>`;
+                const totalDenda = punishmentLogs
+                    .filter(p => p.studentId === s.id)
+                    .reduce((sum, p) => sum + Number(p.nominal || 0), 0);
+                return `
+                    <tr>
+                        <td class="py-2 px-3 font-bold">${escapeHtml(s.nama)}</td>
+                        <td class="py-2 px-2 text-center">Kelas ${escapeHtml(s.kelas)}</td>
+                        <td class="py-2 px-2 text-center font-bold text-emerald-800">${stats.lancarCount}/37 (${stats.pct}%)</td>
+                        <td class="py-2 px-3 text-right font-bold text-rose-700">Rp ${totalDenda.toLocaleString('id-ID')}</td>
+                    </tr>
+                `;
             }).join('');
         }
+
         function openSyncModal() {
             const modal = document.getElementById('sync-modal');
             if (!modal) return;
-            const payload = { students, tahfidzProgress, tahfidzLogs, kaihLogs, karakterLogs, punishmentLogs, rewardLogs };
-            document.getElementById('sync-code-output').value = 'PANGESTI_SYNC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            const payload = {
+                students,
+                tahfidzProgress,
+                tahfidzLogs,
+                kaihLogs,
+                karakterLogs,
+                punishmentLogs,
+                rewardLogs
+            };
+            const encoded = 'PANGESTI_SYNC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            document.getElementById('sync-code-output').value = encoded;
             document.getElementById('cloud-webhook-url').value = getActiveCloudWebhookUrl();
-            modal.classList.remove('hidden'); modal.classList.add('flex');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
-        function closeSyncModal() { const modal = document.getElementById('sync-modal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
-        function copySyncCode() { const out = document.getElementById('sync-code-output'); if (!out) return; out.select(); navigator.clipboard?.writeText(out.value).catch(() => {}); showToast('Kode sinkronisasi disalin.', 'success'); }
+
+        function closeSyncModal() {
+            const modal = document.getElementById('sync-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySyncCode() {
+            const out = document.getElementById('sync-code-output');
+            if (!out) return;
+            out.select();
+            navigator.clipboard?.writeText(out.value).catch(() => {});
+            showToast('Kode sinkronisasi disalin.', 'success');
+        }
+
         function applySyncCode() {
             const raw = (document.getElementById('sync-code-input')?.value || '').trim();
-            if (!raw.startsWith('PANGESTI_SYNC_')) { showToast('Format kode sinkronisasi tidak valid.', 'error'); return; }
+            if (!raw.startsWith('PANGESTI_SYNC_')) {
+                showToast('Format kode sinkronisasi tidak valid.', 'error');
+                return;
+            }
             try {
-                const data = JSON.parse(decodeURIComponent(escape(atob(raw.replace('PANGESTI_SYNC_', '')))));
-                applyDatasetObject(data, true, false); closeSyncModal(); refreshAllViews();
+                const jsonStr = decodeURIComponent(escape(atob(raw.replace('PANGESTI_SYNC_', ''))));
+                const data = JSON.parse(jsonStr);
+                if (Array.isArray(data.students)) students = data.students;
+                if (data.tahfidzProgress) tahfidzProgress = data.tahfidzProgress;
+                if (Array.isArray(data.tahfidzLogs)) tahfidzLogs = data.tahfidzLogs;
+                if (data.kaihLogs) kaihLogs = data.kaihLogs;
+                if (data.karakterLogs) karakterLogs = data.karakterLogs;
+                if (Array.isArray(data.punishmentLogs)) punishmentLogs = data.punishmentLogs;
+                if (Array.isArray(data.rewardLogs)) rewardLogs = data.rewardLogs;
+                saveAllToStorage();
+                closeSyncModal();
+                renderDashboard();
+                renderStudentsTable();
+                renderKarakterTable();
+                renderRekapTable();
+                renderPunishmentHistoryPanel();
+                updateMenuBadges();
                 showToast('Data sinkronisasi berhasil diterapkan.', 'success');
-            } catch (e) { showToast('Gagal membaca kode sinkronisasi.', 'error'); }
+            } catch (e) {
+                showToast('Gagal membaca kode sinkronisasi.', 'error');
+            }
         }
+
         async function saveCloudWebhookUrl() {
             const url = (document.getElementById('cloud-webhook-url')?.value || '').trim();
             localStorage.setItem(STORAGE_KEYS.CLOUD_URL, url);
             if (url) {
-                const loaded = await loadLatestFromCloudDrive(true);
-                if (!loaded) triggerAutoCloudBackup(true);
+                const loadedFromCloud = await loadLatestFromCloudDrive(true);
+                if (!loadedFromCloud) {
+                    triggerAutoCloudBackup(true);
+                }
                 showToast('URL Webhook disimpan & disinkronkan dengan Google Drive.', 'success');
-            } else showToast('URL Webhook dihapus.', 'warning');
+            } else {
+                showToast('URL Webhook dihapus.', 'warning');
+            }
         }
+
         function exportBackupJson() {
-            const payload = { exportedAt: new Date().toISOString(), students, tahfidzProgress, tahfidzLogs, kaihLogs, karakterLogs, punishmentLogs, rewardLogs };
-            const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-            const a = document.createElement('a'); a.href = url; a.download = `backup-pangesti-sdn1bodag-${getTodayISO()}.json`; a.click(); URL.revokeObjectURL(url);
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                students,
+                tahfidzProgress,
+                tahfidzLogs,
+                kaihLogs,
+                karakterLogs,
+                punishmentLogs,
+                rewardLogs
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-pangesti-sdn1bodag-${getTodayISO()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
+
         function handleImportBackupJson(event) {
             const file = event?.target?.files?.[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (ev) => {
-                try { applyDatasetObject(JSON.parse(ev.target.result), true, false); refreshAllViews(); showToast('Backup JSON berhasil dipulihkan.', 'success'); }
-                catch (e) { showToast('File backup JSON tidak valid.', 'error'); }
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (Array.isArray(data.students)) students = data.students;
+                    if (data.tahfidzProgress) tahfidzProgress = data.tahfidzProgress;
+                    if (Array.isArray(data.tahfidzLogs)) tahfidzLogs = data.tahfidzLogs;
+                    if (data.kaihLogs) kaihLogs = data.kaihLogs;
+                    if (data.karakterLogs) karakterLogs = data.karakterLogs;
+                    if (Array.isArray(data.punishmentLogs)) punishmentLogs = data.punishmentLogs;
+                    if (Array.isArray(data.rewardLogs)) rewardLogs = data.rewardLogs;
+                    saveAllToStorage();
+                    renderDashboard();
+                    renderStudentsTable();
+                    renderKarakterTable();
+                    renderRekapTable();
+                    renderPunishmentHistoryPanel();
+                    updateMenuBadges();
+                    showToast('Backup JSON berhasil dipulihkan.', 'success');
+                } catch (e) {
+                    showToast('File backup JSON tidak valid.', 'error');
+                }
             };
-            reader.readAsText(file); event.target.value = '';
-        }
-        function exportToCSV() {
-            const rows = ['Nama Siswa,Kelas,Juz 30 Lancar,Total Denda Punishment (Rp)'];
-            students.forEach(s => {
-                const stats = getStudentJuzStats(s.id);
-                const denda = punishmentLogs.filter(p => p.studentId === s.id).reduce((sum, p) => sum + Number(p.nominal || 0), 0);
-                rows.push(`"${s.nama.replace(/"/g, '""')}",${s.kelas},${stats.lancarCount},${denda}`);
-            });
-            const url = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
-            const a = document.createElement('a'); a.href = url; a.download = `rekap-pangesti-sdn1bodag-${getTodayISO()}.csv`; a.click(); URL.revokeObjectURL(url);
+            reader.readAsText(file);
+            event.target.value = '';
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const today = getTodayISO();
-            ['dash-tanggal-filter', 'setoran-tanggal', 'kaih-tanggal', 'karakter-tanggal', 'reward-tanggal'].forEach(id => {
-                const el = document.getElementById(id); if (el) el.value = today;
+        function exportToCSV() {
+            const lines = ['Nama Siswa,Kelas,Orang Tua,WA,Surat Lancar Juz 30,Persentase Juz 30,Total Denda Punishment'];
+            getSortedStudentsByClass(students).forEach(s => {
+                const stats = getStudentJuzStats(s.id);
+                const totalDenda = punishmentLogs
+                    .filter(p => p.studentId === s.id)
+                    .reduce((sum, p) => sum + Number(p.nominal || 0), 0);
+                lines.push(`"${s.nama}",${s.kelas},"${s.ortu || ''}","${s.wa || ''}",${stats.lancarCount},${stats.pct}%,${totalDenda}`);
             });
-            loadAllFromStorage();
+            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `rekap-pangesti-sdn1bodag-${getTodayISO()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const today = getTodayISO();
+            ['dash-tanggal-filter', 'setoran-tanggal', 'kaih-tanggal', 'karakter-tanggal', 'punishment-modal-tanggal', 'reward-tanggal'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.value) el.value = today;
+            });
+
             enforceLockedHeroPhoto();
+            loadAllFromStorage();
             populateSurahSelect();
             populateSetoranStudents();
             populateKaihStudents();
-            renderDashboard();
+            populateRewardStudents();
+            syncRewardPreset();
+
+            switchRole('guru', true);
+            switchTab('dashboard');
             renderStudentsTable();
             renderKarakterTable();
             renderRekapTable();
             renderPunishmentHistoryPanel();
-            populateRewardStudents();
             renderRewardHistory();
-            if (GURU_PIN) switchRole('ortu', true);
-            else { applyRoleTabVisibility(); applyOrtuReadOnlyState(); }
             updateMenuBadges();
-            loadLatestFromCloudDrive(false).then((loaded) => { if (!loaded) setTimeout(() => { loadLatestFromCloudDrive(true); }, 1200); });
-            setInterval(() => { if (!document.hidden && getActiveCloudWebhookUrl()) loadLatestFromCloudDrive(true); }, 30000);
-            document.addEventListener('visibilitychange', () => { if (!document.hidden && getActiveCloudWebhookUrl()) loadLatestFromCloudDrive(true); });
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            if (getActiveCloudWebhookUrl()) {
+                await loadLatestFromCloudDrive(true);
+            }
         });
     </script>
 </body>
