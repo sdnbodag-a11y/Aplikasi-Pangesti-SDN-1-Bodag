@@ -1917,45 +1917,7 @@
             saveAllToStorage();
             document.getElementById('reward-catatan').value = '';
             renderRewardSummaryForStudent();
-            renderRewardHistory();
-            updateMenuBadges();
-            showToast(`Reward ${labelKategori} untuk ${student.nama} tersimpan.`, 'success');
-        }
-
-        function redeemFiveStars() {
-            if (currentRole === 'ortu') return;
-            const studentId = document.getElementById('reward-siswa')?.value;
-            const student = students.find(s => s.id === studentId);
-            if (!student || getStudentAvailableStars(studentId) < 5) return;
-            const tanggal = document.getElementById('reward-tanggal')?.value || getTodayISO();
-            const entry = { id: 'rew_' + Date.now(), studentId: student.id, studentName: student.nama, kelas: student.kelas, tanggal, kategori: 'tukar_5_bintang', labelKategori: 'Penukaran 5 Bintang Kebaikan', bintang: 5, nominal: 5000, piala: false, sertifikat: false, catatan: 'Penukaran akumulasi 5 bintang kebaikan (Rp 1.000/bintang)', waSent: false };
-            entry.waSent = sendRewardWhatsApp(student, entry);
-            rewardLogs.push(entry);
-            saveAllToStorage();
-            renderRewardSummaryForStudent();
-            renderRewardHistory();
-            updateMenuBadges();
-            showToast(`5 bintang kebaikan milik ${student.nama} berhasil ditukarkan.`, 'success');
-        }
-
-        function deleteRewardEntry(entryId) {
-            const target = rewardLogs.find(r => r.id === entryId);
-            if (!target) return;
-            if (!confirm(`Hapus riwayat "${target.labelKategori}" milik ${target.studentName} (${formatTanggalIndo(target.tanggal)})?\nSaldo bintang siswa akan dihitung ulang otomatis.`)) return;
-            rewardLogs = rewardLogs.filter(r => r.id !== entryId);
-            saveAllToStorage(); triggerAutoCloudBackup(true); renderRewardSummaryForStudent(); renderRewardHistory(); updateMenuBadges();
-            showToast('Riwayat reward dihapus & saldo bintang diperbarui.', 'warning');
-        }
-
-        function clearAllRewardHistory() {
-            if (rewardLogs.length === 0) return;
-            if (!confirm(`Yakin ingin menghapus SEMUA (${rewardLogs.length}) riwayat reward?\nSeluruh saldo bintang kebaikan siswa akan kembali menjadi 0.`)) return;
-            rewardLogs = [];
-            saveAllToStorage(); triggerAutoCloudBackup(true); renderRewardSummaryForStudent(); renderRewardHistory(); updateMenuBadges();
-            showToast('Seluruh riwayat reward telah dihapus.', 'warning');
-        }
-
-        function renderRewardHistory()
+            renderRewardHistory()
 function initSampleData() {
             const today = getTodayISO();
             students = [
