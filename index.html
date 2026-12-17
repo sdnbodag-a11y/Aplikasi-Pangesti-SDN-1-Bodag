@@ -219,6 +219,9 @@
     <input type="file" id="tahfidzPhotoInput" accept="image/*" multiple class="hidden" onchange="handlePhotoProofSelection(event, 'tahfidz')">
     <input type="file" id="kaihPhotoInput" accept="image/*" multiple class="hidden" onchange="handlePhotoProofSelection(event, 'kaih')">
 
+    <!-- Input File Bukti Suara / Rekaman Hafalan Tahfidz -->
+    <input type="file" id="tahfidzAudioInput" accept="audio/*" class="hidden" onchange="handleAudioFileSelection(event)">
+
     <!-- Input File Import Backup JSON -->
     <input type="file" id="backupJsonInput" accept="application/json,.json" class="hidden" onchange="handleImportBackupJson(event)">
 
@@ -747,7 +750,7 @@
                     <div class="border-b border-slate-100 pb-3">
                         <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">PENGHUBUNG GURU &amp; ORANG TUA</span>
                         <h2 class="text-base font-extrabold text-slate-900 mt-1">Input Jurnal Mengaji &amp; Setoran Juz 30</h2>
-                        <p class="text-xs text-slate-500">Catat hafalan/murojaah anak beserta bukti foto pembiasaan di rumah atau sekolah.</p>
+                        <p class="text-xs text-slate-500">Catat hafalan/murojaah anak beserta bukti foto atau rekaman suara hafalan.</p>
                     </div>
 
                     <form id="tahfidz-form" onsubmit="handleTahfidzSubmit(event)" class="space-y-3 text-xs sm:text-sm">
@@ -816,6 +819,7 @@
                             <input type="text" id="setoran-catatan" placeholder="Contoh: Lancar murojaah ba'da Maghrib &amp; berbakti di rumah..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
 
+                        <!-- BUKTI FOTO -->
                         <div class="p-3 rounded-xl bg-emerald-50/40 border border-dashed border-emerald-400 space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
                                 <div>
@@ -830,6 +834,37 @@
                                 <p data-drop-text class="text-[11px] text-emerald-800 font-medium">Klik atau seret &amp; lepas foto pembiasaan anak ke sini</p>
                             </div>
                             <div id="tahfidz-photo-preview-list" class="grid grid-cols-2 gap-2"></div>
+                        </div>
+
+                        <!-- BUKTI SUARA / REKAMAN HAFALAN SURAT -->
+                        <div class="p-3 rounded-xl bg-amber-50/50 border border-dashed border-amber-400 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-extrabold text-amber-950">🎤 Bukti Suara / Rekaman Hafalan Surat</label>
+                                    <span class="text-[10px] text-slate-500">Opsional • Upload MP3/M4A/WAV/OGG atau rekam langsung (maks. 4 MB)</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="triggerAudioFilePicker()" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-lg text-[11px] font-bold transition flex items-center gap-1 shrink-0">
+                                        <i data-lucide="file-audio" class="w-3.5 h-3.5"></i> Upload Suara
+                                    </button>
+                                    <button type="button" id="btn-start-record" onclick="startVoiceRecording()" class="px-2.5 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold transition flex items-center gap-1 shrink-0">
+                                        <i data-lucide="mic" class="w-3.5 h-3.5"></i> Rekam
+                                    </button>
+                                    <button type="button" id="btn-stop-record" onclick="stopVoiceRecording()" disabled class="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white rounded-lg text-[11px] font-bold transition flex items-center gap-1 shrink-0">
+                                        <i data-lucide="square" class="w-3.5 h-3.5"></i> Stop
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="audio-record-status" class="text-[11px] font-semibold text-amber-900">Belum ada file atau rekaman suara dipilih.</p>
+                            <div id="tahfidz-audio-preview-box" class="hidden p-2.5 rounded-xl bg-white border border-amber-200 space-y-2">
+                                <div class="flex items-center justify-between gap-2 text-[11px]">
+                                    <span id="tahfidz-audio-name" class="font-bold text-slate-800 truncate">-</span>
+                                    <button type="button" onclick="clearAudioDraft()" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-[10px] shrink-0">
+                                        Hapus Suara
+                                    </button>
+                                </div>
+                                <audio id="tahfidz-audio-preview" controls class="w-full h-9"></audio>
+                            </div>
                         </div>
 
                         <div class="flex flex-wrap gap-2 pt-1">
@@ -864,7 +899,7 @@
 
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
                         <div class="flex items-center justify-between">
-                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Riwayat Setoran Mengaji &amp; Bukti Foto</h3>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Riwayat Setoran Mengaji, Suara &amp; Bukti Foto</h3>
                             <span id="tahfidz-log-count" class="text-xs font-bold text-slate-500">0 entri</span>
                         </div>
                         <div id="tahfidz-log-list" class="space-y-3 max-h-96 overflow-y-auto custom-scrollbar pr-1"></div>
@@ -1312,6 +1347,28 @@
             kaih: []
         };
 
+        let pendingAudioDraft = null;
+        let mediaRecorderInstance = null;
+        let recordedAudioChunks = [];
+        let activeMicStream = null;
+
+        // =====================================================================
+        // PENGURUTAN KONSISTEN KELAS 1–6 (LALU NAMA A–Z)
+        // =====================================================================
+        function getSortedStudentsByClass(list = students) {
+            const orderMap = { '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6 };
+            return (Array.isArray(list) ? list : []).slice().sort((a, b) => {
+                const kA = String(a.kelas || '').trim();
+                const kB = String(b.kelas || '').trim();
+                const rankA = orderMap[kA] ?? 99;
+                const rankB = orderMap[kB] ?? 99;
+
+                if (rankA !== rankB) return rankA - rankB;
+                if (kA !== kB) return kA.localeCompare(kB, 'id', { numeric: true });
+                return (a.nama || '').localeCompare(b.nama || '', 'id', { sensitivity: 'base' });
+            });
+        }
+
         // =====================================================================
         // 0. FOTO RESMI DEWAN GURU SD NEGERI 1 BODAG (TERKUNCI PERMANEN)
         // =====================================================================
@@ -1362,7 +1419,225 @@
         }
 
         // =====================================================================
-        // 1. KOMPRESI BUKTI FOTO & LIGHTBOX MODAL
+        // 1A. BUKTI SUARA / REKAMAN HAFALAN TAHFIDZ
+        // =====================================================================
+        const MAX_AUDIO_SIZE_BYTES = 4 * 1024 * 1024; // 4 MB agar aman di storage & sinkronisasi
+
+        function triggerAudioFilePicker() {
+            const input = document.getElementById('tahfidzAudioInput');
+            if (!input) return;
+            input.value = '';
+            input.click();
+        }
+
+        function readBlobAsDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file audio'));
+                reader.onload = (ev) => resolve(ev.target.result);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function handleAudioFileSelection(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (event && event.target) event.target.value = '';
+            if (!file) return;
+
+            if (!file.type || !file.type.startsWith('audio/')) {
+                showToast('Pilih file suara/audio yang valid (MP3, M4A, WAV, OGG).', 'error');
+                return;
+            }
+            if (file.size > MAX_AUDIO_SIZE_BYTES) {
+                showToast('Ukuran file suara melebihi 4 MB. Gunakan rekaman singkat per setoran.', 'error');
+                return;
+            }
+
+            try {
+                const dataUrl = await readBlobAsDataUrl(file);
+                const sizeKb = Math.max(1, Math.round(file.size / 1024));
+                pendingAudioDraft = {
+                    dataUrl,
+                    fileName: file.name || 'rekaman-hafalan.mp3',
+                    mimeType: file.type,
+                    sizeKb,
+                    sourceType: 'upload',
+                    recordedAt: new Date().toISOString()
+                };
+                renderAudioDraftPreview();
+                showToast(`File suara "${pendingAudioDraft.fileName}" (${sizeKb} KB) siap disimpan.`, 'success');
+            } catch (err) {
+                showToast('Gagal memuat file suara.', 'error');
+            }
+        }
+
+        async function startVoiceRecording() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                showToast('Peramban ini tidak mendukung perekaman suara langsung. Silakan gunakan Upload Suara.', 'warning');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                activeMicStream = stream;
+                recordedAudioChunks = [];
+
+                const preferredMime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']
+                    .find(m => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m)) || '';
+
+                mediaRecorderInstance = preferredMime
+                    ? new MediaRecorder(stream, { mimeType: preferredMime })
+                    : new MediaRecorder(stream);
+
+                mediaRecorderInstance.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) recordedAudioChunks.push(ev.data);
+                };
+
+                mediaRecorderInstance.onstop = async () => {
+                    const actualMime = mediaRecorderInstance?.mimeType || preferredMime || 'audio/webm';
+                    const blob = new Blob(recordedAudioChunks, { type: actualMime });
+
+                    if (activeMicStream) {
+                        activeMicStream.getTracks().forEach(t => t.stop());
+                        activeMicStream = null;
+                    }
+
+                    const startBtn = document.getElementById('btn-start-record');
+                    const stopBtn = document.getElementById('btn-stop-record');
+                    if (startBtn) startBtn.disabled = false;
+                    if (stopBtn) stopBtn.disabled = true;
+
+                    if (blob.size === 0) {
+                        setAudioStatus('Rekaman kosong. Silakan coba rekam ulang.', 'error');
+                        return;
+                    }
+                    if (blob.size > MAX_AUDIO_SIZE_BYTES) {
+                        setAudioStatus('Rekaman melebihi 4 MB. Rekam lebih singkat agar mudah tersimpan.', 'error');
+                        showToast('Rekaman suara melebihi batas 4 MB.', 'error');
+                        return;
+                    }
+
+                    try {
+                        const dataUrl = await readBlobAsDataUrl(blob);
+                        const sizeKb = Math.max(1, Math.round(blob.size / 1024));
+                        const ext = actualMime.includes('mp4') ? 'm4a' : actualMime.includes('ogg') ? 'ogg' : 'webm';
+                        pendingAudioDraft = {
+                            dataUrl,
+                            fileName: `rekaman-hafalan-${Date.now()}.${ext}`,
+                            mimeType: actualMime,
+                            sizeKb,
+                            sourceType: 'recorded',
+                            recordedAt: new Date().toISOString()
+                        };
+                        renderAudioDraftPreview();
+                        setAudioStatus(`Rekaman selesai (${sizeKb} KB) & siap disimpan bersama setoran.`, 'success');
+                        showToast('Rekaman suara hafalan siap disimpan!', 'success');
+                    } catch (err) {
+                        setAudioStatus('Gagal memproses hasil rekaman suara.', 'error');
+                    }
+                };
+
+                mediaRecorderInstance.start();
+                const startBtn = document.getElementById('btn-start-record');
+                const stopBtn = document.getElementById('btn-stop-record');
+                if (startBtn) startBtn.disabled = true;
+                if (stopBtn) stopBtn.disabled = false;
+                setAudioStatus('🔴 Sedang merekam suara hafalan... Klik Stop jika selesai.', 'recording');
+            } catch (err) {
+                showToast('Izin mikrofon ditolak atau tidak tersedia di perangkat ini.', 'error');
+                setAudioStatus('Akses mikrofon tidak aktif. Anda tetap bisa mengunggah file suara.', 'error');
+            }
+        }
+
+        function stopVoiceRecording() {
+            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+                mediaRecorderInstance.stop();
+            }
+        }
+
+        function setAudioStatus(text, tone = 'idle') {
+            const el = document.getElementById('audio-record-status');
+            if (!el) return;
+            el.textContent = text;
+            el.className = tone === 'recording'
+                ? 'text-[11px] font-extrabold text-rose-700 animate-pulse'
+                : tone === 'success'
+                    ? 'text-[11px] font-bold text-emerald-800'
+                    : tone === 'error'
+                        ? 'text-[11px] font-bold text-rose-700'
+                        : 'text-[11px] font-semibold text-amber-900';
+        }
+
+        function renderAudioDraftPreview() {
+            const box = document.getElementById('tahfidz-audio-preview-box');
+            const nameEl = document.getElementById('tahfidz-audio-name');
+            const player = document.getElementById('tahfidz-audio-preview');
+            if (!box || !nameEl || !player) return;
+
+            if (!pendingAudioDraft || !pendingAudioDraft.dataUrl) {
+                box.classList.add('hidden');
+                player.removeAttribute('src');
+                return;
+            }
+
+            const labelSource = pendingAudioDraft.sourceType === 'recorded' ? 'Rekaman Mic' : 'File Upload';
+            nameEl.textContent = `🎤 ${pendingAudioDraft.fileName} (${labelSource} • ${pendingAudioDraft.sizeKb} KB)`;
+            player.src = pendingAudioDraft.dataUrl;
+            box.classList.remove('hidden');
+        }
+
+        function clearAudioDraft() {
+            if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+                try { mediaRecorderInstance.stop(); } catch (e) {}
+            }
+            if (activeMicStream) {
+                activeMicStream.getTracks().forEach(t => t.stop());
+                activeMicStream = null;
+            }
+            pendingAudioDraft = null;
+            const startBtn = document.getElementById('btn-start-record');
+            const stopBtn = document.getElementById('btn-stop-record');
+            if (startBtn) startBtn.disabled = false;
+            if (stopBtn) stopBtn.disabled = true;
+            renderAudioDraftPreview();
+            setAudioStatus('Belum ada file atau rekaman suara dipilih.', 'idle');
+        }
+
+        function renderAudioProofPlayer(audioProof, logId = '', compact = false) {
+            if (!audioProof || !audioProof.dataUrl) return '';
+            const canDelete = !(currentRole === 'ortu' && ORTU_READ_ONLY) && Boolean(logId);
+            const delBtn = canDelete
+                ? `<button type="button" onclick="deleteTahfidzAudio('${logId}')" title="Hapus Bukti Suara Ini" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold transition shrink-0">Hapus Suara</button>`
+                : '';
+
+            return `
+                <div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2 text-[10px]">
+                        <span class="font-extrabold text-amber-950 truncate">🎤 ${escapeHtml(audioProof.fileName || 'Rekaman Hafalan')} ${audioProof.sizeKb ? `(${audioProof.sizeKb} KB)` : ''}</span>
+                        ${delBtn}
+                    </div>
+                    <audio controls preload="none" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio>
+                </div>
+            `;
+        }
+
+        function deleteTahfidzAudio(logId) {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) {
+                showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
+                return;
+            }
+            const idx = tahfidzLogs.findIndex(l => l.id === logId);
+            if (idx === -1) return;
+            delete tahfidzLogs[idx].audioProof;
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            renderTahfidzStudentView();
+            renderDashboard();
+            showToast('Bukti suara setoran dihapus & disinkronkan.', 'warning');
+        }
+
+        // =====================================================================
+        // 1B. KOMPRESI BUKTI FOTO & LIGHTBOX MODAL
         // =====================================================================
         function triggerPhotoProofPicker(scope) {
             const inputId = scope === 'kaih' ? 'kaihPhotoInput' : 'tahfidzPhotoInput';
@@ -1715,6 +1990,7 @@
                             sizeKb: 24
                         }
                     ],
+                    audioProof: null,
                     verifiedByGuru: true,
                     balasanGuru: 'MasyaAllah, terus pertahankan ya Aisyah!'
                 }
@@ -2116,10 +2392,34 @@
         function populateOrtuStudentSelect() {
             const sel = document.getElementById('ortu-student-select');
             if (!sel) return;
-            if (!students.some(s => s.id === selectedOrtuStudentId) && students.length > 0) {
-                selectedOrtuStudentId = students[0].id;
+
+            const sortedAll = getSortedStudentsByClass(students);
+            if (!sortedAll.some(s => s.id === selectedOrtuStudentId) && sortedAll.length > 0) {
+                selectedOrtuStudentId = sortedAll[0].id;
             }
-            sel.innerHTML = students.map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${s.kelas})</option>`).join('');
+
+            let html = '';
+            for (let k = 1; k <= 6; k++) {
+                const kelasList = sortedAll.filter(s => String(s.kelas || '').trim() === String(k));
+                if (kelasList.length > 0) {
+                    html += `<optgroup label="Kelas ${k}">`;
+                    html += kelasList
+                        .map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`)
+                        .join('');
+                    html += `</optgroup>`;
+                }
+            }
+
+            const lainnya = sortedAll.filter(s => !['1', '2', '3', '4', '5', '6'].includes(String(s.kelas || '').trim()));
+            if (lainnya.length > 0) {
+                html += `<optgroup label="Kelas Lainnya">`;
+                html += lainnya
+                    .map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`)
+                    .join('');
+                html += `</optgroup>`;
+            }
+
+            sel.innerHTML = html;
         }
 
         function handleOrtuStudentChange(studentId) {
@@ -2323,6 +2623,7 @@
                         <p class="text-slate-700 font-semibold">Q.S. ${escapeHtml(log.surahName)} • ${escapeHtml(log.ayat)} • <span class="text-emerald-700">${escapeHtml(log.statusSurat)}</span></p>
                         ${log.catatan ? `<p class="text-[11px] text-slate-500 italic">"${escapeHtml(log.catatan)}"</p>` : ''}
                         ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', nama, kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName}`, log.catatan, true)}
+                        ${renderAudioProofPlayer(log.audioProof, '', true)}
                     </div>
                 `;
             }).join('');
@@ -2426,6 +2727,7 @@
                         ${log.catatan ? `<p class="text-slate-700 italic">"${escapeHtml(log.catatan)}"</p>` : ''}
                         ${log.balasanGuru ? `<p class="text-[11px] text-emerald-800 font-semibold">🏫 Balasan Guru: ${escapeHtml(log.balasanGuru)}</p>` : ''}
                         ${renderPhotoProofThumbnails(log.photoProofs, 'tahfidz', student.nama, student.kelas, formatTanggalIndo(log.tanggal), `Q.S. ${log.surahName} (${log.penyimak})`, log.catatan, false, log.id)}
+                        ${renderAudioProofPlayer(log.audioProof, log.id, false)}
                     </div>
                 `;
                 }).join('');
@@ -2472,6 +2774,7 @@
             }
 
             const attachedPhotos = [...pendingPhotoDrafts.tahfidz];
+            const attachedAudio = pendingAudioDraft ? { ...pendingAudioDraft } : null;
             tahfidzLogs.push({
                 id: 'log_' + Date.now(),
                 studentId,
@@ -2484,11 +2787,13 @@
                 penyimak,
                 catatan,
                 photoProofs: attachedPhotos,
+                audioProof: attachedAudio,
                 verifiedByGuru: currentRole === 'guru',
                 balasanGuru: ''
             });
 
             clearPhotoDrafts('tahfidz');
+            clearAudioDraft();
             document.getElementById('setoran-catatan').value = '';
             saveAllToStorage();
             renderTahfidzStudentView();
@@ -3211,7 +3516,9 @@
             const countLabel = document.getElementById('student-count-label');
             if (!tbody) return;
 
-            const filtered = filterKelas === 'ALL' ? students : students.filter(s => s.kelas === filterKelas);
+            const filtered = getSortedStudentsByClass(
+                filterKelas === 'ALL' ? students : students.filter(s => s.kelas === filterKelas)
+            );
             if (countLabel) countLabel.textContent = `${filtered.length} siswa terdaftar`;
 
             tbody.innerHTML = filtered.map(s => {
@@ -3331,7 +3638,9 @@
             const tbody = document.getElementById('rekap-table-body');
             if (!tbody) return;
             const kelasFilter = document.getElementById('rekap-kelas')?.value || 'ALL';
-            const filtered = kelasFilter === 'ALL' ? students : students.filter(s => s.kelas === kelasFilter);
+            const filtered = getSortedStudentsByClass(
+                kelasFilter === 'ALL' ? students : students.filter(s => s.kelas === kelasFilter)
+            );
 
             tbody.innerHTML = filtered.map(s => {
                 const stats = getStudentJuzStats(s.id);
@@ -3534,3 +3843,4 @@
     </script>
 </body>
 </html>
+```[cite: 2, 3]
