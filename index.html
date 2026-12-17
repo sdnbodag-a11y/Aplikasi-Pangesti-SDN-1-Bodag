@@ -1476,7 +1476,7 @@
             { key: 'tidur_cepat', title: '7. Tidur Cepat', desc: 'Istirahat malam cukup & tidak begadang' }
         ];
 
-        let currentRole = 'guru';
+        let currentRole = 'ortu';
         let selectedOrtuStudentId = 's101';
         let students = [];
         let tahfidzProgress = {};
@@ -2673,6 +2673,11 @@
             if (punishmentDropdown) {
                 punishmentDropdown.classList.toggle('hidden', isOrtu);
             }
+
+            // Sembunyikan tombol Kirim WA hanya di menu kontrol / Portal Orang Tua
+            document.querySelectorAll('button[onclick="sendTahfidzWhatsApp()"], button[onclick="sendKaihWhatsApp()"]').forEach(btn => {
+                btn.classList.toggle('hidden', isOrtu);
+            });
 
             const activePanel = Array.from(document.querySelectorAll('.tab-panel'))
                 .find(panel => !panel.classList.contains('hidden'));
@@ -4266,8 +4271,8 @@
             populateRewardStudents();
             syncRewardPreset();
 
-            switchRole('guru', true);
-            switchTab('dashboard');
+            switchRole('ortu', true);
+            switchTab('tahfidz');
             renderStudentsTable();
             renderKarakterTable();
             renderRekapTable();
