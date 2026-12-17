@@ -630,6 +630,15 @@
                     <span>Riwayat Punishment</span>
                     <span id="nav-badge-punishment" class="tab-badge">Rp 0</span>
                 </button>
+
+                <!-- TAB REWARDS & APRESIASI SISWA -->
+                <button type="button" data-tab="rewards" onclick="switchTab('rewards')" class="tab-btn tab-btn-inactive px-3.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap flex items-center gap-2 transition">
+                    <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    </span>
+                    <span>Rewards</span>
+                    <span id="nav-badge-rewards" class="tab-badge">0 Reward</span>
+                </button>
             </nav>
         </div>
     </header>
@@ -1237,6 +1246,135 @@
             </div>
         </section>
 
+
+        <!-- TAB 8: REWARDS & APRESIASI SISWA -->
+        <section id="tab-rewards" class="tab-panel hidden space-y-6 fade-in">
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">APRESIASI &amp; MOTIVASI SISWA PANGESTI</span>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">Menu Rewards &amp; Penukaran Bintang</h2>
+                    <p class="text-xs text-slate-500">1 kebaikan = 1 bintang (Rp 1.000/bintang, tukar tiap 5 bintang) • Juara Kecamatan = <span class="badge-medali" title="Juara Kecamatan">🏅</span> (Rp 50.000 + Sertifikat)</p>
+                </div>
+                <span id="reward-tab-count-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold self-start sm:self-auto">0 Riwayat</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Form Input Rewards -->
+                <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-amber-200/80 space-y-4">
+                    <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-2">Input Rewards Baru</h3>
+
+                    <form id="reward-form" onsubmit="handleRewardSubmit(event)" class="space-y-3 text-xs sm:text-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="reward-kelas" class="block text-[11px] font-bold text-slate-600 mb-1">Kelas</label>
+                                <select id="reward-kelas" onchange="populateRewardStudents()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="1">Kelas 1</option>
+                                    <option value="2">Kelas 2</option>
+                                    <option value="3">Kelas 3</option>
+                                    <option value="4">Kelas 4</option>
+                                    <option value="5">Kelas 5</option>
+                                    <option value="6">Kelas 6</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="reward-tanggal" class="block text-[11px] font-bold text-slate-600 mb-1">Tanggal</label>
+                                <input type="date" id="reward-tanggal" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="reward-siswa" class="block text-[11px] font-bold text-slate-600 mb-1">Nama Siswa</label>
+                            <select id="reward-siswa" onchange="renderRewardSummaryForStudent()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold outline-none focus:ring-2 focus:ring-amber-500"></select>
+                            <p id="reward-wa-preview" class="text-[11px] text-slate-500 mt-1">WA Orang Tua: -</p>
+                        </div>
+
+                        <div>
+                            <label for="reward-kategori" class="block text-[11px] font-bold text-slate-600 mb-1">Kategori Reward</label>
+                            <select id="reward-kategori" onchange="syncRewardPreset()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-semibold outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="kebaikan_1">1 Kebaikan (+1 Bintang • Rp 1.000/bintang)</option>
+                                <option value="tukar_5_bintang">Penukaran 5 Bintang Kebaikan (5 Bintang • Rp 5.000)</option>
+ <option value="juara_kecamatan">Juara Tingkat Kecamatan (1 medali • Rp 50.000 + Sertifikat)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="reward-bintang" class="block text-[11px] font-bold text-slate-600 mb-1">Jumlah Bintang</label>
+                                <input type="number" id="reward-bintang" min="1" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label for="reward-nominal" class="block text-[11px] font-bold text-slate-600 mb-1">Nominal (Rp)</label>
+                                <input type="number" id="reward-nominal" min="0" step="500" value="1000" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+
+                        <div id="reward-bonus-box" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+                            🏅 Termasuk Sertifikat Penghargaan Resmi
+                        </div>
+
+                        <div>
+                            <label for="reward-catatan" class="block text-[11px] font-bold text-slate-600 mb-1">Catatan Kebaikan / Prestasi</label>
+                            <input type="text" id="reward-catatan" placeholder="Contoh: Membantu teman piket, Juara 1 Kelas..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button type="submit" name="rewardMode" value="save_only" class="flex-1 py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="save" class="w-4 h-4 text-amber-300"></i>
+                                <span>Simpan Reward</span>
+                            </button>
+                            <button type="submit" name="rewardMode" value="save_and_wa" class="flex-1 py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Simpan &amp; Kirim WA Ortu</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Rekap Saldo Bintang & Riwayat Reward -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <p class="text-[11px] font-bold text-amber-800 uppercase">Akumulasi Bintang Kebaikan</p>
+                            <p id="reward-saldo-bintang" class="text-2xl font-extrabold text-amber-950">0 Bintang</p>
+                            <p id="reward-tukar-info" class="text-[11px] text-amber-800">Butuh 5 bintang untuk penukaran kebaikan (Rp 1.000/bintang)</p>
+                        </div>
+                        <button type="button" id="btn-tukar-5-bintang" onclick="redeemFiveStars()" disabled class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-40 text-white text-xs font-extrabold transition">
+                            Tukarkan 5 Bintang
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
+                        <h3 class="text-sm font-extrabold text-slate-900">Riwayat Reward &amp; Penukaran</h3>
+                        <button
+                            type="button"
+                            id="btn-hapus-semua-reward"
+                            onclick="clearAllRewardHistory()"
+                            class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white text-xs font-extrabold transition"
+                        >
+                            Hapus Semua Riwayat
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                    <th class="py-2 px-3 font-extrabold">Tanggal</th>
+                                    <th class="py-2 px-3 font-extrabold">Siswa</th>
+                                    <th class="py-2 px-3 font-extrabold">Kategori</th>
+                                    <th class="py-2 px-2 font-extrabold text-center">Bintang</th>
+                                    <th class="py-2 px-3 font-extrabold text-right">Nominal</th>
+                                    <th class="py-2 px-2 font-extrabold text-center">WA</th>
+                                    <th class="py-2 px-2 font-extrabold text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reward-history-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <script>
@@ -1266,6 +1404,7 @@
             KAIH_LOGS: 'pangesti_bodag_kaih_logs_v1',
             KARAKTER_LOGS: 'pangesti_bodag_karakter_logs_v1',
             PUNISHMENT_LOGS: 'pangesti_bodag_punishment_logs_v1',
+            REWARD_LOGS: 'pangesti_bodag_reward_logs_v1',
             CLOUD_URL: 'pangesti_bodag_cloud_url_v1'
         };
 
@@ -1415,6 +1554,15 @@
             if (punBadge) {
                 const totalDenda = punishmentLogs.reduce((sum, l) => sum + Number(l.nominal || 0), 0);
                 punBadge.textContent = `Rp ${totalDenda.toLocaleString('id-ID')}`;
+            }
+
+            const rewBadge = document.getElementById('nav-badge-rewards');
+            if (rewBadge) {
+                rewBadge.textContent = `${rewardLogs.length} Reward`;
+            }
+            const rewTabBadge = document.getElementById('reward-tab-count-badge');
+            if (rewTabBadge) {
+                rewTabBadge.textContent = `${rewardLogs.length} Riwayat`;
             }
         }
 
@@ -1938,6 +2086,250 @@
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
+        let rewardLogs = [];
+
+        function populateRewardStudents(preferredId = null) {
+            const kelasSel = document.getElementById('reward-kelas');
+            const siswaSel = document.getElementById('reward-siswa');
+            if (!kelasSel || !siswaSel) return;
+
+            const list = students.filter(s => s.kelas === kelasSel.value);
+            if (list.length === 0) {
+                siswaSel.innerHTML = `<option value="">Tidak ada siswa di kelas ini</option>`;
+            } else {
+                const targetId = preferredId && list.some(s => s.id === preferredId) ? preferredId : list[0].id;
+                siswaSel.innerHTML = list
+                    .map(s => `<option value="${s.id}" ${s.id === targetId ? 'selected' : ''}>${escapeHtml(s.nama)} (Absen ${escapeHtml(s.nisn)})</option>`)
+                    .join('');
+            }
+            renderRewardSummaryForStudent();
+        }
+
+        function syncRewardPreset() {
+            const kat = document.getElementById('reward-kategori')?.value;
+            const starInput = document.getElementById('reward-bintang');
+            const nomInput = document.getElementById('reward-nominal');
+            const bonusBox = document.getElementById('reward-bonus-box');
+            if (!starInput || !nomInput || !bonusBox) return;
+
+            bonusBox.classList.add('hidden');
+            if (kat === 'kebaikan_1') {
+                starInput.value = 1;
+                nomInput.value = 1000;
+            } else if (kat === 'tukar_5_bintang') {
+                starInput.value = 5;
+                nomInput.value = 5000;
+            } else if (kat === 'juara_kelas') {
+                starInput.value = 3;
+                nomInput.value = 25000;
+            } else if (kat === 'juara_kecamatan') {
+                starInput.value = 5;
+                nomInput.value = 50000;
+                bonusBox.classList.remove('hidden');
+            }
+        }
+
+        function getStudentAvailableStars(studentId) {
+            return rewardLogs
+                .filter(r => r.studentId === studentId && (r.kategori === 'kebaikan_1' || r.kategori === 'tukar_5_bintang'))
+                .reduce((sum, r) => {
+                    if (r.kategori === 'kebaikan_1') return sum + Number(r.bintang || 0);
+                    if (r.kategori === 'tukar_5_bintang') return sum - Number(r.bintang || 0);
+                    return sum;
+                }, 0);
+        }
+
+        function renderRewardSummaryForStudent() {
+            const studentId = document.getElementById('reward-siswa')?.value;
+            const saldoEl = document.getElementById('reward-saldo-bintang');
+            const infoEl = document.getElementById('reward-tukar-info');
+            const btnTukar = document.getElementById('btn-tukar-5-bintang');
+            const waPreview = document.getElementById('reward-wa-preview');
+            if (!studentId || !saldoEl || !infoEl || !btnTukar) return;
+
+            const st = students.find(s => s.id === studentId);
+            if (waPreview) {
+                const waNorm = normalizeWaNumber(st && st.wa);
+                waPreview.textContent = st
+                    ? (waNorm ? `Orang Tua: ${st.ortu || '-'} • WA: +${waNorm}` : `Orang Tua: ${st.ortu || '-'} • Nomor WA belum diisi`)
+                    : 'WA Orang Tua: -';
+            }
+
+            const saldo = Math.max(0, getStudentAvailableStars(studentId));
+            saldoEl.textContent = `${saldo} Bintang`;
+            btnTukar.disabled = saldo < 5;
+            infoEl.textContent = saldo >= 5
+                ? 'Sudah mencapai 5 bintang! Bisa ditukarkan (1 bintang = Rp 1.000).'
+                : `Kurang ${5 - saldo} bintang lagi untuk mencapai batas penukaran 5 bintang.`;
+        }
+
+        function sendRewardWhatsApp(student, item) {
+            const waNorm = normalizeWaNumber(student && student.wa);
+            const certText = item.sertifikat ? ' + Sertifikat' : '';
+            const pesan = [
+                `Assalamu’alaikum Wr. Wb. Yth. Bapak/Ibu Orang Tua/Wali dari *${student.nama}* (Kelas ${student.kelas}).`,
+                '',
+                'Kabar gembira *REWARDS* SD Negeri 1 Bodag:',
+                `• Tanggal: ${formatTanggalIndo(item.tanggal)}`,
+                `• Kategori: ${item.labelKategori}`,
+                `• Bintang: ${item.bintang} Bintang`,
+                `• Nominal Reward: Rp ${Number(item.nominal).toLocaleString('id-ID')}${certText}`,
+                item.catatan ? `• Catatan: ${item.catatan}` : ''
+            ].filter(Boolean).join('\n');
+
+            const url = waNorm
+                ? `https://wa.me/${waNorm}?text=${encodeURIComponent(pesan)}`
+                : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            return Boolean(waNorm);
+        }
+
+        function handleRewardSubmit(event) {
+            event.preventDefault();
+            if (currentRole === 'ortu') {
+                showToast('Menu Rewards khusus Mode Guru.', 'warning');
+                return;
+            }
+            const studentId = document.getElementById('reward-siswa')?.value;
+            const student = students.find(s => s.id === studentId);
+            if (!student) {
+                showToast('Pilih siswa terlebih dahulu.', 'error');
+                return;
+            }
+
+            const katSelect = document.getElementById('reward-kategori');
+            const kategori = katSelect.value;
+            const labelKategori = katSelect.options[katSelect.selectedIndex].text.split(' (')[0];
+            const bintang = Math.max(1, parseInt(document.getElementById('reward-bintang').value, 10) || 1);
+            const nominal = Math.max(0, parseInt(document.getElementById('reward-nominal').value, 10) || 0);
+            const tanggal = document.getElementById('reward-tanggal').value || getTodayISO();
+            const catatan = document.getElementById('reward-catatan').value.trim();
+            const sertifikat = kategori === 'juara_kecamatan';
+            const submitMode = event.submitter ? event.submitter.value : 'save_only';
+
+            const entry = {
+                id: 'rew_' + Date.now(),
+                studentId: student.id,
+                studentName: student.nama,
+                kelas: student.kelas,
+                tanggal,
+                kategori,
+                labelKategori,
+                bintang,
+                nominal,
+                sertifikat,
+                catatan,
+                waSent: false
+            };
+
+            if (submitMode === 'save_and_wa') {
+                entry.waSent = sendRewardWhatsApp(student, entry);
+            }
+
+            rewardLogs.push(entry);
+            saveAllToStorage();
+            document.getElementById('reward-catatan').value = '';
+            renderRewardSummaryForStudent();
+            renderRewardHistory();
+            updateMenuBadges();
+            showToast(`Reward ${labelKategori} untuk ${student.nama} tersimpan.`, 'success');
+        }
+
+        function redeemFiveStars() {
+            if (currentRole === 'ortu') return;
+            const studentId = document.getElementById('reward-siswa')?.value;
+            const student = students.find(s => s.id === studentId);
+            if (!student || getStudentAvailableStars(studentId) < 5) return;
+
+            const tanggal = document.getElementById('reward-tanggal')?.value || getTodayISO();
+            const entry = {
+                id: 'rew_' + Date.now(),
+                studentId: student.id,
+                studentName: student.nama,
+                kelas: student.kelas,
+                tanggal,
+                kategori: 'tukar_5_bintang',
+                labelKategori: 'Penukaran 5 Bintang Kebaikan',
+                bintang: 5,
+                nominal: 5000,
+                sertifikat: false,
+                catatan: 'Penukaran akumulasi 5 bintang kebaikan (Rp 1.000/bintang)',
+                waSent: false
+            };
+            entry.waSent = sendRewardWhatsApp(student, entry);
+            rewardLogs.push(entry);
+            saveAllToStorage();
+            renderRewardSummaryForStudent();
+            renderRewardHistory();
+            updateMenuBadges();
+            showToast(`5 bintang kebaikan milik ${student.nama} berhasil ditukarkan.`, 'success');
+        }
+
+        function deleteRewardEntry(entryId) {
+            const target = rewardLogs.find(r => r.id === entryId);
+            if (!target) return;
+
+            const yakin = confirm(
+                `Hapus riwayat "${target.labelKategori}" milik ${target.studentName} (${formatTanggalIndo(target.tanggal)})?\nSaldo bintang siswa akan dihitung ulang otomatis.`
+            );
+            if (!yakin) return;
+
+            rewardLogs = rewardLogs.filter(r => r.id !== entryId);
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            renderRewardSummaryForStudent();
+            renderRewardHistory();
+            updateMenuBadges();
+            showToast('Riwayat reward dihapus & saldo bintang diperbarui.', 'warning');
+        }
+
+        function clearAllRewardHistory() {
+            if (rewardLogs.length === 0) return;
+
+            const yakin = confirm(
+                `Yakin ingin menghapus SEMUA (${rewardLogs.length}) riwayat reward?\nSeluruh saldo bintang kebaikan siswa akan kembali menjadi 0.`
+            );
+            if (!yakin) return;
+
+            rewardLogs = [];
+            saveAllToStorage();
+            triggerAutoCloudBackup(true);
+            renderRewardSummaryForStudent();
+            renderRewardHistory();
+            updateMenuBadges();
+            showToast('Seluruh riwayat reward telah dihapus.', 'warning');
+        }
+
+        function renderRewardHistory() {
+            const tbody = document.getElementById('reward-history-tbody');
+            const btnClearAll = document.getElementById('btn-hapus-semua-reward');
+            updateMenuBadges();
+            if (btnClearAll) btnClearAll.disabled = rewardLogs.length === 0;
+            if (!tbody) return;
+
+            const rows = rewardLogs.slice().reverse();
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400 italic">Belum ada data reward tercatat.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-3 whitespace-nowrap">${formatTanggalIndo(r.tanggal)}</td>
+                    <td class="py-2 px-3 font-bold">${escapeHtml(r.studentName)} <span class="text-slate-400">(Kls ${escapeHtml(String(r.kelas))})</span></td>
+                    <td class="py-2 px-3 font-semibold">${escapeHtml(r.labelKategori)}${r.sertifikat ? ' <span class="text-emerald-700 font-extrabold">+ Sertifikat</span>' : ''}</td>
+                    <td class="py-2 px-2 text-center font-extrabold text-amber-700">${Number(r.bintang || 0)} ⭐</td>
+                    <td class="py-2 px-3 text-right font-extrabold text-emerald-800">Rp ${Number(r.nominal || 0).toLocaleString('id-ID')}</td>
+                    <td class="py-2 px-2 text-center text-[11px] font-bold">${r.waSent ? 'Terkirim' : 'Siap WA'}</td>
+                    <td class="py-2 px-2 text-center">
+                        <button type="button" onclick="deleteRewardEntry('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] border border-rose-200 transition">
+                            Hapus
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
         function initSampleData() {
             const today = getTodayISO();
             students = [
@@ -2017,6 +2409,7 @@
             });
 
             punishmentLogs = [];
+            rewardLogs = [];
         }
 
         let autoBackupTimer = null;
@@ -2035,7 +2428,8 @@
                     tahfidzLogs,
                     kaihLogs,
                     karakterLogs,
-                    punishmentLogs
+                    punishmentLogs,
+                    rewardLogs
                 };
 
                 try {
@@ -2066,6 +2460,7 @@
                 localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(kaihLogs));
                 localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
                 localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
+                localStorage.setItem(STORAGE_KEYS.REWARD_LOGS, JSON.stringify(rewardLogs));
             } catch (e) {
                 showToast('Penyimpanan browser penuh. Data tetap dikirim ke Google Drive jika URL aktif.', 'warning');
             }
@@ -2099,6 +2494,10 @@
                 punishmentLogs = data.punishmentLogs;
                 hasAny = true;
             }
+            if (Array.isArray(data.rewardLogs)) {
+                rewardLogs = data.rewardLogs;
+                hasAny = true;
+            }
             if (!hasAny) return false;
 
             if (persistLocal) {
@@ -2109,6 +2508,7 @@
                     localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(kaihLogs));
                     localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
                     localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
+                localStorage.setItem(STORAGE_KEYS.REWARD_LOGS, JSON.stringify(rewardLogs));
                 } catch (e) {
                     showToast('Penyimpanan browser penuh saat menyimpan data terbaru.', 'warning');
                 }
@@ -2133,6 +2533,9 @@
             renderStudentsTable();
             renderRekapTable();
             renderPunishmentHistoryPanel();
+            populateRewardStudents();
+            renderRewardHistory();
+            renderRewardHistory();
             updateMenuBadges();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -2191,7 +2594,8 @@
                 tahfidzLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.TAHFIDZ_LOGS) || '[]') || {};
                 kaihLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KAIH_LOGS) || '{}') || {};
                 karakterLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KARAKTER_LOGS) || '{}') || {};
-                punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || {};
+                punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || [];
+                rewardLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.REWARD_LOGS) || '[]') || [];
             } catch (e) {
                 initSampleData();
                 saveAllToStorage();
@@ -2279,6 +2683,10 @@
             if (tabName === 'siswa') renderStudentsTable();
             if (tabName === 'laporan') renderRekapTable();
             if (tabName === 'punishment') renderPunishmentHistoryPanel();
+            if (tabName === 'rewards') {
+                populateRewardStudents();
+                renderRewardHistory();
+            }
             applyOrtuReadOnlyState();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -3587,6 +3995,7 @@
                 }
             });
             punishmentLogs = punishmentLogs.filter(p => p.studentId !== id);
+            rewardLogs = rewardLogs.filter(r => r.studentId !== id);
             saveAllToStorage();
             triggerAutoCloudBackup(true);
             refreshAllViews();
@@ -3667,7 +4076,8 @@
                 tahfidzLogs,
                 kaihLogs,
                 karakterLogs,
-                punishmentLogs
+                punishmentLogs,
+                rewardLogs
             };
             const encoded = 'PANGESTI_SYNC_' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
             document.getElementById('sync-code-output').value = encoded;
@@ -3707,6 +4117,7 @@
                 if (data.kaihLogs) kaihLogs = data.kaihLogs;
                 if (data.karakterLogs) karakterLogs = data.karakterLogs;
                 if (Array.isArray(data.punishmentLogs)) punishmentLogs = data.punishmentLogs;
+                if (Array.isArray(data.rewardLogs)) rewardLogs = data.rewardLogs;
                 saveAllToStorage();
                 closeSyncModal();
                 renderDashboard();
@@ -3743,7 +4154,8 @@
                 tahfidzLogs,
                 kaihLogs,
                 karakterLogs,
-                punishmentLogs
+                punishmentLogs,
+                rewardLogs
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -3767,6 +4179,7 @@
                     if (data.kaihLogs) kaihLogs = data.kaihLogs;
                     if (data.karakterLogs) karakterLogs = data.karakterLogs;
                     if (Array.isArray(data.punishmentLogs)) punishmentLogs = data.punishmentLogs;
+                if (Array.isArray(data.rewardLogs)) rewardLogs = data.rewardLogs;
                     saveAllToStorage();
                     renderDashboard();
                     renderStudentsTable();
@@ -3801,7 +4214,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             const today = getTodayISO();
-            ['dash-tanggal-filter', 'setoran-tanggal', 'kaih-tanggal', 'karakter-tanggal'].forEach(id => {
+            ['dash-tanggal-filter', 'setoran-tanggal', 'kaih-tanggal', 'karakter-tanggal', 'reward-tanggal'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = today;
             });
