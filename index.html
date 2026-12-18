@@ -2676,7 +2676,7 @@
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
-        async function loadLatestFromCloudDrive(silent = true) {
+        async function loadLatestFromCloudDrive(silent = true, onlyIfNewer = false) {
             const webhookUrl = getActiveCloudWebhookUrl();
             if (!webhookUrl) return false;
 
@@ -2699,6 +2699,11 @@
                 }
                 if (!data || data.status === 'empty' || data.status === 'error') {
                     isCloudHydrated = true;
+                    return false;
+                }
+
+                const lastSyncAt = localStorage.getItem('pangesti_last_sync_at') || '';
+                if (onlyIfNewer && data.updatedAt && data.updatedAt === lastSyncAt) {
                     return false;
                 }
 
@@ -3373,7 +3378,13 @@
 
         function buildTahfidzWaliKelasWaUrl(student) {
             if (!student) return '#';
+            const isGuru = currentRole === 'guru';
             const wali = getWaliKelasInfo(student.kelas);
+            const targetWa = isGuru ? normalizeWaNumber(student.wa) : wali.wa;
+            const sapaan = isGuru
+                ? `Yth. Bapak/Ibu Orang Tua/Wali dari *${student.nama}* (Kelas ${student.kelas}).`
+                : `Yth. ${wali.nama} SD Negeri 1 Bodag.`;
+
             const stats = getStudentJuzStats(student.id);
             const surahNo = parseInt(document.getElementById('setoran-surah')?.value || '114', 10);
             const surahObj = JUZ_30_SURAHS.find(s => s.no === surahNo);
@@ -3383,7 +3394,7 @@
             const catatan = (document.getElementById('setoran-catatan')?.value || '').trim();
 
             const pesan = [
-                `Assalamu’alaikum Wr. Wb. Yth. ${wali.nama} SD Negeri 1 Bodag.`,
+                `Assalamu’alaikum Wr. Wb. ${sapaan}`,
                 '',
                 `Laporan Hafalan Juz 30 ananda *${student.nama}* (Kelas ${student.kelas}):`,
                 `• Capaian Keseluruhan: *${stats.lancarCount}/37 Surat (${stats.pct}%)*`,
@@ -3392,8 +3403,8 @@
                 catatan ? `• Catatan: ${catatan}` : ''
             ].filter(Boolean).join('\n');
 
-            return wali.wa
-                ? `https://wa.me/${wali.wa}?text=${encodeURIComponent(pesan)}`
+            return targetWa
+                ? `https://wa.me/${targetWa}?text=${encodeURIComponent(pesan)}`
                 : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
         }
 
@@ -3406,6 +3417,39 @@
 
         function formatKaihHabitDisplay(item, timeStr) {
             return timeStr ? `${item.title} (jam ${timeStr})` : item.title;
+        }
+
+        function saveKaihSilent() {
+            if (currentRole === 'ortu' && ORTU_READ_ONLY) return;
+            const studentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa')?.value;
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+
+            const dateStr = document.getElementById('kaih-tanggal')?.value || getTodayISO();
+            const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
+            const habits = KAIH_ITEMS.map((_, idx) => Boolean(boxes[idx] && boxes[idx].checked));
+            const habitTimes = KAIH_ITEMS.map((_, idx) => {
+                if (!habits[idx]) return '';
+                const tVal = (document.getElementById(`kaih-time-${idx}`)?.value || '').trim();
+                return tVal || getCurrentTimeHHMM();
+            });
+
+            const existing = (kaihLogs[dateStr] && kaihLogs[dateStr][studentId]) || {};
+            const catatanOrtu = (document.getElementById('kaih-catatan-ortu')?.value ?? existing.catatanOrtu ?? '').trim();
+            const catatanGuru = (document.getElementById('kaih-catatan-guru')?.value ?? existing.catatanGuru ?? '').trim();
+            const verifiedGuru = currentRole === 'guru'
+                ? Boolean(document.getElementById('kaih-verified-guru')?.checked)
+                : Boolean(existing.verifiedGuru);
+            const photoProofs = Array.isArray(pendingPhotoDrafts.kaih) && pendingPhotoDrafts.kaih.length > 0
+                ? [...pendingPhotoDrafts.kaih]
+                : (Array.isArray(existing.photoProofs) ? existing.photoProofs : []);
+
+            if (!kaihLogs[dateStr]) kaihLogs[dateStr] = {};
+            kaihLogs[dateStr][studentId] = { habits, habitTimes, catatanOrtu, catatanGuru, verifiedGuru, photoProofs };
+
+            saveAllToStorage();
+            renderKaihClassMonitorTable();
+            renderDashboard();
         }
 
         function onKaihHabitToggle(idx, isChecked) {
@@ -3422,17 +3466,25 @@
                 }
             }
             updateKaihScoreBadge();
+            saveKaihSilent();
             updateWaliKelasActionLinks();
         }
 
         function onKaihHabitTimeChange() {
             updateKaihScoreBadge();
+            saveKaihSilent();
             updateWaliKelasActionLinks();
         }
 
         function buildKaihWaliKelasWaUrl(student) {
             if (!student) return '#';
+            const isGuru = currentRole === 'guru';
             const wali = getWaliKelasInfo(student.kelas);
+            const targetWa = isGuru ? normalizeWaNumber(student.wa) : wali.wa;
+            const sapaan = isGuru
+                ? `Yth. Bapak/Ibu Orang Tua/Wali dari *${student.nama}* (Kelas ${student.kelas}).`
+                : `Yth. ${wali.nama} SD Negeri 1 Bodag.`;
+
             const dateStr = document.getElementById('kaih-tanggal')?.value || getTodayISO();
             const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
             const doneList = KAIH_ITEMS
@@ -3446,37 +3498,47 @@
             const note = (document.getElementById('kaih-catatan-ortu')?.value || '').trim();
 
             const pesan = [
-                `Assalamu’alaikum Wr. Wb. Yth. ${wali.nama} SD Negeri 1 Bodag.`,
+                `Assalamu’alaikum Wr. Wb. ${sapaan}`,
                 '',
                 `Laporan Pembiasaan *7 KAIH* di rumah ananda *${student.nama}* (Kelas ${student.kelas}) — ${formatTanggalIndo(dateStr)}:`,
                 `• Tercapai: *${doneCount}/7 Kebiasaan*${doneList.length ? ' (' + doneList.join(', ') + ')' : ''}`,
                 note ? `• Catatan Orang Tua: ${note}` : ''
             ].filter(Boolean).join('\n');
 
-            return wali.wa
-                ? `https://wa.me/${wali.wa}?text=${encodeURIComponent(pesan)}`
+            return targetWa
+                ? `https://wa.me/${targetWa}?text=${encodeURIComponent(pesan)}`
                 : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
         }
 
         function updateWaliKelasActionLinks() {
+            const isGuru = currentRole === 'guru';
+            const labelText = isGuru ? 'WA Wali Murid' : 'WA Wali Kelas';
             const tahfidzStudent = getActiveStudentForScope('tahfidz');
             const kaihStudent = getActiveStudentForScope('kaih');
 
             const tahfidzLink = document.getElementById('btn-wa-wali-kelas-tahfidz');
             if (tahfidzLink) {
                 tahfidzLink.href = buildTahfidzWaliKelasWaUrl(tahfidzStudent);
+                const span = tahfidzLink.querySelector('span');
+                if (span) span.textContent = labelText;
                 if (tahfidzStudent) {
-                    const wali = getWaliKelasInfo(tahfidzStudent.kelas);
-                    tahfidzLink.title = `Chat WA ${wali.nama} — Laporan Hafalan Juz 30 (${tahfidzStudent.nama})`;
+                    const targetName = isGuru
+                        ? (tahfidzStudent.ortu || `Wali Murid ${tahfidzStudent.nama}`)
+                        : getWaliKelasInfo(tahfidzStudent.kelas).nama;
+                    tahfidzLink.title = `Chat WA ${targetName} — Laporan Hafalan Juz 30 (${tahfidzStudent.nama})`;
                 }
             }
 
             const kaihLink = document.getElementById('btn-wa-wali-kelas-kaih');
             if (kaihLink) {
                 kaihLink.href = buildKaihWaliKelasWaUrl(kaihStudent);
+                const span = kaihLink.querySelector('span');
+                if (span) span.textContent = labelText;
                 if (kaihStudent) {
-                    const wali = getWaliKelasInfo(kaihStudent.kelas);
-                    kaihLink.title = `Chat WA ${wali.nama} — Pembiasaan 7 KAIH (${kaihStudent.nama})`;
+                    const targetName = isGuru
+                        ? (kaihStudent.ortu || `Wali Murid ${kaihStudent.nama}`)
+                        : getWaliKelasInfo(kaihStudent.kelas).nama;
+                    kaihLink.title = `Chat WA ${targetName} — Pembiasaan 7 KAIH (${kaihStudent.nama})`;
                 }
             }
         }
@@ -3488,9 +3550,16 @@
                 showToast('Pilih siswa terlebih dahulu.', 'error');
                 return;
             }
-            const wali = getWaliKelasInfo(student.kelas);
-            if (!wali.wa) {
-                showToast(`Nomor WA ${wali.nama} belum tersedia. Membuka jendela pilih kontak WhatsApp.`, 'warning');
+            const isGuru = currentRole === 'guru';
+            if (isGuru) {
+                if (!normalizeWaNumber(student.wa)) {
+                    showToast(`Nomor WA wali murid ${student.nama} belum diisi di Data Siswa. Membuka jendela pilih kontak WhatsApp.`, 'warning');
+                }
+            } else {
+                const wali = getWaliKelasInfo(student.kelas);
+                if (!wali.wa) {
+                    showToast(`Nomor WA ${wali.nama} belum tersedia. Membuka jendela pilih kontak WhatsApp.`, 'warning');
+                }
             }
             const url = scope === 'kaih' ? buildKaihWaliKelasWaUrl(student) : buildTahfidzWaliKelasWaUrl(student);
             if (event && event.currentTarget) {
@@ -4527,15 +4596,21 @@
             }
         });
 
+        setInterval(() => {
+            if (document.visibilityState === 'visible' && getActiveCloudWebhookUrl() && !autoBackupTimer) {
+                loadLatestFromCloudDrive(true, true);
+            }
+        }, 15000);
+
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible' && getActiveCloudWebhookUrl()) {
-                loadLatestFromCloudDrive(true);
+            if (document.visibilityState === 'visible' && getActiveCloudWebhookUrl() && !autoBackupTimer) {
+                loadLatestFromCloudDrive(true, true);
             }
         });
 
         window.addEventListener('pageshow', (event) => {
-            if (event.persisted && getActiveCloudWebhookUrl()) {
-                loadLatestFromCloudDrive(true);
+            if (event.persisted && getActiveCloudWebhookUrl() && !autoBackupTimer) {
+                loadLatestFromCloudDrive(true, true);
             }
         });
     </script>
