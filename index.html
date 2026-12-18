@@ -2547,12 +2547,15 @@
         function triggerAutoCloudBackup(immediate = false) {
             const webhookUrl = getActiveCloudWebhookUrl();
             if (!webhookUrl) return;
+            // Cegah data awal menimpa file JSON di Google Drive sebelum sinkronisasi awal selesai
+            if (!isCloudHydrated && isUsingSampleData) return;
 
             const sendPayload = async () => {
+                const nowIso = new Date().toISOString();
                 const payload = {
                     action: 'backup_json',
                     source: 'Aplikasi PANGESTI & 7 KAIH - SD Negeri 1 Bodag',
-                    updatedAt: new Date().toISOString(),
+                    updatedAt: nowIso,
                     students,
                     tahfidzProgress,
                     tahfidzLogs,
@@ -2569,6 +2572,7 @@
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
                     });
+                    localStorage.setItem('pangesti_last_sync_at', nowIso);
                 } catch (err) {
                     console.error('Gagal mengirim backup otomatis ke Google Drive:', err);
                 }
@@ -2578,7 +2582,7 @@
             if (immediate) {
                 sendPayload();
             } else {
-                autoBackupTimer = setTimeout(sendPayload, 1500);
+                autoBackupTimer = setTimeout(sendPayload, 1200);
             }
         }
 
@@ -2594,6 +2598,8 @@
             } catch (e) {
                 showToast('Penyimpanan browser penuh. Data tetap dikirim ke Google Drive jika URL aktif.', 'warning');
             }
+            isUsingSampleData = false;
+            isCloudHydrated = true;
             triggerAutoCloudBackup();
         }
 
@@ -2676,7 +2682,7 @@
 
             try {
                 const sep = webhookUrl.includes('?') ? '&' : '?';
-                const fetchUrl = `${webhookUrl}${sep}_t=${Date.now()}`;
+                const fetchUrl = `${webhookUrl}${sep}action=get_json&_t=${Date.now()}`;
                 const res = await fetch(fetchUrl, { method: 'GET', cache: 'no-store' });
                 if (!res.ok) return false;
 
@@ -2692,11 +2698,17 @@
                     }
                 }
                 if (!data || data.status === 'empty' || data.status === 'error') {
+                    isCloudHydrated = true;
                     return false;
                 }
 
                 const applied = applyDatasetObject(data, true, false);
                 if (applied) {
+                    isCloudHydrated = true;
+                    isUsingSampleData = false;
+                    if (data.updatedAt) {
+                        localStorage.setItem('pangesti_last_sync_at', data.updatedAt);
+                    }
                     refreshAllViews();
                     if (!silent) {
                         showToast('Data terbaru berhasil dimuat dari Google Drive.', 'success');
@@ -2704,6 +2716,7 @@
                     return true;
                 }
             } catch (err) {
+                console.warn('Gagal menarik data dari Google Drive:', err);
                 if (!silent) {
                     showToast('Tidak dapat memuat data dari Google Drive saat ini.', 'error');
                 }
@@ -2711,12 +2724,16 @@
             return false;
         }
 
+        let isCloudHydrated = false;
+        let isUsingSampleData = false;
+
         function loadAllFromStorage() {
             try {
                 const rawStudents = localStorage.getItem(STORAGE_KEYS.STUDENTS);
                 if (!rawStudents) {
                     initSampleData();
-                    saveAllToStorage();
+                    isUsingSampleData = true;
+                    // Jangan panggil saveAllToStorage() di sini agar data awal tidak menimpa Drive JSON
                     return;
                 }
                 students = JSON.parse(rawStudents) || [];
@@ -2726,9 +2743,10 @@
                 karakterLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.KARAKTER_LOGS) || '{}') || {};
                 punishmentLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PUNISHMENT_LOGS) || '[]') || [];
                 rewardLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.REWARD_LOGS) || '[]') || [];
+                isUsingSampleData = false;
             } catch (e) {
                 initSampleData();
-                saveAllToStorage();
+                isUsingSampleData = true;
             }
         }
 
@@ -4506,6 +4524,18 @@
 
             if (getActiveCloudWebhookUrl()) {
                 await loadLatestFromCloudDrive(true);
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && getActiveCloudWebhookUrl()) {
+                loadLatestFromCloudDrive(true);
+            }
+        });
+
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && getActiveCloudWebhookUrl()) {
+                loadLatestFromCloudDrive(true);
             }
         });
     </script>
