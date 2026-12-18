@@ -884,10 +884,10 @@
                                 <i data-lucide="save" class="w-4 h-4 text-amber-300"></i>
                                 <span>Simpan Setoran &amp; Update Juz 30</span>
                             </button>
-                            <button type="button" onclick="sendTahfidzWhatsApp()" class="py-2.5 px-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition flex items-center gap-1.5" title="Kirim Ringkasan ke WhatsApp">
+                            <a id="btn-wa-wali-kelas-tahfidz" href="#" target="_blank" rel="noopener noreferrer" onclick="handleDirectWaliKelasWaClick(event, 'tahfidz')" class="py-2.5 px-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl transition flex items-center justify-center gap-1.5 shadow-xs" title="Buka Chat WhatsApp Wali Kelas (Laporan Hafalan Juz 30)">
                                 <i data-lucide="send" class="w-4 h-4"></i>
-                                <span>WA</span>
-                            </button>
+                                <span>WA Wali Kelas</span>
+                            </a>
                         </div>
                     </form>
                 </div>
@@ -996,10 +996,10 @@
                             <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300"></i>
                             <span>Simpan Laporan 7 KAIH</span>
                         </button>
-                        <button type="button" onclick="sendKaihWhatsApp()" class="py-2.5 px-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
+                        <a id="btn-wa-wali-kelas-kaih" href="#" target="_blank" rel="noopener noreferrer" onclick="handleDirectWaliKelasWaClick(event, 'kaih')" class="py-2.5 px-3.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-xs" title="Buka Chat WhatsApp Wali Kelas (Pembiasaan 7 KAIH)">
                             <i data-lucide="send" class="w-4 h-4"></i>
-                            <span>Kirim WA</span>
-                        </button>
+                            <span>WA Wali Kelas</span>
+                        </a>
                     </div>
                 </div>
 
@@ -1468,6 +1468,7 @@
                 </div>
             `;
             cardEl.classList.remove('hidden');
+            updateWaliKelasActionLinks();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
@@ -2519,6 +2520,7 @@
             kaihLogs[today] = {
                 s101: {
                     habits: [true, true, true, true, true, true, true],
+                    habitTimes: ['04.30', '04.45', '06.15', '06.45', '19.00', '16.30', '21.00'],
                     catatanOrtu: 'Bangun pagi jam 04.30, shalat Subuh & mengaji bersama.',
                     catatanGuru: 'Sangat baik, teladan pembiasaan di kelas 1.',
                     verifiedGuru: true,
@@ -2745,10 +2747,8 @@
                 punishmentDropdown.classList.toggle('hidden', isOrtu);
             }
 
-            // Sembunyikan tombol Kirim WA hanya di menu kontrol / Portal Orang Tua
-            document.querySelectorAll('button[onclick="sendTahfidzWhatsApp()"], button[onclick="sendKaihWhatsApp()"]').forEach(btn => {
-                btn.classList.toggle('hidden', isOrtu);
-            });
+            // Link WA Wali Kelas ditampilkan untuk laporan Tahfidz Juz 30 & 7 KAIH
+            updateWaliKelasActionLinks();
 
             const activePanel = Array.from(document.querySelectorAll('.tab-panel'))
                 .find(panel => !panel.classList.contains('hidden'));
@@ -3268,6 +3268,7 @@
                 `;
                 }).join('');
             }
+            updateWaliKelasActionLinks();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
@@ -3337,21 +3338,152 @@
             showToast(`Setoran Q.S. ${surahObj ? surahObj.name : surahNo} untuk ${student.nama} tersimpan!`, 'success');
         }
 
-        function sendTahfidzWhatsApp() {
-            const studentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('setoran-siswa').value;
-            const student = students.find(s => s.id === studentId);
-            if (!student) return;
-            const stats = getStudentJuzStats(student.id);
-            const surahNo = parseInt(document.getElementById('setoran-surah').value, 10);
-            const surahObj = JUZ_30_SURAHS.find(s => s.no === surahNo);
-            const msg = `Assalamu'alaikum. Laporan Tahfidz Juz 30 *${student.nama}* (Kelas ${student.kelas}) - SD Negeri 1 Bodag:\n• Capaian Juz 30: *${stats.lancarCount}/37 Surat (${stats.pct}%)*\n• Setoran terakhir: Q.S. ${surahObj ? surahObj.name : surahNo} (${document.getElementById('setoran-ayat').value})`;
+        function getActiveStudentForScope(scope) {
+            if (currentRole === 'ortu') {
+                return students.find(s => s.id === selectedOrtuStudentId) || students[0] || null;
+            }
+            const selectId = scope === 'kaih' ? 'kaih-siswa' : 'setoran-siswa';
+            const kelasSelectId = scope === 'kaih' ? 'kaih-kelas' : 'setoran-kelas';
+            const sid = document.getElementById(selectId)?.value;
+            if (sid) {
+                const found = students.find(s => s.id === sid);
+                if (found) return found;
+            }
+            const kelasVal = document.getElementById(kelasSelectId)?.value;
+            return students.find(s => s.kelas === kelasVal) || students[0] || null;
+        }
+
+        function buildTahfidzWaliKelasWaUrl(student) {
+            if (!student) return '#';
             const wali = getWaliKelasInfo(student.kelas);
-            const waTarget = currentRole === 'ortu' ? wali.wa : normalizeWaNumber(student.wa);
-            const finalMsg = currentRole === 'ortu' ? `Assalamu'alaikum Yth. ${wali.nama}.
-${msg}` : msg;
-            const waUrl = waTarget
-                ? `https://wa.me/${waTarget}?text=${encodeURIComponent(finalMsg)}`
-                : `https://wa.me/?text=${encodeURIComponent(finalMsg)}`;
+            const stats = getStudentJuzStats(student.id);
+            const surahNo = parseInt(document.getElementById('setoran-surah')?.value || '114', 10);
+            const surahObj = JUZ_30_SURAHS.find(s => s.no === surahNo);
+            const ayat = (document.getElementById('setoran-ayat')?.value || 'Lengkap').trim();
+            const statusSurat = document.getElementById('setoran-status')?.value || 'Lancar';
+            const predikat = document.getElementById('setoran-predikat')?.value || 'Mumtaz (Istimewa)';
+            const catatan = (document.getElementById('setoran-catatan')?.value || '').trim();
+
+            const pesan = [
+                `Assalamu’alaikum Wr. Wb. Yth. ${wali.nama} SD Negeri 1 Bodag.`,
+                '',
+                `Laporan Hafalan Juz 30 ananda *${student.nama}* (Kelas ${student.kelas}):`,
+                `• Capaian Keseluruhan: *${stats.lancarCount}/37 Surat (${stats.pct}%)*`,
+                `• Setoran/Murojaah: Q.S. ${surahObj ? surahObj.name : 'Surah ' + surahNo} (${ayat})`,
+                `• Status & Predikat: ${statusSurat} • ${predikat}`,
+                catatan ? `• Catatan: ${catatan}` : ''
+            ].filter(Boolean).join('\n');
+
+            return wali.wa
+                ? `https://wa.me/${wali.wa}?text=${encodeURIComponent(pesan)}`
+                : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+        }
+
+        function getCurrentTimeHHMM() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${hh}.${mm}`;
+        }
+
+        function formatKaihHabitDisplay(item, timeStr) {
+            return timeStr ? `${item.title} (jam ${timeStr})` : item.title;
+        }
+
+        function onKaihHabitToggle(idx, isChecked) {
+            const timeInput = document.getElementById(`kaih-time-${idx}`);
+            if (timeInput) {
+                if (isChecked) {
+                    if (!timeInput.value) {
+                        timeInput.value = getCurrentTimeHHMM();
+                    }
+                    timeInput.classList.remove('hidden');
+                } else {
+                    timeInput.value = '';
+                    timeInput.classList.add('hidden');
+                }
+            }
+            updateKaihScoreBadge();
+            updateWaliKelasActionLinks();
+        }
+
+        function onKaihHabitTimeChange() {
+            updateKaihScoreBadge();
+            updateWaliKelasActionLinks();
+        }
+
+        function buildKaihWaliKelasWaUrl(student) {
+            if (!student) return '#';
+            const wali = getWaliKelasInfo(student.kelas);
+            const dateStr = document.getElementById('kaih-tanggal')?.value || getTodayISO();
+            const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
+            const doneList = KAIH_ITEMS
+                .map((item, idx) => {
+                    if (!(boxes[idx] && boxes[idx].checked)) return null;
+                    const tVal = (document.getElementById(`kaih-time-${idx}`)?.value || '').trim();
+                    return formatKaihHabitDisplay(item, tVal);
+                })
+                .filter(Boolean);
+            const doneCount = doneList.length;
+            const note = (document.getElementById('kaih-catatan-ortu')?.value || '').trim();
+
+            const pesan = [
+                `Assalamu’alaikum Wr. Wb. Yth. ${wali.nama} SD Negeri 1 Bodag.`,
+                '',
+                `Laporan Pembiasaan *7 KAIH* di rumah ananda *${student.nama}* (Kelas ${student.kelas}) — ${formatTanggalIndo(dateStr)}:`,
+                `• Tercapai: *${doneCount}/7 Kebiasaan*${doneList.length ? ' (' + doneList.join(', ') + ')' : ''}`,
+                note ? `• Catatan Orang Tua: ${note}` : ''
+            ].filter(Boolean).join('\n');
+
+            return wali.wa
+                ? `https://wa.me/${wali.wa}?text=${encodeURIComponent(pesan)}`
+                : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+        }
+
+        function updateWaliKelasActionLinks() {
+            const tahfidzStudent = getActiveStudentForScope('tahfidz');
+            const kaihStudent = getActiveStudentForScope('kaih');
+
+            const tahfidzLink = document.getElementById('btn-wa-wali-kelas-tahfidz');
+            if (tahfidzLink) {
+                tahfidzLink.href = buildTahfidzWaliKelasWaUrl(tahfidzStudent);
+                if (tahfidzStudent) {
+                    const wali = getWaliKelasInfo(tahfidzStudent.kelas);
+                    tahfidzLink.title = `Chat WA ${wali.nama} — Laporan Hafalan Juz 30 (${tahfidzStudent.nama})`;
+                }
+            }
+
+            const kaihLink = document.getElementById('btn-wa-wali-kelas-kaih');
+            if (kaihLink) {
+                kaihLink.href = buildKaihWaliKelasWaUrl(kaihStudent);
+                if (kaihStudent) {
+                    const wali = getWaliKelasInfo(kaihStudent.kelas);
+                    kaihLink.title = `Chat WA ${wali.nama} — Pembiasaan 7 KAIH (${kaihStudent.nama})`;
+                }
+            }
+        }
+
+        function handleDirectWaliKelasWaClick(event, scope) {
+            const student = getActiveStudentForScope(scope);
+            if (!student) {
+                if (event) event.preventDefault();
+                showToast('Pilih siswa terlebih dahulu.', 'error');
+                return;
+            }
+            const wali = getWaliKelasInfo(student.kelas);
+            if (!wali.wa) {
+                showToast(`Nomor WA ${wali.nama} belum tersedia. Membuka jendela pilih kontak WhatsApp.`, 'warning');
+            }
+            const url = scope === 'kaih' ? buildKaihWaliKelasWaUrl(student) : buildTahfidzWaliKelasWaUrl(student);
+            if (event && event.currentTarget) {
+                event.currentTarget.href = url;
+            }
+        }
+
+        function sendTahfidzWhatsApp() {
+            const student = getActiveStudentForScope('tahfidz');
+            if (!student) return;
+            const waUrl = buildTahfidzWaliKelasWaUrl(student);
             window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
@@ -3379,11 +3511,15 @@ ${msg}` : msg;
             const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
             const dayData = (kaihLogs[dateStr] && kaihLogs[dateStr][studentId]) || {
                 habits: [false, false, false, false, false, false, false],
+                habitTimes: ['', '', '', '', '', '', ''],
                 catatanOrtu: '',
                 catatanGuru: '',
                 verifiedGuru: false,
                 photoProofs: []
             };
+            const habitTimes = Array.isArray(dayData.habitTimes)
+                ? KAIH_ITEMS.map((_, i) => dayData.habitTimes[i] || '')
+                : ['', '', '', '', '', '', ''];
 
             pendingPhotoDrafts.kaih = Array.isArray(dayData.photoProofs)
                 ? dayData.photoProofs.map(p => ({ ...p }))
@@ -3393,14 +3529,20 @@ ${msg}` : msg;
             const container = document.getElementById('kaih-checklist-container');
             container.innerHTML = KAIH_ITEMS.map((item, idx) => {
                 const checked = Boolean(dayData.habits && dayData.habits[idx]);
+                const timeVal = checked ? (habitTimes[idx] || '') : '';
                 return `
-                    <label class="flex items-start gap-3 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50/60 border-slate-200'} cursor-pointer transition">
-                        <input type="checkbox" data-kaih-idx="${idx}" onchange="updateKaihScoreBadge()" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-700 border-slate-300 focus:ring-emerald-500">
-                        <div class="flex-1">
-                            <p class="text-xs font-extrabold text-slate-900">${item.title}</p>
-                            <p class="text-[11px] text-slate-500">${item.desc}</p>
+                    <div class="flex items-start justify-between gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50/60 border-slate-200'} transition">
+                        <label class="flex items-start gap-3 flex-1 min-w-0 cursor-pointer">
+                            <input type="checkbox" data-kaih-idx="${idx}" onchange="onKaihHabitToggle(${idx}, this.checked)" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-700 border-slate-300 focus:ring-emerald-500 shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-extrabold text-slate-900">${item.title}</p>
+                                <p class="text-[11px] text-slate-500">${item.desc}</p>
+                            </div>
+                        </label>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <input type="text" id="kaih-time-${idx}" data-kaih-time-idx="${idx}" value="${escapeHtml(timeVal)}" oninput="onKaihHabitTimeChange()" placeholder="Jam" title="Waktu pelaksanaan (misal: 19.00)" class="${checked ? '' : 'hidden'} w-16 px-2 py-1 rounded-lg border border-emerald-300 bg-white text-[11px] font-bold text-emerald-900 text-center outline-none focus:ring-2 focus:ring-emerald-500">
                         </div>
-                    </label>
+                    </div>
                 `;
             }).join('');
 
@@ -3422,6 +3564,7 @@ ${msg}` : msg;
 
             applyOrtuReadOnlyState();
             updateKaihScoreBadge();
+            updateWaliKelasActionLinks();
             renderKaihClassMonitorTable();
         }
 
@@ -3446,13 +3589,18 @@ ${msg}` : msg;
             const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
             const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
             const habits = KAIH_ITEMS.map((_, idx) => Boolean(boxes[idx] && boxes[idx].checked));
+            const habitTimes = KAIH_ITEMS.map((_, idx) => {
+                if (!habits[idx]) return '';
+                const tVal = (document.getElementById(`kaih-time-${idx}`)?.value || '').trim();
+                return tVal || getCurrentTimeHHMM();
+            });
             const catatanOrtu = document.getElementById('kaih-catatan-ortu').value.trim();
             const catatanGuru = document.getElementById('kaih-catatan-guru').value.trim();
             const verifiedGuru = currentRole === 'guru' ? document.getElementById('kaih-verified-guru').checked : false;
             const photoProofs = [...pendingPhotoDrafts.kaih];
 
             if (!kaihLogs[dateStr]) kaihLogs[dateStr] = {};
-            kaihLogs[dateStr][studentId] = { habits, catatanOrtu, catatanGuru, verifiedGuru, photoProofs };
+            kaihLogs[dateStr][studentId] = { habits, habitTimes, catatanOrtu, catatanGuru, verifiedGuru, photoProofs };
 
             saveAllToStorage();
             renderKaihClassMonitorTable();
@@ -3461,21 +3609,9 @@ ${msg}` : msg;
         }
 
         function sendKaihWhatsApp() {
-            const studentId = currentRole === 'ortu' ? selectedOrtuStudentId : document.getElementById('kaih-siswa').value;
-            const student = students.find(s => s.id === studentId);
+            const student = getActiveStudentForScope('kaih');
             if (!student) return;
-            const dateStr = document.getElementById('kaih-tanggal').value || getTodayISO();
-            const boxes = Array.from(document.querySelectorAll('#kaih-checklist-container input[type="checkbox"]'));
-            const done = boxes.filter(b => b.checked).length;
-            const note = document.getElementById('kaih-catatan-ortu').value.trim();
-            const msg = `Assalamu'alaikum. Laporan *7 KAIH* di rumah *${student.nama}* (Kelas ${student.kelas}) - ${formatTanggalIndo(dateStr)}:\n• Tercapai: *${done}/7 Kebiasaan*\n• Catatan: ${note || '-'}`;
-            const wali = getWaliKelasInfo(student.kelas);
-            const waTarget = currentRole === 'ortu' ? wali.wa : normalizeWaNumber(student.wa);
-            const finalMsg = currentRole === 'ortu' ? `Assalamu'alaikum Yth. ${wali.nama}.
-${msg}` : msg;
-            const waUrl = waTarget
-                ? `https://wa.me/${waTarget}?text=${encodeURIComponent(finalMsg)}`
-                : `https://wa.me/?text=${encodeURIComponent(finalMsg)}`;
+            const waUrl = buildKaihWaliKelasWaUrl(student);
             window.open(waUrl, '_blank', 'noopener,noreferrer');
         }
 
@@ -3505,6 +3641,9 @@ ${msg}` : msg;
             tbody.innerHTML = list.map(s => {
                 const entry = dayData[s.id];
                 const doneCount = entry && Array.isArray(entry.habits) ? entry.habits.filter(Boolean).length : 0;
+                const habitDetails = entry && Array.isArray(entry.habits)
+                    ? KAIH_ITEMS.map((it, i) => entry.habits[i] ? formatKaihHabitDisplay(it, (entry.habitTimes && entry.habitTimes[i]) || '') : null).filter(Boolean)
+                    : [];
                 const deleteActionHtml = entry && canDeleteKaih
                     ? `<button type="button" onclick="confirmDeleteKaihEntry('${s.id}', '${dateStr}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-600 text-[11px] font-bold inline-flex items-center gap-1 transition" title="Hapus Data 7 KAIH &amp; Sync ke Google Drive"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Hapus</span></button>`
                     : `<span class="text-slate-300 text-[11px]">-</span>`;
@@ -3516,6 +3655,7 @@ ${msg}` : msg;
                         </td>
                         <td class="py-2.5 px-3">
                             ${entry ? `
+                                ${habitDetails.length ? `<div class="text-[10px] text-emerald-900 font-semibold mb-1">⏰ ${escapeHtml(habitDetails.join(', '))}</div>` : ''}
                                 <div class="text-[11px] text-slate-700">🏡 ${escapeHtml(entry.catatanOrtu || '-')}</div>
                                 ${renderPhotoProofThumbnails(entry.photoProofs, 'kaih', s.nama, s.kelas, formatTanggalIndo(dateStr), `7 KAIH (${doneCount}/7 Kebiasaan)`, entry.catatanOrtu, true, '', { studentId: s.id, dateStr })}
                                 ${entry.catatanGuru ? `<div class="text-[11px] text-emerald-800 font-semibold mt-0.5">🏫 ${escapeHtml(entry.catatanGuru)}</div>` : ''}
