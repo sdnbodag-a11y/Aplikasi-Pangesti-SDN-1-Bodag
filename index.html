@@ -836,7 +836,7 @@
                             <div class="flex items-center justify-between gap-2">
                                 <div>
                                     <label class="block text-[11px] font-extrabold text-emerald-950">📸 Bukti Foto Mengaji / Pembiasaan Anak</label>
-                                    <span class="text-[10px] text-slate-500">Opsional • Otomatis dikompresi (maks. 800px)</span>
+                                    <span class="text-[10px] text-slate-500">Opsional • Otomatis dikompresi (maks. 600px)</span>
                                 </div>
                                 <button type="button" onclick="triggerPhotoProofPicker('tahfidz')" class="px-2.5 py-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 rounded-lg text-[11px] font-bold transition flex items-center gap-1 shrink-0">
                                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> Pilih Foto
@@ -853,7 +853,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <label class="block text-[11px] font-extrabold text-amber-950">🎤 Bukti Suara / Rekaman Hafalan Surat</label>
-                                    <span class="text-[10px] text-slate-500">Opsional • Upload MP3/M4A/WAV/OGG atau rekam langsung (maks. 4 MB)</span>
+                                    <span class="text-[10px] text-slate-500">Opsional • Upload MP3/M4A/WAV/OGG atau rekam langsung (maks. 1 MB)</span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
                                     <button type="button" onclick="triggerAudioFilePicker()" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-lg text-[11px] font-bold transition flex items-center gap-1 shrink-0">
@@ -1651,7 +1651,7 @@
             }
         }
 
-        const MAX_AUDIO_SIZE_BYTES = 4 * 1024 * 1024;
+        const MAX_AUDIO_SIZE_BYTES = 1 * 1024 * 1024;
 
         function triggerAudioFilePicker() {
             const input = document.getElementById('tahfidzAudioInput');
@@ -1679,7 +1679,7 @@
                 return;
             }
             if (file.size > MAX_AUDIO_SIZE_BYTES) {
-                showToast('Ukuran file suara melebihi 4 MB. Gunakan rekaman singkat per setoran.', 'error');
+                showToast('Ukuran file suara melebihi 1 MB. Gunakan rekaman singkat per setoran.', 'error');
                 return;
             }
 
@@ -1742,8 +1742,8 @@
                         return;
                     }
                     if (blob.size > MAX_AUDIO_SIZE_BYTES) {
-                        setAudioStatus('Rekaman melebihi 4 MB. Rekam lebih singkat agar mudah tersimpan.', 'error');
-                        showToast('Rekaman suara melebihi batas 4 MB.', 'error');
+                        setAudioStatus('Rekaman melebihi 1 MB. Rekam lebih singkat agar mudah tersimpan.', 'error');
+                        showToast('Rekaman suara melebihi batas 1 MB.', 'error');
                         return;
                     }
 
@@ -1953,7 +1953,7 @@
 
             for (const file of allowedFiles) {
                 try {
-                    const { dataUrl, sizeKb } = await compressImageFile(file, 800, 0.72);
+                    const { dataUrl, sizeKb } = await compressImageFile(file, 600, 0.6);
                     const defaultHabitKey = scope === 'kaih' ? KAIH_ITEMS[1].title : 'Mengaji / Murojaah Juz 30';
                     currentList.push({
                         id: 'photo_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
@@ -2600,18 +2600,88 @@
             }
         }
 
-        function saveAllToStorage() {
+        function stripHeavyMediaForLocal(logs) {
+            if (!Array.isArray(logs)) return [];
+            return logs.map(log => ({
+                ...log,
+                photoProofs: Array.isArray(log.photoProofs)
+                    ? log.photoProofs.map(p => ({
+                        ...p,
+                        dataUrl: (p && typeof p.dataUrl === 'string' && p.dataUrl.startsWith('data:')) ? '' : (p ? p.dataUrl : '')
+                    }))
+                    : [],
+                audioProof: log.audioProof
+                    ? {
+                        ...log.audioProof,
+                        dataUrl: (typeof log.audioProof.dataUrl === 'string' && log.audioProof.dataUrl.startsWith('data:')) ? '' : log.audioProof.dataUrl
+                    }
+                    : null
+            }));
+        }
+
+        function stripHeavyKaihForLocal(kaihObj) {
+            if (!kaihObj || typeof kaihObj !== 'object') return {};
+            const copy = {};
+            Object.keys(kaihObj).forEach(dateStr => {
+                copy[dateStr] = {};
+                Object.keys(kaihObj[dateStr] || {}).forEach(sid => {
+                    const rec = kaihObj[dateStr][sid];
+                    copy[dateStr][sid] = {
+                        ...rec,
+                        photoProofs: Array.isArray(rec.photoProofs)
+                            ? rec.photoProofs.map(p => ({
+                                ...p,
+                                dataUrl: (p && typeof p.dataUrl === 'string' && p.dataUrl.startsWith('data:')) ? '' : (p ? p.dataUrl : '')
+                            }))
+                            : []
+                    };
+                });
+            });
+            return copy;
+        }
+
+        function saveLocalLight() {
             try {
                 localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
                 localStorage.setItem(STORAGE_KEYS.TAHFIDZ_PROGRESS, JSON.stringify(tahfidzProgress));
-                localStorage.setItem(STORAGE_KEYS.TAHFIDZ_LOGS, JSON.stringify(tahfidzLogs));
-                localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(kaihLogs));
+                localStorage.setItem(STORAGE_KEYS.TAHFIDZ_LOGS, JSON.stringify(stripHeavyMediaForLocal(tahfidzLogs)));
+                localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(stripHeavyKaihForLocal(kaihLogs)));
                 localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
                 localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
                 localStorage.setItem(STORAGE_KEYS.REWARD_LOGS, JSON.stringify(rewardLogs));
             } catch (e) {
-                showToast('Penyimpanan browser penuh. Data tetap dikirim ke Google Drive jika URL aktif.', 'warning');
+                console.warn('Penyimpanan lokal terbatas, data penuh tetap dikirim ke Google Drive.', e);
             }
+        }
+
+        async function uploadMediaKeDrive(mediaObj) {
+            const webhookUrl = getActiveCloudWebhookUrl();
+            if (!webhookUrl || !mediaObj || !mediaObj.dataUrl || !mediaObj.dataUrl.startsWith('data:')) {
+                return mediaObj;
+            }
+            try {
+                const res = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'upload_media',
+                        dataUrl: mediaObj.dataUrl,
+                        mimeType: mediaObj.mimeType || 'image/jpeg',
+                        fileName: mediaObj.fileName || ('bukti_' + Date.now())
+                    })
+                });
+                const result = await res.json();
+                if (result && result.status === 'success' && result.url) {
+                    return { ...mediaObj, dataUrl: result.url, driveFileId: result.fileId };
+                }
+            } catch (err) {
+                console.warn('Upload media ke Drive gagal, menggunakan data sementara:', err);
+            }
+            return mediaObj;
+        }
+
+        function saveAllToStorage() {
+            saveLocalLight();
             isUsingSampleData = false;
             isCloudHydrated = true;
             triggerAutoCloudBackup();
@@ -2651,17 +2721,7 @@
             if (!hasAny) return false;
 
             if (persistLocal) {
-                try {
-                    localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
-                    localStorage.setItem(STORAGE_KEYS.TAHFIDZ_PROGRESS, JSON.stringify(tahfidzProgress));
-                    localStorage.setItem(STORAGE_KEYS.TAHFIDZ_LOGS, JSON.stringify(tahfidzLogs));
-                    localStorage.setItem(STORAGE_KEYS.KAIH_LOGS, JSON.stringify(kaihLogs));
-                    localStorage.setItem(STORAGE_KEYS.KARAKTER_LOGS, JSON.stringify(karakterLogs));
-                    localStorage.setItem(STORAGE_KEYS.PUNISHMENT_LOGS, JSON.stringify(punishmentLogs));
-                    localStorage.setItem(STORAGE_KEYS.REWARD_LOGS, JSON.stringify(rewardLogs));
-                } catch (e) {
-                    showToast('Penyimpanan browser penuh saat menyimpan data terbaru.', 'warning');
-                }
+                saveLocalLight();
             }
             if (sendCloudBackup) {
                 triggerAutoCloudBackup();
@@ -3320,7 +3380,7 @@
             renderDashboard();
         }
 
-        function handleTahfidzSubmit(event) {
+        async function handleTahfidzSubmit(event) {
             event.preventDefault();
             if (currentRole === 'ortu' && ORTU_READ_ONLY) {
                 showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
@@ -3347,8 +3407,12 @@
                 tahfidzProgress[studentId][surahNo] = statusSurat;
             }
 
-            const attachedPhotos = [...pendingPhotoDrafts.tahfidz];
-            const attachedAudio = pendingAudioDraft ? { ...pendingAudioDraft } : null;
+            const hasMediaToUpload = pendingPhotoDrafts.tahfidz.some(p => p.dataUrl && p.dataUrl.startsWith('data:')) || (pendingAudioDraft && pendingAudioDraft.dataUrl && pendingAudioDraft.dataUrl.startsWith('data:'));
+            if (hasMediaToUpload && getActiveCloudWebhookUrl()) {
+                showToast('Mengunggah bukti foto/suara ke Google Drive...', 'success');
+            }
+            const attachedPhotos = await Promise.all(pendingPhotoDrafts.tahfidz.map(p => uploadMediaKeDrive(p)));
+            const attachedAudio = pendingAudioDraft ? await uploadMediaKeDrive({ ...pendingAudioDraft }) : null;
             tahfidzLogs.push({
                 id: 'log_' + Date.now(),
                 studentId,
@@ -3675,7 +3739,7 @@
             document.getElementById('kaih-score-badge').textContent = `${done} / 7 Kebiasaan`;
         }
 
-        function saveKaihEntry() {
+        async function saveKaihEntry() {
             if (currentRole === 'ortu' && ORTU_READ_ONLY) {
                 showToast('Portal Orang Tua sedang dalam mode baca saja.', 'warning');
                 return;
@@ -3698,7 +3762,11 @@
             const catatanOrtu = document.getElementById('kaih-catatan-ortu').value.trim();
             const catatanGuru = document.getElementById('kaih-catatan-guru').value.trim();
             const verifiedGuru = currentRole === 'guru' ? document.getElementById('kaih-verified-guru').checked : false;
-            const photoProofs = [...pendingPhotoDrafts.kaih];
+            const hasKaihPhotoToUpload = pendingPhotoDrafts.kaih.some(p => p.dataUrl && p.dataUrl.startsWith('data:'));
+            if (hasKaihPhotoToUpload && getActiveCloudWebhookUrl()) {
+                showToast('Mengunggah bukti foto 7 KAIH ke Google Drive...', 'success');
+            }
+            const photoProofs = await Promise.all(pendingPhotoDrafts.kaih.map(p => uploadMediaKeDrive(p)));
 
             if (!kaihLogs[dateStr]) kaihLogs[dateStr] = {};
             kaihLogs[dateStr][studentId] = { habits, habitTimes, catatanOrtu, catatanGuru, verifiedGuru, photoProofs };
