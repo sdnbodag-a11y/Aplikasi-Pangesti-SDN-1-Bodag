@@ -1404,13 +1404,13 @@
             </svg>`
         );
 
-        const WALI_KELAS_WA = {
-            '1': { nama: 'Ibu Romawati', wa: '6285231974242' },
-            '2': { nama: 'Ibu Dina Endah Ekayanti', wa: '6282265164571' },
-            '3': { nama: 'Ibu Lucyindra Puspa', wa: '6285233809375' },
-            '4': { nama: 'Ibu Sulasih', wa: '6281217164767' },
-            '5': { nama: 'Ibu Suswantini', wa: '6283114585589' },
-            '6': { nama: 'Ibu Siti Nuraisah', wa: '6287859964141' }
+       let WALI_KELAS_WA = {
+            '1': { nama: 'Ibu Romawati', wa: '' },
+            '2': { nama: 'Ibu Dina Endah Ekayanti', wa: '' },
+            '3': { nama: 'Ibu Lucyindra Puspa', wa: '' },
+            '4': { nama: 'Ibu Sulasih', wa: '' },
+            '5': { nama: 'Ibu Suswantini', wa: '' },
+            '6': { nama: 'Ibu Siti Nuraisah', wa: '' }
         };
 
         function getWaliKelasInfo(kelas) {
@@ -1418,6 +1418,22 @@
             const entry = WALI_KELAS_WA[k];
             if (!entry) return { nama: k ? `Wali Kelas ${k}` : 'Wali Kelas', wa: '' };
             return { nama: entry.nama, wa: normalizeWaNumber(entry.wa) };
+        }
+
+        async function loadWaliKelasFromScript() {
+            const webhookUrl = getActiveCloudWebhookUrl();
+            if (!webhookUrl) return;
+            try {
+                const sep = webhookUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${webhookUrl}${sep}action=get_wali_kelas&_t=${Date.now()}`, { cache: 'no-store' });
+                const data = await res.json();
+                if (data && data.waliKelas && typeof data.waliKelas === 'object') {
+                    WALI_KELAS_WA = { ...WALI_KELAS_WA, ...data.waliKelas };
+                    renderOrtuWaliKelasCard();
+                }
+            } catch (e) {
+                console.warn('Gagal memuat daftar wali kelas dari script:', e);
+            }
         }
 
         function renderOrtuWaliKelasCard() {
@@ -1436,7 +1452,6 @@
             }
 
             const wali = getWaliKelasInfo(st.kelas);
-            const waDisplay = wali.wa ? `+${wali.wa}` : 'Belum diatur';
             const pesanDefault = `Assalamu’alaikum Wr. Wb. Yth. ${wali.nama} SD Negeri 1 Bodag. Saya Orang Tua/Wali dari *${st.nama}* (Kelas ${st.kelas}) ingin berkoordinasi mengenai pembiasaan PANGESTI / Tahfidz Juz 30 / 7 KAIH ananda.`;
             const waHref = wali.wa
                 ? `https://wa.me/${wali.wa}?text=${encodeURIComponent(pesanDefault)}`
@@ -1452,8 +1467,8 @@
                         <p class="text-[11px] font-extrabold text-emerald-950 truncate">
                             Kontak ${escapeHtml(wali.nama)} (Kelas ${escapeHtml(String(st.kelas))}) • Ananda: ${escapeHtml(st.nama)}
                         </p>
-                        <p class="text-[11px] text-emerald-900 font-mono font-bold">
-                            No. WA: ${escapeHtml(waDisplay)}
+                        <p class="text-[11px] text-emerald-800 font-semibold">
+                            Terhubung langsung via WhatsApp (nomor disembunyikan)
                         </p>
                     </div>
                 </div>
@@ -1471,7 +1486,6 @@
             updateWaliKelasActionLinks();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
-
         const DEFAULT_CLOUD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzWytAhukMX3AugacEKzzF8wcWrgp9DvDzq_Kb7-CHPYp-FzxbGJHtPcC_cIXASkEY0/exec';
 
         const STORAGE_KEYS = {
@@ -4592,8 +4606,9 @@
             }
 
             if (getActiveCloudWebhookUrl()) {
-                await loadLatestFromCloudDrive(true);
-            }
+    await loadLatestFromCloudDrive(true);
+    await loadWaliKelasFromScript();
+}
         });
 
         setInterval(() => {
