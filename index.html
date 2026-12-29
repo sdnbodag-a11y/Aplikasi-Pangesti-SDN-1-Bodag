@@ -645,17 +645,37 @@
 
     <!-- Banner Konteks Portal Orang Tua -->
     <div id="ortu-context-bar" class="hidden bg-amber-50 border-b border-amber-200 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 space-y-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="flex items-center gap-2 text-xs text-amber-950 font-semibold">
                     <i data-lucide="home" class="w-4 h-4 text-amber-700 shrink-0"></i>
-                    <span>Portal Orang Tua aktif: hanya menampilkan <strong>Jurnal Tahfidz Juz 30</strong> &amp; <strong>7 KAIH di Rumah</strong> untuk putra/putri terpilih.</span>
+                    <span>Portal Orang Tua aktif: pilih <strong>Rumah Kelas</strong> lalu klik <strong>Nama Ananda</strong> untuk membuka Jurnal Tahfidz &amp; 7 KAIH.</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <label for="ortu-student-select" class="text-[11px] font-bold text-amber-900">Ananda:</label>
+                    <label for="ortu-student-select" class="text-[11px] font-bold text-amber-900">Cepat Pilih:</label>
                     <select id="ortu-student-select" onchange="handleOrtuStudentChange(this.value)" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500"></select>
                 </div>
             </div>
+
+            <!-- Grid Rumah Per Kelas (Kelas 1 - 6) -->
+            <div id="ortu-class-rooms-container" class="bg-white/85 rounded-2xl p-3 border border-amber-200/80 shadow-xs space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="text-[11px] font-extrabold text-amber-950 uppercase tracking-wide flex items-center gap-1.5">
+                        <i data-lucide="door-open" class="w-3.5 h-3.5 text-emerald-700"></i>
+                        <span>Pilih Rumah Kelas Putra/Putri Anda</span>
+                    </p>
+                    <span id="ortu-selected-summary" class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full"></span>
+                </div>
+                <div id="ortu-class-rooms-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+                <div id="ortu-class-students-box" class="hidden pt-2 border-t border-amber-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <p id="ortu-class-students-title" class="text-xs font-extrabold text-emerald-950"></p>
+                        <input type="text" id="ortu-student-search" oninput="renderOrtuStudentChips()" placeholder="Cari nama ananda..." class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-[11px] font-semibold outline-none focus:ring-2 focus:ring-emerald-500 w-44">
+                    </div>
+                    <div id="ortu-class-students-list" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
             <div id="ortu-wali-kelas-card" class="hidden"></div>
         </div>
     </div>
@@ -2557,6 +2577,7 @@
         }
 
         let autoBackupTimer = null;
+        let isSyncingToCloud = false;
 
         function triggerAutoCloudBackup(immediate = false) {
             const webhookUrl = getActiveCloudWebhookUrl();
@@ -2565,6 +2586,7 @@
             if (!isCloudHydrated && isUsingSampleData) return;
 
             const sendPayload = async () => {
+                isSyncingToCloud = true;
                 const nowIso = new Date().toISOString();
                 const payload = {
                     action: 'backup_json',
@@ -2589,6 +2611,12 @@
                     localStorage.setItem('pangesti_last_sync_at', nowIso);
                 } catch (err) {
                     console.error('Gagal mengirim backup otomatis ke Google Drive:', err);
+                } finally {
+                    // Beri jeda 5 detik agar Apps Script selesai menulis file sebelum polling menarik data
+                    setTimeout(() => {
+                        isSyncingToCloud = false;
+                        autoBackupTimer = null;
+                    }, 5000);
                 }
             };
 
@@ -2777,8 +2805,12 @@
                 }
 
                 const lastSyncAt = localStorage.getItem('pangesti_last_sync_at') || '';
-                if (onlyIfNewer && data.updatedAt && data.updatedAt === lastSyncAt) {
-                    return false;
+                if (onlyIfNewer && data.updatedAt && lastSyncAt) {
+                    const cloudTime = new Date(data.updatedAt).getTime();
+                    const localTime = new Date(lastSyncAt).getTime();
+                    if (!isNaN(cloudTime) && !isNaN(localTime) && cloudTime <= localTime) {
+                        return false; // Data di Drive lebih lama atau sama, JANGAN timpa data lokal
+                    }
                 }
 
                 const applied = applyDatasetObject(data, true, false);
@@ -3057,10 +3089,103 @@
             }
 
             sel.innerHTML = html;
+            renderOrtuClassRooms();
+        }
+
+        let activeOrtuClassRoom = null;
+
+        function renderOrtuClassRooms() {
+            const grid = document.getElementById('ortu-class-rooms-grid');
+            const summaryEl = document.getElementById('ortu-selected-summary');
+            if (!grid) return;
+
+            const currentSt = students.find(s => s.id === selectedOrtuStudentId) || students[0];
+            if (!activeOrtuClassRoom && currentSt) {
+                activeOrtuClassRoom = String(currentSt.kelas || '1').trim();
+            }
+            if (summaryEl && currentSt) {
+                summaryEl.textContent = `Terpilih: ${currentSt.nama} (Kelas ${currentSt.kelas})`;
+            }
+
+            let html = '';
+            for (let k = 1; k <= 6; k++) {
+                const kStr = String(k);
+                const count = students.filter(s => String(s.kelas || '').trim() === kStr).length;
+                const isActive = activeOrtuClassRoom === kStr;
+                html += `
+                    <button type="button" onclick="selectOrtuClassRoom('${kStr}')" class="p-2.5 rounded-xl border text-left transition flex items-center gap-2 ${
+                        isActive
+                            ? 'bg-emerald-700 text-white border-emerald-800 shadow-sm ring-2 ring-amber-400/60'
+                            : 'bg-amber-50/70 hover:bg-emerald-50 text-slate-800 border-amber-200/80 hover:border-emerald-300'
+                    }">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                            isActive ? 'bg-white/20 text-amber-200' : 'bg-white text-emerald-700 border border-emerald-100'
+                        }">
+                            <i data-lucide="home" class="w-4 h-4"></i>
+                        </span>
+                        <span class="min-w-0">
+                            <span class="block text-xs font-extrabold leading-tight">Kelas ${kStr}</span>
+                            <span class="block text-[10px] font-semibold ${isActive ? 'text-emerald-100' : 'text-slate-500'}">${count} Siswa</span>
+                        </span>
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+            renderOrtuStudentChips();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function selectOrtuClassRoom(kelasStr) {
+            activeOrtuClassRoom = String(kelasStr);
+            const searchEl = document.getElementById('ortu-student-search');
+            if (searchEl) searchEl.value = '';
+            renderOrtuClassRooms();
+        }
+
+        function renderOrtuStudentChips() {
+            const box = document.getElementById('ortu-class-students-box');
+            const titleEl = document.getElementById('ortu-class-students-title');
+            const listEl = document.getElementById('ortu-class-students-list');
+            const searchQuery = (document.getElementById('ortu-student-search')?.value || '').trim().toLowerCase();
+            if (!box || !titleEl || !listEl || !activeOrtuClassRoom) return;
+
+            const classStudents = getSortedStudentsByClass(
+                students.filter(s => String(s.kelas || '').trim() === String(activeOrtuClassRoom))
+            ).filter(s => !searchQuery || (s.nama || '').toLowerCase().includes(searchQuery));
+
+            box.classList.remove('hidden');
+            titleEl.textContent = `Daftar Nama Siswa — Rumah Kelas ${activeOrtuClassRoom}:`;
+
+            if (classStudents.length === 0) {
+                listEl.innerHTML = `<span class="text-[11px] text-slate-400 italic py-1">Tidak ada nama siswa ditemukan di Kelas ${escapeHtml(String(activeOrtuClassRoom))}.</span>`;
+                return;
+            }
+
+            listEl.innerHTML = classStudents.map(s => {
+                const isSelected = s.id === selectedOrtuStudentId;
+                return `
+                    <button type="button" onclick="handleOrtuStudentChange('${s.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+                        isSelected
+                            ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-xs ring-2 ring-emerald-500/30'
+                            : 'bg-white hover:bg-emerald-50 text-slate-800 border-slate-300 hover:border-emerald-400'
+                    }">
+                        <i data-lucide="${isSelected ? 'check-circle-2' : 'user'}" class="w-3.5 h-3.5 ${isSelected ? 'text-emerald-900' : 'text-slate-400'}"></i>
+                        <span>${escapeHtml(s.nama)}</span>
+                    </button>
+                `;
+            }).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function handleOrtuStudentChange(studentId) {
             selectedOrtuStudentId = studentId;
+            const st = students.find(s => s.id === studentId);
+            if (st) {
+                activeOrtuClassRoom = String(st.kelas || '').trim();
+            }
+            const sel = document.getElementById('ortu-student-select');
+            if (sel && sel.value !== studentId) sel.value = studentId;
+            renderOrtuClassRooms();
             applyOrtuSelectionToForms();
             renderOrtuWaliKelasCard();
             loadKaihFormForSelected();
@@ -4680,19 +4805,34 @@
         });
 
         setInterval(() => {
-            if (document.visibilityState === 'visible' && getActiveCloudWebhookUrl() && !autoBackupTimer) {
+            if (
+                document.visibilityState === 'visible' &&
+                getActiveCloudWebhookUrl() &&
+                !autoBackupTimer &&
+                !isSyncingToCloud
+            ) {
                 loadLatestFromCloudDrive(true, true);
             }
-        }, 15000);
+        }, 30000);
 
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible' && getActiveCloudWebhookUrl() && !autoBackupTimer) {
+            if (
+                document.visibilityState === 'visible' &&
+                getActiveCloudWebhookUrl() &&
+                !autoBackupTimer &&
+                !isSyncingToCloud
+            ) {
                 loadLatestFromCloudDrive(true, true);
             }
         });
 
         window.addEventListener('pageshow', (event) => {
-            if (event.persisted && getActiveCloudWebhookUrl() && !autoBackupTimer) {
+            if (
+                event.persisted &&
+                getActiveCloudWebhookUrl() &&
+                !autoBackupTimer &&
+                !isSyncingToCloud
+            ) {
                 loadLatestFromCloudDrive(true, true);
             }
         });
