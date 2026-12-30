@@ -1865,11 +1865,28 @@
             setAudioStatus('Belum ada file atau rekaman suara dipilih.', 'idle');
         }
 
+        function toggleDriveAudioEmbed(embedId, fileId, btn) {
+            const box = document.getElementById(embedId);
+            if (!box) return;
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                if (!box.dataset.loaded) {
+                    box.innerHTML = `<iframe src="https://drive.google.com/file/d/${fileId}/preview" allow="autoplay" class="w-full h-[180px] rounded-xl border border-amber-200 bg-slate-900"></iframe>`;
+                    box.dataset.loaded = '1';
+                }
+                box.classList.remove('hidden');
+                if (btn) btn.innerHTML = `<span>⏹ Sembunyikan</span>`;
+            } else {
+                box.classList.add('hidden');
+                if (btn) btn.innerHTML = `<span>▶ Putar Suara</span>`;
+            }
+        }
+
         function renderAudioProofPlayer(audioProof, logId = '', compact = false) {
             if (!audioProof || !audioProof.dataUrl) return '';
             const canDelete = !(currentRole === 'ortu' && ORTU_READ_ONLY) && Boolean(logId);
             const delBtn = canDelete
-                ? `<button type="button" onclick="deleteTahfidzAudio('${logId}')" title="Hapus Bukti Suara Ini" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold transition shrink-0">Hapus Suara</button>`
+                ? `<button type="button" onclick="deleteTahfidzAudio('${logId}')" title="Hapus Bukti Suara Ini" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold transition shrink-0">Hapus</button>`
                 : '';
 
             // Ekstrak driveFileId jika tersimpan di Google Drive
@@ -1884,22 +1901,39 @@
                 : (String(audioProof.dataUrl).startsWith('http') ? audioProof.dataUrl : '');
 
             const driveLinkHtml = driveUrl
-                ? `<a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-emerald-800 hover:underline inline-flex items-center gap-1">Buka di Drive ↗</a>`
+                ? `<a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-emerald-800 hover:underline whitespace-nowrap">Drive ↗</a>`
                 : '';
 
-            // Jika tersimpan di Google Drive, pakai pemutar embed resmi agar langsung jalan di aplikasi
-            const playerHtml = fileId
-                ? `<iframe src="https://drive.google.com/file/d/${fileId}/preview" allow="autoplay" class="w-full h-16 rounded-lg border border-amber-200/80 bg-white"></iframe>`
-                : `<audio controls preload="metadata" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio>`;
+            // Jika tersimpan di Google Drive, tampilkan tombol bersih tanpa kotak hitam (pemutar muncul saat diklik)
+            if (fileId) {
+                const embedId = 'drive-audio-' + (logId || fileId) + '-' + Math.random().toString(36).slice(2, 6);
+                return `
+                    <div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <button type="button" onclick="toggleDriveAudioEmbed('${embedId}', '${fileId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-extrabold shadow-xs transition shrink-0">
+                                    <span>▶ Putar Suara</span>
+                                </button>
+                                <span class="text-[11px] font-bold text-amber-950 truncate">🎤 ${escapeHtml(audioProof.fileName || 'Rekaman Hafalan')} ${audioProof.sizeKb ? `(${audioProof.sizeKb} KB)` : ''}</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                ${driveLinkHtml}
+                                ${delBtn}
+                            </div>
+                        </div>
+                        <div id="${embedId}" class="hidden"></div>
+                    </div>
+                `;
+            }
 
+            // Jika masih data lokal (bukan Google Drive), gunakan pemutar audio bawaan browser yang ringkas
             return `
-                <div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-1.5">
+                <div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-1.5">
                     <div class="flex items-center justify-between gap-2 text-[10px]">
                         <span class="font-extrabold text-amber-950 truncate">🎤 ${escapeHtml(audioProof.fileName || 'Rekaman Hafalan')} ${audioProof.sizeKb ? `(${audioProof.sizeKb} KB)` : ''}</span>
                         ${delBtn}
                     </div>
-                    ${playerHtml}
-                    ${driveLinkHtml ? `<div class="flex justify-end">${driveLinkHtml}</div>` : ''}
+                    <audio controls preload="metadata" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio>
                 </div>
             `;
         }
