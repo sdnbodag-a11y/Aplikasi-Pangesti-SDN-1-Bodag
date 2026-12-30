@@ -1871,12 +1871,26 @@
             const delBtn = canDelete
                 ? `<button type="button" onclick="deleteTahfidzAudio('${logId}')" title="Hapus Bukti Suara Ini" class="px-2 py-0.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-bold transition shrink-0">Hapus Suara</button>`
                 : '';
-            const driveUrl = audioProof.driveFileId
-                ? `https://drive.google.com/file/d/${audioProof.driveFileId}/view`
+
+            // Ekstrak driveFileId jika tersimpan di Google Drive
+            let fileId = audioProof.driveFileId || '';
+            if (!fileId && typeof audioProof.dataUrl === 'string') {
+                const match = audioProof.dataUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/) || audioProof.dataUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                if (match && match[1]) fileId = match[1];
+            }
+
+            const driveUrl = fileId
+                ? `https://drive.google.com/file/d/${fileId}/view`
                 : (String(audioProof.dataUrl).startsWith('http') ? audioProof.dataUrl : '');
+
             const driveLinkHtml = driveUrl
-                ? `<a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-emerald-800 hover:underline inline-flex items-center gap-1">Buka / Putar di Drive ↗</a>`
+                ? `<a href="${driveUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-emerald-800 hover:underline inline-flex items-center gap-1">Buka di Drive ↗</a>`
                 : '';
+
+            // Jika tersimpan di Google Drive, pakai pemutar embed resmi agar langsung jalan di aplikasi
+            const playerHtml = fileId
+                ? `<iframe src="https://drive.google.com/file/d/${fileId}/preview" allow="autoplay" class="w-full h-16 rounded-lg border border-amber-200/80 bg-white"></iframe>`
+                : `<audio controls preload="metadata" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio>`;
 
             return `
                 <div class="${compact ? 'mt-1.5' : 'pt-1.5'} p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 space-y-1.5">
@@ -1884,7 +1898,7 @@
                         <span class="font-extrabold text-amber-950 truncate">🎤 ${escapeHtml(audioProof.fileName || 'Rekaman Hafalan')} ${audioProof.sizeKb ? `(${audioProof.sizeKb} KB)` : ''}</span>
                         ${delBtn}
                     </div>
-                    <audio controls preload="metadata" src="${audioProof.dataUrl}" class="w-full ${compact ? 'h-8' : 'h-9'}"></audio>
+                    ${playerHtml}
                     ${driveLinkHtml ? `<div class="flex justify-end">${driveLinkHtml}</div>` : ''}
                 </div>
             `;
