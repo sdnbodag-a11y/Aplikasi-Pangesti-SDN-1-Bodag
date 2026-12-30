@@ -899,6 +899,18 @@
                             </div>
                         </div>
 
+                        <!-- VERIFIKASI & CATATAN GURU (SAMA SEPERTI 7 KAIH) -->
+                        <div id="tahfidz-guru-reply-box" class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="setoran-catatan-guru" class="text-xs font-bold text-emerald-950">🏫 Catatan &amp; Verifikasi Wali Kelas</label>
+                                <label id="setoran-verify-label" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-900 cursor-pointer">
+                                    <input type="checkbox" id="setoran-verified-guru" class="rounded border-emerald-400 text-emerald-700 focus:ring-emerald-500">
+                                    <span>Terverifikasi Guru</span>
+                                </label>
+                            </div>
+                            <input type="text" id="setoran-catatan-guru" placeholder="Tanggapan atau apresiasi guru untuk orang tua..." class="w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+
                         <div class="flex flex-wrap gap-2 pt-1">
                             <button type="submit" class="flex-1 py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl shadow-xs transition flex items-center justify-center gap-2">
                                 <i data-lucide="save" class="w-4 h-4 text-amber-300"></i>
@@ -2641,7 +2653,9 @@
                 audioProof: log.audioProof
                     ? {
                         ...log.audioProof,
-                        dataUrl: (typeof log.audioProof.dataUrl === 'string' && log.audioProof.dataUrl.startsWith('data:')) ? '' : log.audioProof.dataUrl
+                        dataUrl: (typeof log.audioProof.dataUrl === 'string' && log.audioProof.dataUrl.startsWith('data:') && log.audioProof.dataUrl.length > 1800000)
+                            ? ''
+                            : (log.audioProof.dataUrl || '')
                     }
                     : null
             }));
@@ -2703,7 +2717,8 @@
                     return { ...mediaObj, dataUrl: result.url, driveFileId: result.fileId };
                 }
             } catch (err) {
-                console.warn('Upload media ke Drive gagal, menggunakan data sementara:', err);
+                console.warn('Upload media ke Drive gagal, menggunakan data lokal:', err);
+                showToast('Unggah media ke Google Drive gagal, rekaman disimpan secara lokal di perangkat ini.', 'warning');
             }
             return mediaObj;
         }
@@ -3049,6 +3064,9 @@
                 renderOrtuWaliKelasCard();
                 populateSetoranStudents();
                 populateKaihStudents();
+                if (getActiveCloudWebhookUrl() && !isSyncingToCloud && !autoBackupTimer) {
+                    loadLatestFromCloudDrive(true, true);
+                }
             }
 
             applyRoleTabVisibility();
@@ -3490,6 +3508,19 @@
                 `;
                 }).join('');
             }
+            const setoranGuruInput = document.getElementById('setoran-catatan-guru');
+            const setoranVerifyBox = document.getElementById('setoran-verified-guru');
+            if (setoranGuruInput && setoranVerifyBox) {
+                if (currentRole === 'ortu') {
+                    setoranGuruInput.readOnly = true;
+                    setoranGuruInput.classList.add('bg-slate-100');
+                    setoranVerifyBox.disabled = true;
+                } else {
+                    setoranGuruInput.readOnly = false;
+                    setoranGuruInput.classList.remove('bg-slate-100');
+                    setoranVerifyBox.disabled = false;
+                }
+            }
             updateWaliKelasActionLinks();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -3551,13 +3582,17 @@
                 catatan,
                 photoProofs: attachedPhotos,
                 audioProof: attachedAudio,
-                verifiedByGuru: currentRole === 'guru',
-                balasanGuru: ''
+                verifiedByGuru: currentRole === 'guru' ? Boolean(document.getElementById('setoran-verified-guru')?.checked) : false,
+                balasanGuru: currentRole === 'guru' ? (document.getElementById('setoran-catatan-guru')?.value || '').trim() : ''
             });
 
             clearPhotoDrafts('tahfidz');
             clearAudioDraft();
             document.getElementById('setoran-catatan').value = '';
+            const guruNoteEl = document.getElementById('setoran-catatan-guru');
+            if (guruNoteEl) guruNoteEl.value = '';
+            const guruVerEl = document.getElementById('setoran-verified-guru');
+            if (guruVerEl) guruVerEl.checked = false;
             saveAllToStorage();
             renderTahfidzStudentView();
             renderDashboard();
@@ -3595,6 +3630,8 @@
             const statusSurat = document.getElementById('setoran-status')?.value || 'Lancar';
             const predikat = document.getElementById('setoran-predikat')?.value || 'Mumtaz (Istimewa)';
             const catatan = (document.getElementById('setoran-catatan')?.value || '').trim();
+            const verifiedGuru = Boolean(document.getElementById('setoran-verified-guru')?.checked);
+            const catatanGuru = (document.getElementById('setoran-catatan-guru')?.value || '').trim();
 
             const pesan = [
                 `Assalamu’alaikum Wr. Wb. ${sapaan}`,
@@ -3603,7 +3640,9 @@
                 `• Capaian Keseluruhan: *${stats.lancarCount}/37 Surat (${stats.pct}%)*`,
                 `• Setoran/Murojaah: Q.S. ${surahObj ? surahObj.name : 'Surah ' + surahNo} (${ayat})`,
                 `• Status & Predikat: ${statusSurat} • ${predikat}`,
-                catatan ? `• Catatan: ${catatan}` : ''
+                catatan ? `• Catatan: ${catatan}` : '',
+                isGuru ? `• Status Verifikasi: *${verifiedGuru ? 'Terverifikasi Guru' : 'Menunggu Verifikasi'}*` : '',
+                (isGuru && catatanGuru) ? `• Verifikasi / Catatan Guru: ${catatanGuru}` : ''
             ].filter(Boolean).join('\n');
 
             return targetWa
@@ -3699,13 +3738,17 @@
                 .filter(Boolean);
             const doneCount = doneList.length;
             const note = (document.getElementById('kaih-catatan-ortu')?.value || '').trim();
+            const verifiedGuru = Boolean(document.getElementById('kaih-verified-guru')?.checked);
+            const catatanGuru = (document.getElementById('kaih-catatan-guru')?.value || '').trim();
 
             const pesan = [
                 `Assalamu’alaikum Wr. Wb. ${sapaan}`,
                 '',
                 `Laporan Pembiasaan *7 KAIH* di rumah ananda *${student.nama}* (Kelas ${student.kelas}) — ${formatTanggalIndo(dateStr)}:`,
                 `• Tercapai: *${doneCount}/7 Kebiasaan*${doneList.length ? ' (' + doneList.join(', ') + ')' : ''}`,
-                note ? `• Catatan Orang Tua: ${note}` : ''
+                note ? `• Catatan Orang Tua: ${note}` : '',
+                isGuru ? `• Status Verifikasi: *${verifiedGuru ? 'Terverifikasi Guru' : 'Menunggu Verifikasi'}*` : '',
+                (isGuru && catatanGuru) ? `• Verifikasi / Catatan Guru: ${catatanGuru}` : ''
             ].filter(Boolean).join('\n');
 
             return targetWa
