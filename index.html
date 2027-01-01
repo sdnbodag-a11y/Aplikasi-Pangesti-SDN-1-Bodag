@@ -651,10 +651,7 @@
                     <i data-lucide="home" class="w-4 h-4 text-amber-700 shrink-0"></i>
                     <span>Portal Orang Tua aktif: pilih <strong>Rumah Kelas</strong> lalu klik <strong>Nama Ananda</strong> untuk membuka Jurnal Tahfidz &amp; 7 KAIH.</span>
                 </div>
-                <div class="flex items-center gap-2">
-                    <label for="ortu-student-select" class="text-[11px] font-bold text-amber-900">Cepat Pilih:</label>
-                    <select id="ortu-student-select" onchange="handleOrtuStudentChange(this.value)" class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-amber-500"></select>
-                </div>
+
             </div>
 
             <!-- Grid Rumah Per Kelas (Kelas 1 - 6) -->
@@ -3132,36 +3129,10 @@
         }
 
         function populateOrtuStudentSelect() {
-            const sel = document.getElementById('ortu-student-select');
-            if (!sel) return;
-
             const sortedAll = getSortedStudentsByClass(students);
             if (!sortedAll.some(s => s.id === selectedOrtuStudentId) && sortedAll.length > 0) {
                 selectedOrtuStudentId = sortedAll[0].id;
             }
-
-            let html = '';
-            for (let k = 1; k <= 6; k++) {
-                const kelasList = sortedAll.filter(s => String(s.kelas || '').trim() === String(k));
-                if (kelasList.length > 0) {
-                    html += `<optgroup label="Kelas ${k}">`;
-                    html += kelasList
-                        .map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`)
-                        .join('');
-                    html += `</optgroup>`;
-                }
-            }
-
-            const lainnya = sortedAll.filter(s => !['1', '2', '3', '4', '5', '6'].includes(String(s.kelas || '').trim()));
-            if (lainnya.length > 0) {
-                html += `<optgroup label="Kelas Lainnya">`;
-                html += lainnya
-                    .map(s => `<option value="${s.id}" ${s.id === selectedOrtuStudentId ? 'selected' : ''}>${escapeHtml(s.nama)} (Kelas ${escapeHtml(String(s.kelas))})</option>`)
-                    .join('');
-                html += `</optgroup>`;
-            }
-
-            sel.innerHTML = html;
             renderOrtuClassRooms();
         }
 
@@ -3928,7 +3899,7 @@
                             </div>
                         </label>
                         <div class="flex items-center gap-1 shrink-0">
-                            <input type="text" id="kaih-time-${idx}" data-kaih-time-idx="${idx}" value="${escapeHtml(timeVal)}" oninput="onKaihHabitTimeChange()" placeholder="Jam" title="Waktu pelaksanaan (misal: 19.00)" class="${checked ? '' : 'hidden'} w-16 px-2 py-1 rounded-lg border border-emerald-300 bg-white text-[11px] font-bold text-emerald-900 text-center outline-none focus:ring-2 focus:ring-emerald-500">
+                            <input type="text" id="kaih-time-${idx}" data-kaih-time-idx="${idx}" value="${escapeHtml(timeVal)}" readonly tabindex="-1" placeholder="Jam" title="Waktu tercatat otomatis saat ceklis diklik (tidak dapat diedit manual)" class="${checked ? '' : 'hidden'} w-16 px-2 py-1 rounded-lg border border-emerald-300 bg-emerald-50 text-[11px] font-extrabold text-emerald-900 text-center outline-none cursor-default select-none pointer-events-none">
                         </div>
                     </div>
                 `;
@@ -4934,6 +4905,30 @@
                 loadLatestFromCloudDrive(true, true);
             }
         });
+
+        let lastActiveKaihDate = getTodayISO();
+
+        setInterval(() => {
+            const nowDate = getTodayISO();
+            if (nowDate !== lastActiveKaihDate) {
+                lastActiveKaihDate = nowDate;
+
+                const kaihDateEl = document.getElementById('kaih-tanggal');
+                if (kaihDateEl) kaihDateEl.value = nowDate;
+
+                const dashDateEl = document.getElementById('dash-tanggal-filter');
+                if (dashDateEl) dashDateEl.value = nowDate;
+
+                if (typeof clearPhotoDrafts === 'function') clearPhotoDrafts('kaih');
+                loadKaihFormForSelected();
+                renderDashboard();
+                updateMenuBadges();
+
+                if (typeof showToast === 'function') {
+                    showToast('Hari baru (00:00): Ceklis 7 KAIH telah direset otomatis untuk hari ini.', 'success');
+                }
+            }
+        }, 15000);
     </script>
 </body>
 </html>
